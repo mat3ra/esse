@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import Any, List
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 
 class ObjectWithIdAndValueSchema(BaseModel):
@@ -22,7 +22,4 @@ class ObjectWithIdAndValueSchema(BaseModel):
 
 class AtomicPropertySchema(BaseModel):
     name: str
-    values: List[ObjectWithIdAndValueSchema] = Field(..., title="array of ids")
-    """
-    array of objects containing integer id each
-    """
+    values: List[ObjectWithIdAndValueSchema]

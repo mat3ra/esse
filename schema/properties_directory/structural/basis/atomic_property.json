@@ -10,11 +10,6 @@
         },
         "values": {
             "type": "array",
-            "allOf": [
-                {
-                    "$ref": "../../../core/primitive/array_of_ids.json"
-                }
-            ],
             "items": {
                 "$ref": "../../../core/primitive/object_with_id_and_value.json"
             }

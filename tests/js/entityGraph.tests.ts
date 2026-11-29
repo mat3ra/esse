@@ -19,8 +19,8 @@ import {
  * and keep plan/context/2026-08-16-schema-graph-measurements.md in step.
  */
 const EXPECTED_NODE_COUNT = 579;
-const EXPECTED_EDGE_COUNT = 942;
-const EXPECTED_EDGE_COUNTS_BY_KIND = { extends: 383, contains: 386, variant: 173 };
+const EXPECTED_EDGE_COUNT = 941;
+const EXPECTED_EDGE_COUNTS_BY_KIND = { extends: 382, contains: 386, variant: 173 };
 const EXPECTED_SAME_DOCUMENT_REFS = 20;
 const EXPECTED_LAYER_COUNTS = {
     abstract: 9,

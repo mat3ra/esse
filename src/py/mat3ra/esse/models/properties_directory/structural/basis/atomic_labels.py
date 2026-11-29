@@ -7,7 +7,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import List
 
-from pydantic import BaseModel, Field, conint
+from pydantic import BaseModel, conint
 
 
 class Name(Enum):
@@ -27,7 +27,4 @@ class AtomicLabelSchema(BaseModel):
 
 class AtomicLabelsPropertySchema(BaseModel):
     name: Name
-    values: List[AtomicLabelSchema] = Field(..., title="array of ids")
-    """
-    array of objects containing integer id each
-    """
+    values: List[AtomicLabelSchema]
