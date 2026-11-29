@@ -203,7 +203,10 @@ class AtomicLabelSchema(BaseModel):
 
 class AtomicLabelsPropertySchema(BaseModel):
     name: Name649
-    values: List[AtomicLabelSchema]
+    values: List[AtomicLabelSchema] = Field(..., title="array of ids")
+    """
+    array of objects containing integer id each
+    """
 
 
 class BasisSchema(BaseModel):
