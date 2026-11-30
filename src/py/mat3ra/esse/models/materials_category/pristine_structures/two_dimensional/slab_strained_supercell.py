@@ -291,9 +291,6 @@ class AtomicElementSchema(BaseModel):
 
 class AtomicCoordinateSchema(BaseModel):
     value: List[float] = Field(..., max_length=3, min_length=3, title="coordinate 3d schema")
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry
@@ -1224,9 +1221,6 @@ class VacuumConfigurationSchema(BaseModel):
 
 class ObjectWithIdAndValueSchema(BaseModel):
     value: float
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry

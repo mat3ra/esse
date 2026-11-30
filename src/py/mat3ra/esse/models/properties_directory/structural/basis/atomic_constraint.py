@@ -11,9 +11,6 @@ from pydantic import BaseModel, Field
 
 class AtomicConstraintSchema(BaseModel):
     value: List[bool] = Field(..., title="vector boolean 3d schema")
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry

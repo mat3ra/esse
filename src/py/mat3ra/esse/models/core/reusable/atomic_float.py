@@ -9,9 +9,6 @@ from pydantic import BaseModel
 
 class AtomicFloatSchema(BaseModel):
     value: float
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry

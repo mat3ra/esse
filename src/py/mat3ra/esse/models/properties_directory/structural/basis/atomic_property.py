@@ -11,9 +11,6 @@ from pydantic import BaseModel
 
 class ObjectWithIdAndValueSchema(BaseModel):
     value: Any
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry

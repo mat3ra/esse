@@ -11,9 +11,6 @@ from pydantic import BaseModel, Field, RootModel
 
 class AtomicVectorSchema(BaseModel):
     value: List[float] = Field(..., max_length=3, min_length=3, title="vector 3d schema")
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry

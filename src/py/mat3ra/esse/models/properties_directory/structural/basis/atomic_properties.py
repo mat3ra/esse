@@ -16,9 +16,6 @@ class Name(Enum):
 
 class AtomicConstraintSchema(BaseModel):
     value: List[bool] = Field(..., title="vector boolean 3d schema")
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry
@@ -39,9 +36,6 @@ class Name28(Enum):
 
 class AtomicLabelSchema(BaseModel):
     value: conint(ge=0)
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry

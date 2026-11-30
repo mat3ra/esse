@@ -9,9 +9,6 @@ from pydantic import BaseModel, conint
 
 class AtomicLabelSchema(BaseModel):
     value: conint(ge=0)
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry

@@ -18,9 +18,6 @@ class AxisEnum(Enum):
 
 class ObjectWithIdAndValueSchema(BaseModel):
     value: float
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry

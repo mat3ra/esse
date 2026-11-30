@@ -10,9 +10,7 @@
         }
     ],
     "properties": {
-        "value": {
-            "description": "value of this entry"
-        }
+        "value": {}
     },
     "required": [
         "id",

@@ -9,9 +9,6 @@ from pydantic import BaseModel
 
 class AtomicStringSchema(BaseModel):
     value: str
-    """
-    value of this entry
-    """
     id: int
     """
     integer id of this entry
