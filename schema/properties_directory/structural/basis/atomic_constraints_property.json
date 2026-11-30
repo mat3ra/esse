@@ -4,6 +4,11 @@
     "title": "atomic constraints property schema",
     "description": "atomic constraints property schema (as stored in a database)",
     "type": "object",
+    "allOf": [
+        {
+            "$ref": "./atomic_property.json"
+        }
+    ],
     "properties": {
         "name": {
             "enum": [
@@ -13,9 +18,5 @@
         "values": {
             "$ref": "./atomic_constraints.json"
         }
-    },
-    "required": [
-        "name",
-        "values"
-    ]
+    }
 }

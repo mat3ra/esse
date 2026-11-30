@@ -4,6 +4,11 @@
     "title": "atomic labels property schema",
     "description": "per-atom integer labels, e.g. the part of an interface, as in Fe1, Fe2",
     "type": "object",
+    "allOf": [
+        {
+            "$ref": "./atomic_property.json"
+        }
+    ],
     "properties": {
         "name": {
             "enum": [
@@ -11,14 +16,9 @@
             ]
         },
         "values": {
-            "type": "array",
             "items": {
                 "$ref": "./atomic_label.json"
             }
         }
-    },
-    "required": [
-        "name",
-        "values"
-    ]
+    }
 }
