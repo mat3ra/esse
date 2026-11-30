@@ -423,6 +423,7 @@
   "schema/properties_directory/structural/basis/atomic_label.json",
   "schema/properties_directory/structural/basis/atomic_labels.json",
   "schema/properties_directory/structural/basis/atomic_properties.json",
+  "schema/properties_directory/structural/basis/atomic_property.json",
   "schema/properties_directory/structural/basis/bonds.json",
   "schema/properties_directory/structural/basis/boundary_conditions.json",
   "schema/properties_directory/structural/basis/units_enum.json",

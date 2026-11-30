@@ -265,11 +265,16 @@
                                 "title": "atomic constraints property schema",
                                 "description": "atomic constraints property schema (as stored in a database)",
                                 "type": "object",
+                                "required": [
+                                    "name",
+                                    "values"
+                                ],
                                 "properties": {
                                     "name": {
                                         "enum": [
                                             "atomic_constraints"
-                                        ]
+                                        ],
+                                        "type": "string"
                                     },
                                     "values": {
                                         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -310,22 +315,23 @@
                                             }
                                         }
                                     }
-                                },
-                                "required": [
-                                    "name",
-                                    "values"
-                                ]
+                                }
                             },
                             {
                                 "$schema": "http://json-schema.org/draft-07/schema#",
                                 "title": "atomic labels property schema",
                                 "description": "per-atom integer labels, e.g. the part of an interface, as in Fe1, Fe2",
                                 "type": "object",
+                                "required": [
+                                    "name",
+                                    "values"
+                                ],
                                 "properties": {
                                     "name": {
                                         "enum": [
                                             "atomic_labels"
-                                        ]
+                                        ],
+                                        "type": "string"
                                     },
                                     "values": {
                                         "type": "array",
@@ -351,11 +357,7 @@
                                             }
                                         }
                                     }
-                                },
-                                "required": [
-                                    "name",
-                                    "values"
-                                ]
+                                }
                             }
                         ]
                     }

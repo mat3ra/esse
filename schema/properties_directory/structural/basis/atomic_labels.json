@@ -12,7 +12,8 @@
         "name": {
             "enum": [
                 "atomic_labels"
-            ]
+            ],
+            "type": "string"
         },
         "values": {
             "type": "array",

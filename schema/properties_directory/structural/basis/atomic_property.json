@@ -1,0 +1,38 @@
+{
+    "$id": "properties-directory/structural/basis/atomic-property",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "atomic property schema",
+    "description": "per-atom property of a basis: its name and one value per atom id",
+    "type": "object",
+    "required": [
+        "name",
+        "values"
+    ],
+    "properties": {
+        "name": {
+            "type": "string"
+        },
+        "values": {
+            "type": "array",
+            "items": {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "title": "object with id and value schema",
+                "description": "object containing integer id and value each",
+                "type": "object",
+                "required": [
+                    "id",
+                    "value"
+                ],
+                "properties": {
+                    "value": {
+                        "description": "value of this entry"
+                    },
+                    "id": {
+                        "description": "integer id of this entry",
+                        "type": "integer"
+                    }
+                }
+            }
+        }
+    }
+}
