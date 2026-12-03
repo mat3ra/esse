@@ -1,0 +1,54 @@
+{
+    "stack_components": [
+        {
+            "crystal": {
+                "...": "include(../../../../material.json)"
+            },
+            "matrix": [
+                [
+                    -1,
+                    1,
+                    2
+                ],
+                [
+                    1,
+                    1,
+                    -1
+                ],
+                [
+                    -2,
+                    2,
+                    -1
+                ]
+            ]
+        },
+        {
+            "crystal": {
+                "...": "include(../../../../material.json)"
+            },
+            "matrix": [
+                [
+                    -1,
+                    1,
+                    2
+                ],
+                [
+                    1,
+                    1,
+                    -1
+                ],
+                [
+                    -2,
+                    2,
+                    -1
+                ]
+            ],
+            "mirror_axis": "x"
+        }
+    ],
+    "direction": "x",
+    "xy_shift": [
+        0.0,
+        0.0
+    ]
+}

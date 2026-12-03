@@ -1129,7 +1129,7 @@ class CutoffsContextItemSchema(BaseModel):
     extraData: Dict[str, Any]
 
 
-class Name908(Enum):
+class Name988(Enum):
     kgrid = "kgrid"
     qgrid = "qgrid"
     igrid = "igrid"
@@ -1159,7 +1159,7 @@ class GridContextItemSchema(BaseModel):
     isEdited: bool
 
 
-class Name909(Enum):
+class Name989(Enum):
     qpath = "qpath"
     ipath = "ipath"
     kpath = "kpath"
@@ -1825,7 +1825,7 @@ class DFTHybridModelSchema(BaseModel):
     method: BaseMethod47 = Field(..., title="base method")
 
 
-class Type153(Enum):
+class Type163(Enum):
     ml = "ml"
 
 
@@ -1853,12 +1853,12 @@ class BaseMethod48(BaseModel):
 
 
 class MLModelSchema(BaseModel):
-    type: Type153
+    type: Type163
     subtype: Literal["3#-datamodel-code-generator-#-object-#-special-#"]
     method: BaseMethod48 = Field(..., title="base method")
 
 
-class Type154(Enum):
+class Type164(Enum):
     unknown = "unknown"
 
 
@@ -1886,7 +1886,7 @@ class BaseMethod49(BaseModel):
 
 
 class UnknownModelSchema(BaseModel):
-    type: Type154
+    type: Type164
     subtype: Literal["4#-datamodel-code-generator-#-object-#-special-#"]
     method: BaseMethod49 = Field(..., title="base method")
 

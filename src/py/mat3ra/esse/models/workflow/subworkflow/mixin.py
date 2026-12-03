@@ -1081,7 +1081,7 @@ class GridContextItemSchema(BaseModel):
     isEdited: bool
 
 
-class Name677(Enum):
+class Name709(Enum):
     qpath = "qpath"
     ipath = "ipath"
     kpath = "kpath"
@@ -1747,7 +1747,7 @@ class DFTHybridModelSchema(BaseModel):
     method: BaseMethod34 = Field(..., title="base method")
 
 
-class Type110(Enum):
+class Type114(Enum):
     ml = "ml"
 
 
@@ -1775,12 +1775,12 @@ class BaseMethod35(BaseModel):
 
 
 class MLModelSchema(BaseModel):
-    type: Type110
+    type: Type114
     subtype: Literal["3#-datamodel-code-generator-#-object-#-special-#"]
     method: BaseMethod35 = Field(..., title="base method")
 
 
-class Type111(Enum):
+class Type115(Enum):
     unknown = "unknown"
 
 
@@ -1808,7 +1808,7 @@ class BaseMethod36(BaseModel):
 
 
 class UnknownModelSchema(BaseModel):
-    type: Type111
+    type: Type115
     subtype: Literal["4#-datamodel-code-generator-#-object-#-special-#"]
     method: BaseMethod36 = Field(..., title="base method")
 

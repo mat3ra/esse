@@ -1,0 +1,44 @@
+{
+    "$id": "materials-category-components/entities/reusable/three-dimensional/mirror-stack-configuration",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Mirror Stack Configuration Schema",
+    "description": "A supercell of a crystal and its mirror image stacked in the x-direction, optionally with vacuum.",
+    "allOf": [
+        {
+            "$ref": "../../../operations/core/combinations/stack.json"
+        }
+    ],
+    "properties": {
+        "stack_components": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": [
+                {
+                    "$ref": "./supercell.json"
+                },
+                {
+                    "$ref": "./mirrored_supercell.json"
+                },
+                {
+                    "$ref": "../../core/two-dimensional/vacuum.json"
+                }
+            ]
+        },
+        "direction": {
+            "default": "x"
+        },
+        "xy_shift": {
+            "allOf": [
+                {
+                    "$ref": "../../../../core/abstract/vector_2d.json"
+                }
+            ],
+            "default": [
+                0.0,
+                0.0
+            ],
+            "description": "Shift of the mirror image as a cartesian 2D vector on the two axes other than the stacking direction."
+        }
+    }
+}
