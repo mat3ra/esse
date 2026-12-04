@@ -1540,7 +1540,7 @@ class ObjectWithIdAndValueSchema(BaseModel):
 class SymmetricGrainBoundaryPlanarConfigurationSchema(BaseModel):
     stack_components: List[
         Union[SupercellConfigurationSchema, MirroredSupercellConfigurationSchema, VacuumConfigurationSchema]
-    ] = Field(..., max_length=3, min_length=2)
+    ] = Field(..., max_length=3, min_length=3)
     direction: Optional[AxisEnum] = Field("x", title="Axis Enum")
     """
     Enum for axis types

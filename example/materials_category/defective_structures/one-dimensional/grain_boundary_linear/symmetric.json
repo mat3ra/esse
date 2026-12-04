@@ -124,6 +124,53 @@
                 ]
             ],
             "mirror_axis": "y"
+        },
+        {
+            "direction": "x",
+            "size": 0,
+            "crystal": {
+                "name": "Hexagonal Boron Nitride",
+                "basis": {
+                    "elements": [
+                        {
+                            "id": 0,
+                            "value": "B"
+                        },
+                        {
+                            "id": 1,
+                            "value": "N"
+                        }
+                    ],
+                    "coordinates": [
+                        {
+                            "id": 0,
+                            "value": [
+                                0.333333,
+                                0.666667,
+                                0.5
+                            ]
+                        },
+                        {
+                            "id": 1,
+                            "value": [
+                                0.666667,
+                                0.333333,
+                                0.5
+                            ]
+                        }
+                    ],
+                    "units": "crystal"
+                },
+                "lattice": {
+                    "a": 2.509,
+                    "b": 2.509,
+                    "c": 20.0,
+                    "alpha": 90.0,
+                    "beta": 90.0,
+                    "gamma": 120.0
+                },
+                "metadata": {}
+            }
         }
     ],
     "direction": "x",
