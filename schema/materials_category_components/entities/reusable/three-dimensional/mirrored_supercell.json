@@ -12,7 +12,7 @@
     "properties": {
         "mirror_axis": {
             "$ref": "../../../../core/primitive/axis_3d_names_enum.json",
-            "description": "Lattice vector of the supercell whose crystal coordinate is reversed"
+            "description": "Lattice vector of the supercell whose crystal coordinate is reversed; it must be orthogonal to the other two lattice vectors"
         }
     },
     "required": [
