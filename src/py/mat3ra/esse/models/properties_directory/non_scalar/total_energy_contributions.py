@@ -19,124 +19,124 @@ class ScalarSchema(BaseModel):
     value: float
 
 
-class Name861(Enum):
+class Name941(Enum):
     harris_foulkes = "harris_foulkes"
 
 
-class ScalarSchema104(BaseModel):
-    name: Optional[Name861] = None
+class ScalarSchema114(BaseModel):
+    name: Optional[Name941] = None
     value: float
 
 
-class Name862(Enum):
+class Name942(Enum):
     smearing = "smearing"
 
 
-class ScalarSchema105(BaseModel):
-    name: Optional[Name862] = None
+class ScalarSchema115(BaseModel):
+    name: Optional[Name942] = None
     value: float
 
 
-class Name863(Enum):
+class Name943(Enum):
     one_electron = "one_electron"
 
 
-class ScalarSchema106(BaseModel):
-    name: Optional[Name863] = None
+class ScalarSchema116(BaseModel):
+    name: Optional[Name943] = None
     value: float
 
 
-class Name864(Enum):
+class Name944(Enum):
     hartree = "hartree"
 
 
-class ScalarSchema107(BaseModel):
-    name: Optional[Name864] = None
+class ScalarSchema117(BaseModel):
+    name: Optional[Name944] = None
     value: float
 
 
-class Name865(Enum):
+class Name945(Enum):
     exchange = "exchange"
 
 
-class ScalarSchema108(BaseModel):
-    name: Optional[Name865] = None
+class ScalarSchema118(BaseModel):
+    name: Optional[Name945] = None
     value: float
 
 
-class Name866(Enum):
+class Name946(Enum):
     exchange_correlation = "exchange_correlation"
 
 
-class ScalarSchema109(BaseModel):
-    name: Optional[Name866] = None
+class ScalarSchema119(BaseModel):
+    name: Optional[Name946] = None
     value: float
 
 
-class Name867(Enum):
+class Name947(Enum):
     ewald = "ewald"
 
 
-class ScalarSchema110(BaseModel):
-    name: Optional[Name867] = None
+class ScalarSchema120(BaseModel):
+    name: Optional[Name947] = None
     value: float
 
 
-class Name868(Enum):
+class Name948(Enum):
     alphaZ = "alphaZ"
 
 
-class ScalarSchema111(BaseModel):
-    name: Optional[Name868] = None
+class ScalarSchema121(BaseModel):
+    name: Optional[Name948] = None
     value: float
 
 
-class Name869(Enum):
+class Name949(Enum):
     atomic_energy = "atomic_energy"
 
 
-class ScalarSchema112(BaseModel):
-    name: Optional[Name869] = None
+class ScalarSchema122(BaseModel):
+    name: Optional[Name949] = None
     value: float
 
 
-class Name870(Enum):
+class Name950(Enum):
     eigenvalues = "eigenvalues"
 
 
-class ScalarSchema113(BaseModel):
-    name: Optional[Name870] = None
+class ScalarSchema123(BaseModel):
+    name: Optional[Name950] = None
     value: float
 
 
-class Name871(Enum):
+class Name951(Enum):
     PAW_double_counting_correction_2 = "PAW_double-counting_correction_2"
 
 
-class ScalarSchema114(BaseModel):
-    name: Optional[Name871] = None
+class ScalarSchema124(BaseModel):
+    name: Optional[Name951] = None
     value: float
 
 
-class Name872(Enum):
+class Name952(Enum):
     PAW_double_counting_correction_3 = "PAW_double-counting_correction_3"
 
 
-class ScalarSchema115(BaseModel):
-    name: Optional[Name872] = None
+class ScalarSchema125(BaseModel):
+    name: Optional[Name952] = None
     value: float
 
 
-class Name873(Enum):
+class Name953(Enum):
     hartree_fock = "hartree_fock"
 
 
-class ScalarSchema116(BaseModel):
-    name: Optional[Name873] = None
+class ScalarSchema126(BaseModel):
+    name: Optional[Name953] = None
     value: float
 
 
-class Name874(Enum):
+class Name954(Enum):
     total_energy_contributions = "total_energy_contributions"
 
 
@@ -156,57 +156,57 @@ class TotalEnergyContributionsPropertySchema(BaseModel):
     """
     product of temperature and configurational entropy
     """
-    harris_foulkes: Optional[ScalarSchema104] = Field(None, title="scalar schema")
+    harris_foulkes: Optional[ScalarSchema114] = Field(None, title="scalar schema")
     """
     non self-consitent energy based on an input charge density
     """
-    smearing: Optional[ScalarSchema105] = Field(None, title="scalar schema")
+    smearing: Optional[ScalarSchema115] = Field(None, title="scalar schema")
     """
     smearing energy
     """
-    one_electron: Optional[ScalarSchema106] = Field(None, title="scalar schema")
+    one_electron: Optional[ScalarSchema116] = Field(None, title="scalar schema")
     """
     kinetic + pseudopotential energy
     """
-    hartree: Optional[ScalarSchema107] = Field(None, title="scalar schema")
+    hartree: Optional[ScalarSchema117] = Field(None, title="scalar schema")
     """
     energy due to coulomb potential
     """
-    exchange: Optional[ScalarSchema108] = Field(None, title="scalar schema")
+    exchange: Optional[ScalarSchema118] = Field(None, title="scalar schema")
     """
     exchange energy
     """
-    exchange_correlation: Optional[ScalarSchema109] = Field(None, title="scalar schema")
+    exchange_correlation: Optional[ScalarSchema119] = Field(None, title="scalar schema")
     """
     exchange and correlation energy per particle
     """
-    ewald: Optional[ScalarSchema110] = Field(None, title="scalar schema")
+    ewald: Optional[ScalarSchema120] = Field(None, title="scalar schema")
     """
     summation of interaction energies at long length scales due to coloumbic interactions
     """
-    alphaZ: Optional[ScalarSchema111] = Field(None, title="scalar schema")
+    alphaZ: Optional[ScalarSchema121] = Field(None, title="scalar schema")
     """
     divergent electrostatic ion interaction in compensating electron gas
     """
-    atomicEnergy: Optional[ScalarSchema112] = Field(None, title="scalar schema")
+    atomicEnergy: Optional[ScalarSchema122] = Field(None, title="scalar schema")
     """
     kinetic energy of wavefunctions in the atomic limit
     """
-    eigenvalues: Optional[ScalarSchema113] = Field(None, title="scalar schema")
+    eigenvalues: Optional[ScalarSchema123] = Field(None, title="scalar schema")
     """
     sum of one electron energies of kinetic, electrostatic, and exchange correlation
     """
-    PAWDoubleCounting2: Optional[ScalarSchema114] = Field(None, title="scalar schema")
+    PAWDoubleCounting2: Optional[ScalarSchema124] = Field(None, title="scalar schema")
     """
     double counting correction 2
     """
-    PAWDoubleCounting3: Optional[ScalarSchema115] = Field(None, title="scalar schema")
+    PAWDoubleCounting3: Optional[ScalarSchema125] = Field(None, title="scalar schema")
     """
     double counting correction 3
     """
-    hartreeFock: Optional[ScalarSchema116] = Field(None, title="scalar schema")
+    hartreeFock: Optional[ScalarSchema126] = Field(None, title="scalar schema")
     """
     hartree-fock contribution
     """
-    name: Name874
+    name: Name954
     units: Optional[Units] = None

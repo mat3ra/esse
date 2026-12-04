@@ -1,0 +1,21 @@
+{
+    "$id": "materials-category-components/entities/reusable/three-dimensional/mirrored-supercell",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Mirrored Supercell Configuration Schema",
+    "description": "A supercell of a crystal reflected across the plane of two of its lattice vectors",
+    "type": "object",
+    "allOf": [
+        {
+            "$ref": "./supercell.json"
+        }
+    ],
+    "properties": {
+        "mirror_axis": {
+            "$ref": "../../../../core/primitive/axis_3d_names_enum.json",
+            "description": "Lattice vector of the supercell whose crystal coordinate is reversed; it must be orthogonal to the other two lattice vectors"
+        }
+    },
+    "required": [
+        "mirror_axis"
+    ]
+}
