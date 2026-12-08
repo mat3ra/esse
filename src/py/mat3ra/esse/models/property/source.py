@@ -62,7 +62,7 @@ class LocationSchema(BaseModel):
     """
 
 
-class Type142(Enum):
+class Type140(Enum):
     literature = "literature"
 
 
@@ -72,7 +72,7 @@ class PagesSchema(BaseModel):
 
 
 class LiteratureReferenceSchema(BaseModel):
-    type: Optional[Type142] = None
+    type: Optional[Type140] = None
     doi: Optional[str] = None
     """
     Digital Object Identifier of the reference.

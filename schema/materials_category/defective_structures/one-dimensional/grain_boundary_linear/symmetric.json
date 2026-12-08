@@ -7,5 +7,36 @@
         {
             "$ref": "../../../../materials_category_components/entities/reusable/three-dimensional/mirror_stack_configuration.json"
         }
-    ]
+    ],
+    "properties": {
+        "boundary_vector": {
+            "description": "The boundary line (n,m) in the lattice vectors of the layer; the boundary is named (n,m)|(m,n)",
+            "type": "array",
+            "items": {
+                "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "core": {
+            "description": "Sizes of the defect rings along the boundary line, joined by \"|\", e.g. 5|7 (pentagon-heptagon), 4|8",
+            "type": "string",
+            "pattern": "^([3-9]|[1-9][0-9]+)(\\|([3-9]|[1-9][0-9]+))+$",
+            "examples": [
+                "5|7",
+                "4|8"
+            ],
+            "default": "5|7"
+        },
+        "homo_bonds": {
+            "title": "Grain Boundary Homo Bonds Enum",
+            "description": "Where the bonds between like atoms of a two-element layer (B-B, N-N in h-BN) go: alternating, both kinds at each boundary line; polar, one kind at each",
+            "type": "string",
+            "enum": [
+                "alternating",
+                "polar"
+            ],
+            "default": "alternating"
+        }
+    }
 }

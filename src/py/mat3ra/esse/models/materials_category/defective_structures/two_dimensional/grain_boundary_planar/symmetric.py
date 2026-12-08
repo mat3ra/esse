@@ -131,13 +131,13 @@ class Value(Enum):
     Og = "Og"
 
 
-class Value201(Enum):
+class Value195(Enum):
     X = "X"
     Vac = "Vac"
 
 
 class AtomicElementSchema(BaseModel):
-    value: Union[Value, Value201]
+    value: Union[Value, Value195]
     """
     All elements, including extra elements
     """
@@ -270,30 +270,30 @@ class VolumeSchema(BaseModel):
     value: float
 
 
-class Name913(Enum):
+class Name889(Enum):
     density = "density"
 
 
-class Units402(Enum):
+class Units393(Enum):
     g_cm_3 = "g/cm^3"
 
 
 class DensitySchema(BaseModel):
     name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units402] = None
+    units: Optional[Units393] = None
     value: float
 
 
-class Units403(Enum):
+class Units394(Enum):
     angstrom = "angstrom"
 
 
 class ScalarSchema(BaseModel):
-    units: Optional[Units403] = None
+    units: Optional[Units394] = None
     value: float
 
 
-class Name914(Enum):
+class Name890(Enum):
     symmetry = "symmetry"
 
 
@@ -313,7 +313,7 @@ class SymmetrySchema(BaseModel):
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name915(Enum):
+class Name891(Enum):
     elemental_ratio = "elemental_ratio"
 
 
@@ -326,7 +326,7 @@ class ElementalRatio(BaseModel):
     """
 
 
-class Name916(Enum):
+class Name892(Enum):
     p_norm = "p-norm"
 
 
@@ -339,7 +339,7 @@ class PNorm(BaseModel):
     value: float
 
 
-class Name917(Enum):
+class Name893(Enum):
     inchi = "inchi"
 
 
@@ -348,7 +348,7 @@ class InChIRepresentationSchema(BaseModel):
     value: str
 
 
-class Name918(Enum):
+class Name894(Enum):
     inchi_key = "inchi_key"
 
 
@@ -435,7 +435,7 @@ class FileSourceSchema(BaseModel):
     """
 
 
-class Name919(Enum):
+class Name895(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
@@ -448,7 +448,7 @@ class Severity(Enum):
 
 
 class MaterialConsistencyCheckSchema(BaseModel):
-    name: Name919
+    name: Name895
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """
@@ -591,16 +591,22 @@ class CrystalSchema(BaseModel):
     ] = {}
 
 
-class ArrayOf3NumberElementsSchema(RootModel[List[float]]):
-    root: List[float] = Field(..., title="array of 3 number elements schema")
+class ArrayOf3IntegerElementsSchema(RootModel[List[int]]):
+    root: List[int] = Field(..., title="array of 3 integer elements schema")
 
 
-class SupercellConfigurationSchema(BaseModel):
-    crystal: CrystalSchema = Field(..., title="Crystal Schema")
+class StackComponent(BaseModel):
+    supercell_matrix: Optional[List[ArrayOf3IntegerElementsSchema]] = Field(
+        default_factory=lambda: [
+            ArrayOf3IntegerElementsSchema.model_validate(v) for v in [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+        ],
+        max_length=3,
+        min_length=3,
+        title="Supercell Matrix 3D Schema",
+    )
     """
-    A crystal structure, referencing the base material schema
+    3x3 matrix of integers for transforming a unit cell into a supercell
     """
-    matrix: List[ArrayOf3NumberElementsSchema] = Field(..., max_length=3, min_length=3, title="matrix 3x3 schema")
 
 
 class AxisEnum(Enum):
@@ -609,7 +615,7 @@ class AxisEnum(Enum):
     z = "z"
 
 
-class Value202(Enum):
+class Value196(Enum):
     H = "H"
     He = "He"
     Li = "Li"
@@ -730,13 +736,13 @@ class Value202(Enum):
     Og = "Og"
 
 
-class Value203(Enum):
+class Value197(Enum):
     X = "X"
     Vac = "Vac"
 
 
-class AtomicElementSchema97(BaseModel):
-    value: Union[Value202, Value203]
+class AtomicElementSchema94(BaseModel):
+    value: Union[Value196, Value197]
     """
     All elements, including extra elements
     """
@@ -746,8 +752,8 @@ class AtomicElementSchema97(BaseModel):
     """
 
 
-class BasisSchema94(BaseModel):
-    elements: List[AtomicElementSchema97] = Field(..., title="atomic elements schema")
+class BasisSchema91(BaseModel):
+    elements: List[AtomicElementSchema94] = Field(..., title="atomic elements schema")
     """
     atomic elements schema
     """
@@ -758,7 +764,7 @@ class BasisSchema94(BaseModel):
     units: Optional[BasisUnitsEnum] = Field("crystal", title="basis units enum")
 
 
-class LatticeVectorsSchema94(BaseModel):
+class LatticeVectorsSchema91(BaseModel):
     a: List[float] = Field(..., max_length=3, min_length=3, title="vector 3d schema")
     b: List[float] = Field(..., max_length=3, min_length=3, title="vector 3d schema")
     c: List[float] = Field(..., max_length=3, min_length=3, title="vector 3d schema")
@@ -769,12 +775,12 @@ class LatticeVectorsSchema94(BaseModel):
     units: Optional[LatticeVectorsUnitsEnum] = Field("angstrom", title="lattice vectors units enum")
 
 
-class LatticeUnitsSchema94(BaseModel):
+class LatticeUnitsSchema91(BaseModel):
     length: Optional[LatticeUnitsLengthEnum] = Field("angstrom", title="lattice units length enum")
     angle: Optional[LatticeUnitsAngleEnum] = Field("degree", title="lattice units angle enum")
 
 
-class LatticeSchema94(BaseModel):
+class LatticeSchema91(BaseModel):
     a: float
     """
     length of the first lattice vector
@@ -799,56 +805,56 @@ class LatticeSchema94(BaseModel):
     """
     angle between first and third lattice vector
     """
-    vectors: Optional[LatticeVectorsSchema94] = Field(None, title="lattice vectors schema")
+    vectors: Optional[LatticeVectorsSchema91] = Field(None, title="lattice vectors schema")
     type: Optional[LatticeTypeEnum] = Field("TRI", title="lattice type enum")
-    units: Optional[LatticeUnitsSchema94] = Field(
-        default_factory=lambda: LatticeUnitsSchema94.model_validate({"length": "angstrom", "angle": "degree"}),
+    units: Optional[LatticeUnitsSchema91] = Field(
+        default_factory=lambda: LatticeUnitsSchema91.model_validate({"length": "angstrom", "angle": "degree"}),
         title="Lattice units schema",
     )
 
 
-class Name920(Enum):
+class Name896(Enum):
     volume = "volume"
 
 
-class Units404(Enum):
+class Units395(Enum):
     angstrom_3 = "angstrom^3"
 
 
-class VolumeSchema94(BaseModel):
+class VolumeSchema91(BaseModel):
     name: Literal["0#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units404] = None
+    units: Optional[Units395] = None
     value: float
 
 
-class Name921(Enum):
+class Name897(Enum):
     density = "density"
 
 
-class Units405(Enum):
+class Units396(Enum):
     g_cm_3 = "g/cm^3"
 
 
-class DensitySchema95(BaseModel):
+class DensitySchema92(BaseModel):
     name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units405] = None
+    units: Optional[Units396] = None
     value: float
 
 
-class Units406(Enum):
+class Units397(Enum):
     angstrom = "angstrom"
 
 
-class ScalarSchema110(BaseModel):
-    units: Optional[Units406] = None
+class ScalarSchema107(BaseModel):
+    units: Optional[Units397] = None
     value: float
 
 
-class Name922(Enum):
+class Name898(Enum):
     symmetry = "symmetry"
 
 
-class SymmetrySchema94(BaseModel):
+class SymmetrySchema91(BaseModel):
     pointGroupSymbol: Optional[str] = None
     """
     point group symbol in Schoenflies notation
@@ -857,18 +863,18 @@ class SymmetrySchema94(BaseModel):
     """
     space group symbol in Hermann–Mauguin notation
     """
-    tolerance: Optional[ScalarSchema110] = Field(None, title="scalar schema")
+    tolerance: Optional[ScalarSchema107] = Field(None, title="scalar schema")
     """
     tolerance used for symmetry calculation
     """
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name923(Enum):
+class Name899(Enum):
     elemental_ratio = "elemental_ratio"
 
 
-class ElementalRatio95(BaseModel):
+class ElementalRatio92(BaseModel):
     name: Literal["3#-datamodel-code-generator-#-object-#-special-#"]
     value: confloat(ge=0.0, le=1.0)
     element: Optional[str] = None
@@ -877,11 +883,11 @@ class ElementalRatio95(BaseModel):
     """
 
 
-class Name924(Enum):
+class Name900(Enum):
     p_norm = "p-norm"
 
 
-class PNorm95(BaseModel):
+class PNorm92(BaseModel):
     name: Literal["4#-datamodel-code-generator-#-object-#-special-#"]
     degree: Optional[int] = None
     """
@@ -890,49 +896,49 @@ class PNorm95(BaseModel):
     value: float
 
 
-class Name925(Enum):
+class Name901(Enum):
     inchi = "inchi"
 
 
-class InChIRepresentationSchema95(BaseModel):
+class InChIRepresentationSchema92(BaseModel):
     name: Literal["5#-datamodel-code-generator-#-object-#-special-#"]
     value: str
 
 
-class Name926(Enum):
+class Name902(Enum):
     inchi_key = "inchi_key"
 
 
-class InChIKeyRepresentationSchema95(BaseModel):
+class InChIKeyRepresentationSchema92(BaseModel):
     name: Literal["6#-datamodel-code-generator-#-object-#-special-#"]
     value: str
 
 
-class DerivedPropertiesSchema95(
+class DerivedPropertiesSchema92(
     RootModel[
         Union[
-            VolumeSchema94,
-            DensitySchema95,
-            SymmetrySchema94,
-            ElementalRatio95,
-            PNorm95,
-            InChIRepresentationSchema95,
-            InChIKeyRepresentationSchema95,
+            VolumeSchema91,
+            DensitySchema92,
+            SymmetrySchema91,
+            ElementalRatio92,
+            PNorm92,
+            InChIRepresentationSchema92,
+            InChIKeyRepresentationSchema92,
         ]
     ]
 ):
     root: Union[
-        VolumeSchema94,
-        DensitySchema95,
-        SymmetrySchema94,
-        ElementalRatio95,
-        PNorm95,
-        InChIRepresentationSchema95,
-        InChIKeyRepresentationSchema95,
+        VolumeSchema91,
+        DensitySchema92,
+        SymmetrySchema91,
+        ElementalRatio92,
+        PNorm92,
+        InChIRepresentationSchema92,
+        InChIKeyRepresentationSchema92,
     ] = Field(..., discriminator="name")
 
 
-class DatabaseSourceSchema94(BaseModel):
+class DatabaseSourceSchema91(BaseModel):
     id: Union[str, float]
     """
     ID string for the materials uploaded from a third party source inside the third party source. For materialsproject.org an example ID is mp-32
@@ -959,14 +965,14 @@ class DatabaseSourceSchema94(BaseModel):
     """
 
 
-class Name927(Enum):
+class Name903(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
 
 
-class MaterialConsistencyCheckSchema94(BaseModel):
-    name: Name927
+class MaterialConsistencyCheckSchema91(BaseModel):
+    name: Name903
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """
@@ -984,7 +990,7 @@ class MaterialConsistencyCheckSchema94(BaseModel):
     """
 
 
-class BoundaryConditions94(BaseModel):
+class BoundaryConditions91(BaseModel):
     type: Optional[Type] = "pbc"
     """
     If assume_isolated = 'esm', determines the boundary conditions used for either side of the slab.
@@ -992,14 +998,14 @@ class BoundaryConditions94(BaseModel):
     offset: float
 
 
-class MaterialMetadataBoundaryConditions94(BaseModel):
+class MaterialMetadataBoundaryConditions91(BaseModel):
     model_config = ConfigDict(
         extra="allow",
     )
-    boundaryConditions: Optional[BoundaryConditions94] = None
+    boundaryConditions: Optional[BoundaryConditions91] = None
 
 
-class CrystalSchema85(BaseModel):
+class CrystalSchema82(BaseModel):
     id: Optional[str] = Field(None, alias="_id")
     """
     entity identity
@@ -1029,10 +1035,10 @@ class CrystalSchema85(BaseModel):
     """
     chemical formula based on the number of atoms of each element in the supercell
     """
-    basis: BasisSchema94 = Field(..., title="basis schema")
-    lattice: LatticeSchema94 = Field(..., title="lattice schema")
-    derivedProperties: Optional[List[DerivedPropertiesSchema95]] = Field(None, title="derived properties schema")
-    external: Optional[DatabaseSourceSchema94] = Field(None, title="database source schema")
+    basis: BasisSchema91 = Field(..., title="basis schema")
+    lattice: LatticeSchema91 = Field(..., title="lattice schema")
+    derivedProperties: Optional[List[DerivedPropertiesSchema92]] = Field(None, title="derived properties schema")
+    external: Optional[DatabaseSourceSchema91] = Field(None, title="database source schema")
     """
     information about a database source
     """
@@ -1048,466 +1054,9 @@ class CrystalSchema85(BaseModel):
     """
     Whether to work in the finite molecular picture (usually with atomic orbital basis)
     """
-    consistencyChecks: Optional[List[MaterialConsistencyCheckSchema94]] = None
+    consistencyChecks: Optional[List[MaterialConsistencyCheckSchema91]] = None
     metadata: Optional[
-        Union[MaterialMetadataBoundaryConditions94, MaterialMetadataSlabProperties, MaterialMetadataBulkProperties]
-    ] = {}
-
-
-class MirroredSupercellConfigurationSchema(BaseModel):
-    mirror_axis: AxisEnum = Field(..., title="Axis Enum")
-    """
-    Enum for axis types
-    """
-    crystal: CrystalSchema85 = Field(..., title="Crystal Schema")
-    """
-    A crystal structure, referencing the base material schema
-    """
-    matrix: List[ArrayOf3NumberElementsSchema] = Field(..., max_length=3, min_length=3, title="matrix 3x3 schema")
-
-
-class Value204(Enum):
-    H = "H"
-    He = "He"
-    Li = "Li"
-    Be = "Be"
-    B = "B"
-    C = "C"
-    N = "N"
-    O = "O"
-    F = "F"
-    Ne = "Ne"
-    Na = "Na"
-    Mg = "Mg"
-    Al = "Al"
-    Si = "Si"
-    P = "P"
-    S = "S"
-    Cl = "Cl"
-    Ar = "Ar"
-    K = "K"
-    Ca = "Ca"
-    Sc = "Sc"
-    Ti = "Ti"
-    V = "V"
-    Cr = "Cr"
-    Mn = "Mn"
-    Fe = "Fe"
-    Co = "Co"
-    Ni = "Ni"
-    Cu = "Cu"
-    Zn = "Zn"
-    Ga = "Ga"
-    Ge = "Ge"
-    As = "As"
-    Se = "Se"
-    Br = "Br"
-    Kr = "Kr"
-    Rb = "Rb"
-    Sr = "Sr"
-    Y = "Y"
-    Zr = "Zr"
-    Nb = "Nb"
-    Mo = "Mo"
-    Tc = "Tc"
-    Ru = "Ru"
-    Rh = "Rh"
-    Pd = "Pd"
-    Ag = "Ag"
-    Cd = "Cd"
-    In = "In"
-    Sn = "Sn"
-    Sb = "Sb"
-    Te = "Te"
-    I = "I"
-    Xe = "Xe"
-    Cs = "Cs"
-    Ba = "Ba"
-    La = "La"
-    Ce = "Ce"
-    Pr = "Pr"
-    Nd = "Nd"
-    Pm = "Pm"
-    Sm = "Sm"
-    Eu = "Eu"
-    Gd = "Gd"
-    Tb = "Tb"
-    Dy = "Dy"
-    Ho = "Ho"
-    Er = "Er"
-    Tm = "Tm"
-    Yb = "Yb"
-    Lu = "Lu"
-    Hf = "Hf"
-    Ta = "Ta"
-    W = "W"
-    Re = "Re"
-    Os = "Os"
-    Ir = "Ir"
-    Pt = "Pt"
-    Au = "Au"
-    Hg = "Hg"
-    Tl = "Tl"
-    Pb = "Pb"
-    Bi = "Bi"
-    Po = "Po"
-    At = "At"
-    Rn = "Rn"
-    Fr = "Fr"
-    Ra = "Ra"
-    Ac = "Ac"
-    Th = "Th"
-    Pa = "Pa"
-    U = "U"
-    Np = "Np"
-    Pu = "Pu"
-    Am = "Am"
-    Cm = "Cm"
-    Bk = "Bk"
-    Cf = "Cf"
-    Es = "Es"
-    Fm = "Fm"
-    Md = "Md"
-    No = "No"
-    Lr = "Lr"
-    Rf = "Rf"
-    Db = "Db"
-    Sg = "Sg"
-    Bh = "Bh"
-    Hs = "Hs"
-    Mt = "Mt"
-    Ds = "Ds"
-    Rg = "Rg"
-    Cn = "Cn"
-    Nh = "Nh"
-    Fl = "Fl"
-    Mc = "Mc"
-    Lv = "Lv"
-    Ts = "Ts"
-    Og = "Og"
-
-
-class Value205(Enum):
-    X = "X"
-    Vac = "Vac"
-
-
-class AtomicElementSchema98(BaseModel):
-    value: Union[Value204, Value205]
-    """
-    All elements, including extra elements
-    """
-    id: int
-    """
-    integer id of this entry
-    """
-
-
-class BasisSchema95(BaseModel):
-    elements: List[AtomicElementSchema98] = Field(..., title="atomic elements schema")
-    """
-    atomic elements schema
-    """
-    coordinates: List[AtomicCoordinateSchema] = Field(..., title="atomic coordinates schema")
-    """
-    atomic coordinates schema
-    """
-    units: Optional[BasisUnitsEnum] = Field("crystal", title="basis units enum")
-
-
-class LatticeVectorsSchema95(BaseModel):
-    a: List[float] = Field(..., max_length=3, min_length=3, title="vector 3d schema")
-    b: List[float] = Field(..., max_length=3, min_length=3, title="vector 3d schema")
-    c: List[float] = Field(..., max_length=3, min_length=3, title="vector 3d schema")
-    alat: Optional[float] = 1
-    """
-    lattice parameter for fractional coordinates
-    """
-    units: Optional[LatticeVectorsUnitsEnum] = Field("angstrom", title="lattice vectors units enum")
-
-
-class LatticeUnitsSchema95(BaseModel):
-    length: Optional[LatticeUnitsLengthEnum] = Field("angstrom", title="lattice units length enum")
-    angle: Optional[LatticeUnitsAngleEnum] = Field("degree", title="lattice units angle enum")
-
-
-class LatticeSchema95(BaseModel):
-    a: float
-    """
-    length of the first lattice vector
-    """
-    b: float
-    """
-    length of the second lattice vector
-    """
-    c: float
-    """
-    length of the third lattice vector
-    """
-    alpha: float
-    """
-    angle between first and second lattice vector
-    """
-    beta: float
-    """
-    angle between second and third lattice vector
-    """
-    gamma: float
-    """
-    angle between first and third lattice vector
-    """
-    vectors: Optional[LatticeVectorsSchema95] = Field(None, title="lattice vectors schema")
-    type: Optional[LatticeTypeEnum] = Field("TRI", title="lattice type enum")
-    units: Optional[LatticeUnitsSchema95] = Field(
-        default_factory=lambda: LatticeUnitsSchema95.model_validate({"length": "angstrom", "angle": "degree"}),
-        title="Lattice units schema",
-    )
-
-
-class Name928(Enum):
-    volume = "volume"
-
-
-class Units407(Enum):
-    angstrom_3 = "angstrom^3"
-
-
-class VolumeSchema95(BaseModel):
-    name: Literal["0#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units407] = None
-    value: float
-
-
-class Name929(Enum):
-    density = "density"
-
-
-class Units408(Enum):
-    g_cm_3 = "g/cm^3"
-
-
-class DensitySchema96(BaseModel):
-    name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units408] = None
-    value: float
-
-
-class Units409(Enum):
-    angstrom = "angstrom"
-
-
-class ScalarSchema111(BaseModel):
-    units: Optional[Units409] = None
-    value: float
-
-
-class Name930(Enum):
-    symmetry = "symmetry"
-
-
-class SymmetrySchema95(BaseModel):
-    pointGroupSymbol: Optional[str] = None
-    """
-    point group symbol in Schoenflies notation
-    """
-    spaceGroupSymbol: Optional[str] = None
-    """
-    space group symbol in Hermann–Mauguin notation
-    """
-    tolerance: Optional[ScalarSchema111] = Field(None, title="scalar schema")
-    """
-    tolerance used for symmetry calculation
-    """
-    name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
-
-
-class Name931(Enum):
-    elemental_ratio = "elemental_ratio"
-
-
-class ElementalRatio96(BaseModel):
-    name: Literal["3#-datamodel-code-generator-#-object-#-special-#"]
-    value: confloat(ge=0.0, le=1.0)
-    element: Optional[str] = None
-    """
-    the element this ratio is for
-    """
-
-
-class Name932(Enum):
-    p_norm = "p-norm"
-
-
-class PNorm96(BaseModel):
-    name: Literal["4#-datamodel-code-generator-#-object-#-special-#"]
-    degree: Optional[int] = None
-    """
-    degree of the dimensionality of the norm
-    """
-    value: float
-
-
-class Name933(Enum):
-    inchi = "inchi"
-
-
-class InChIRepresentationSchema96(BaseModel):
-    name: Literal["5#-datamodel-code-generator-#-object-#-special-#"]
-    value: str
-
-
-class Name934(Enum):
-    inchi_key = "inchi_key"
-
-
-class InChIKeyRepresentationSchema96(BaseModel):
-    name: Literal["6#-datamodel-code-generator-#-object-#-special-#"]
-    value: str
-
-
-class DerivedPropertiesSchema96(
-    RootModel[
-        Union[
-            VolumeSchema95,
-            DensitySchema96,
-            SymmetrySchema95,
-            ElementalRatio96,
-            PNorm96,
-            InChIRepresentationSchema96,
-            InChIKeyRepresentationSchema96,
-        ]
-    ]
-):
-    root: Union[
-        VolumeSchema95,
-        DensitySchema96,
-        SymmetrySchema95,
-        ElementalRatio96,
-        PNorm96,
-        InChIRepresentationSchema96,
-        InChIKeyRepresentationSchema96,
-    ] = Field(..., discriminator="name")
-
-
-class DatabaseSourceSchema95(BaseModel):
-    id: Union[str, float]
-    """
-    ID string for the materials uploaded from a third party source inside the third party source. For materialsproject.org an example ID is mp-32
-    """
-    source: Source
-    """
-    Third party source name, e.g. materials project, 2dmatpedia, ICSD, etc.
-    """
-    origin: bool
-    """
-    Deprecated. To be removed. A flag that is true when material is initially imported from a third party * (as opposed to being independently designed from scratch).
-    """
-    data: Optional[Dict[str, Any]] = None
-    """
-    Original response from external source.
-    """
-    doi: Optional[str] = None
-    """
-    Digital Object Identifier, e.g. 10.1088/0953-8984/25/10/105506
-    """
-    url: Optional[str] = None
-    """
-    The URL of the original record, e.g. https://next-gen.materialsproject.org/materials/mp-48; ToDo: update to use URI type per https://json-schema.org/understanding-json-schema/reference/string#resource-identifiers
-    """
-
-
-class Name935(Enum):
-    default = "default"
-    atomsTooClose = "atomsTooClose"
-    atomsOverlap = "atomsOverlap"
-
-
-class MaterialConsistencyCheckSchema95(BaseModel):
-    name: Name935
-    """
-    Name of the consistency check that is performed, which is listed in an enum.
-    """
-    key: str
-    """
-    Key of the property of the entity on which the consistency check is performed in Mongo dot notation, e.g. 'basis.coordinates.1'
-    """
-    severity: Severity
-    """
-    Severity level of the problem, which is used in UI to differentiate.
-    """
-    message: str
-    """
-    Message generated by the consistency check describing the problem.
-    """
-
-
-class BoundaryConditions95(BaseModel):
-    type: Optional[Type] = "pbc"
-    """
-    If assume_isolated = 'esm', determines the boundary conditions used for either side of the slab.
-    """
-    offset: float
-
-
-class MaterialMetadataBoundaryConditions95(BaseModel):
-    model_config = ConfigDict(
-        extra="allow",
-    )
-    boundaryConditions: Optional[BoundaryConditions95] = None
-
-
-class CrystalSchema86(BaseModel):
-    id: Optional[str] = Field(None, alias="_id")
-    """
-    entity identity
-    """
-    slug: Optional[str] = None
-    """
-    entity slug
-    """
-    systemName: Optional[str] = None
-    schemaVersion: Optional[str] = "2022.8.16"
-    """
-    entity's schema version. Used to distinct between different schemas.
-    """
-    name: str
-    """
-    entity name
-    """
-    isDefault: Optional[bool] = False
-    """
-    Identifies that entity is defaultable
-    """
-    formula: Optional[str] = None
-    """
-    reduced chemical formula
-    """
-    unitCellFormula: Optional[str] = None
-    """
-    chemical formula based on the number of atoms of each element in the supercell
-    """
-    basis: BasisSchema95 = Field(..., title="basis schema")
-    lattice: LatticeSchema95 = Field(..., title="lattice schema")
-    derivedProperties: Optional[List[DerivedPropertiesSchema96]] = Field(None, title="derived properties schema")
-    external: Optional[DatabaseSourceSchema95] = Field(None, title="database source schema")
-    """
-    information about a database source
-    """
-    src: Optional[FileSourceSchema] = Field(None, title="file source schema")
-    """
-    file source with the information inside
-    """
-    icsdId: Optional[int] = None
-    """
-    Corresponding ICSD id of the material
-    """
-    isNonPeriodic: Optional[bool] = None
-    """
-    Whether to work in the finite molecular picture (usually with atomic orbital basis)
-    """
-    consistencyChecks: Optional[List[MaterialConsistencyCheckSchema95]] = None
-    metadata: Optional[
-        Union[MaterialMetadataBoundaryConditions95, MaterialMetadataSlabProperties, MaterialMetadataBulkProperties]
+        Union[MaterialMetadataBoundaryConditions91, MaterialMetadataSlabProperties, MaterialMetadataBulkProperties]
     ] = {}
 
 
@@ -1520,7 +1069,7 @@ class VacuumConfigurationSchema(BaseModel):
     """
     Size of the vacuum slab in angstroms
     """
-    crystal: CrystalSchema86 = Field(..., title="Crystal Schema")
+    crystal: CrystalSchema82 = Field(..., title="Crystal Schema")
     """
     A crystal structure, referencing the base material schema
     """
@@ -1538,9 +1087,15 @@ class ObjectWithIdAndValueSchema(BaseModel):
 
 
 class SymmetricGrainBoundaryPlanarConfigurationSchema(BaseModel):
-    stack_components: List[
-        Union[SupercellConfigurationSchema, MirroredSupercellConfigurationSchema, VacuumConfigurationSchema]
-    ] = Field(..., max_length=3, min_length=3)
+    crystal: CrystalSchema = Field(..., title="Crystal Schema")
+    """
+    A crystal structure, referencing the base material schema
+    """
+    stack_components: List[Union[StackComponent, VacuumConfigurationSchema]] = Field(..., max_length=2, min_length=2)
+    mirror_axis: AxisEnum = Field(..., title="Axis Enum")
+    """
+    Enum for axis types
+    """
     direction: Optional[AxisEnum] = Field("x", title="Axis Enum")
     """
     Enum for axis types

@@ -25,11 +25,11 @@ class Units(Enum):
     eV_atom = "eV/atom"
 
 
-class Units391(Enum):
+class Units385(Enum):
     eV_A_2 = "eV/A^2"
 
 
 class SurfaceEnergyPropertySchema(BaseModel):
     name: Name
-    units: Union[Units, Units391]
+    units: Union[Units, Units385]
     value: float
