@@ -1,0 +1,60 @@
+{
+    "$id": "materials-category-components/entities/reusable/three-dimensional/mirror-stack-configuration",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Mirror Stack Configuration Schema",
+    "description": "A supercell of a crystal and its mirror image across the plane of the two lattice vectors other than `mirror_axis`, stacked along `direction` (x by default), then vacuum.",
+    "allOf": [
+        {
+            "$ref": "../../../operations/core/combinations/stack.json"
+        }
+    ],
+    "properties": {
+        "crystal": {
+            "$ref": "../../core/three-dimensional/crystal.json"
+        },
+        "stack_components": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": [
+                {
+                    "type": "object",
+                    "properties": {
+                        "supercell_matrix": {
+                            "$ref": "../../auxiliary/three-dimensional/supercell_matrix_3d.json"
+                        }
+                    },
+                    "required": [
+                        "supercell_matrix"
+                    ]
+                },
+                {
+                    "$ref": "../../core/two-dimensional/vacuum.json"
+                }
+            ]
+        },
+        "mirror_axis": {
+            "$ref": "../../../../core/primitive/axis_3d_names_enum.json",
+            "description": "Lattice vector of the supercell that is not in the mirror plane"
+        },
+        "direction": {
+            "default": "x"
+        },
+        "xy_shift": {
+            "allOf": [
+                {
+                    "$ref": "../../../../core/abstract/vector_2d.json"
+                }
+            ],
+            "default": [
+                0.0,
+                0.0
+            ],
+            "description": "Shift of the mirror image as a cartesian 2D vector on the two axes other than the stacking direction."
+        }
+    },
+    "required": [
+        "crystal",
+        "mirror_axis"
+    ]
+}

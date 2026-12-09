@@ -1,0 +1,40 @@
+{
+    "$id": "materials-category/defective-structures/one-dimensional/grain-boundary-linear/symmetric",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Symmetric Grain Boundary Linear Configuration Schema",
+    "description": "A symmetric tilt grain boundary line between a two-dimensional layer and its mirror image across the line.",
+    "allOf": [
+        {
+            "$ref": "../../../../materials_category_components/entities/reusable/three-dimensional/mirror_stack_configuration.json"
+        }
+    ],
+    "properties": {
+        "boundary_vector": {
+            "description": "The boundary line (n,m) in the lattice vectors of the layer; the boundary is named (n,m)|(m,n)",
+            "type": "array",
+            "items": {
+                "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+        },
+        "core": {
+            "allOf": [
+                {
+                    "$ref": "../../../../materials_category_components/entities/auxiliary/one-dimensional/grain_boundary_core.json"
+                }
+            ],
+            "default": "5|7"
+        },
+        "homo_bonds": {
+            "title": "Grain Boundary Homo Bonds Enum",
+            "description": "Where the bonds between like atoms of a two-element layer (B-B, N-N in h-BN) go: alternating, both kinds at each boundary line; polar, one kind at each",
+            "type": "string",
+            "enum": [
+                "alternating",
+                "polar"
+            ],
+            "default": "alternating"
+        }
+    }
+}

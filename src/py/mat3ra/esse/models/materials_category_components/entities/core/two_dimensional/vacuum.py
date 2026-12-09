@@ -137,13 +137,13 @@ class Value(Enum):
     Og = "Og"
 
 
-class Value189(Enum):
+class Value201(Enum):
     X = "X"
     Vac = "Vac"
 
 
 class AtomicElementSchema(BaseModel):
-    value: Union[Value, Value189]
+    value: Union[Value, Value201]
     """
     All elements, including extra elements
     """
@@ -276,30 +276,30 @@ class VolumeSchema(BaseModel):
     value: float
 
 
-class Name887(Enum):
+class Name935(Enum):
     density = "density"
 
 
-class Units393(Enum):
+class Units411(Enum):
     g_cm_3 = "g/cm^3"
 
 
 class DensitySchema(BaseModel):
     name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units393] = None
+    units: Optional[Units411] = None
     value: float
 
 
-class Units394(Enum):
+class Units412(Enum):
     angstrom = "angstrom"
 
 
 class ScalarSchema(BaseModel):
-    units: Optional[Units394] = None
+    units: Optional[Units412] = None
     value: float
 
 
-class Name888(Enum):
+class Name936(Enum):
     symmetry = "symmetry"
 
 
@@ -319,7 +319,7 @@ class SymmetrySchema(BaseModel):
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name889(Enum):
+class Name937(Enum):
     elemental_ratio = "elemental_ratio"
 
 
@@ -332,7 +332,7 @@ class ElementalRatio(BaseModel):
     """
 
 
-class Name890(Enum):
+class Name938(Enum):
     p_norm = "p-norm"
 
 
@@ -345,7 +345,7 @@ class PNorm(BaseModel):
     value: float
 
 
-class Name891(Enum):
+class Name939(Enum):
     inchi = "inchi"
 
 
@@ -354,7 +354,7 @@ class InChIRepresentationSchema(BaseModel):
     value: str
 
 
-class Name892(Enum):
+class Name940(Enum):
     inchi_key = "inchi_key"
 
 
@@ -441,7 +441,7 @@ class FileSourceSchema(BaseModel):
     """
 
 
-class Name893(Enum):
+class Name941(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
@@ -454,7 +454,7 @@ class Severity(Enum):
 
 
 class MaterialConsistencyCheckSchema(BaseModel):
-    name: Name893
+    name: Name941
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """

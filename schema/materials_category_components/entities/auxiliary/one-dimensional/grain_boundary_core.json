@@ -1,0 +1,12 @@
+{
+    "$id": "materials-category-components/entities/auxiliary/one-dimensional/grain-boundary-core",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Grain Boundary Core Schema",
+    "description": "Sizes of the defect rings along the boundary line, joined by \"|\", e.g. 5|7 (pentagon-heptagon), 4|8",
+    "type": "string",
+    "pattern": "^([3-9]|[1-9][0-9]+)(\\|([3-9]|[1-9][0-9]+))+$",
+    "examples": [
+        "5|7",
+        "4|8"
+    ]
+}

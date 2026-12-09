@@ -21,6 +21,7 @@ materials_category_components:
         - supercell_matrix_2d
         - termination
       one-dimensional:
+        - grain_boundary_core
         - miller_indices_2d
       zero-dimensional:
         - crystal_site
@@ -29,6 +30,7 @@ materials_category_components:
     reusable:
       three-dimensional:
         - crystal_lattice_base
+        - mirror_stack_configuration
         - repetitions
         - strained_non_uniform
         - strained_uniform
