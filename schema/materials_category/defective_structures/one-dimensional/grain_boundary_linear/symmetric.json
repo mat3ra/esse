@@ -19,12 +19,10 @@
             "maxItems": 2
         },
         "core": {
-            "description": "Sizes of the defect rings along the boundary line, joined by \"|\", e.g. 5|7 (pentagon-heptagon), 4|8",
-            "type": "string",
-            "pattern": "^([3-9]|[1-9][0-9]+)(\\|([3-9]|[1-9][0-9]+))+$",
-            "examples": [
-                "5|7",
-                "4|8"
+            "allOf": [
+                {
+                    "$ref": "../../../../materials_category_components/entities/auxiliary/one-dimensional/grain_boundary_core.json"
+                }
             ],
             "default": "5|7"
         },

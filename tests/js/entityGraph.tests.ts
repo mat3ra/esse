@@ -18,14 +18,14 @@ import {
  * change on purpose: update the numbers in the same commit that changes the schemas,
  * and keep plan/context/2026-08-16-schema-graph-measurements.md in step.
  */
-const EXPECTED_NODE_COUNT = 582;
-const EXPECTED_EDGE_COUNT = 949;
-const EXPECTED_EDGE_COUNTS_BY_KIND = { extends: 386, contains: 390, variant: 173 };
+const EXPECTED_NODE_COUNT = 583;
+const EXPECTED_EDGE_COUNT = 950;
+const EXPECTED_EDGE_COUNTS_BY_KIND = { extends: 387, contains: 390, variant: 173 };
 const EXPECTED_SAME_DOCUMENT_REFS = 20;
 const EXPECTED_LAYER_COUNTS = {
     abstract: 9,
     "application-parsing": 17,
-    category: 155,
+    category: 156,
     definition: 4,
     directory: 165,
     entity: 11,

@@ -1097,7 +1097,7 @@ class SymmetricGrainBoundaryLinearConfigurationSchema(BaseModel):
     The boundary line (n,m) in the lattice vectors of the layer; the boundary is named (n,m)|(m,n)
     """
     core: Optional[constr(pattern=r"^([3-9]|[1-9][0-9]+)(\|([3-9]|[1-9][0-9]+))+$")] = Field(
-        "5|7", examples=["5|7", "4|8"]
+        "5|7", examples=["5|7", "4|8"], title="Grain Boundary Core Schema"
     )
     """
     Sizes of the defect rings along the boundary line, joined by "|", e.g. 5|7 (pentagon-heptagon), 4|8
