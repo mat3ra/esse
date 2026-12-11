@@ -19,124 +19,124 @@ class ScalarSchema(BaseModel):
     value: float
 
 
-class Name861(Enum):
+class Name862(Enum):
     harris_foulkes = "harris_foulkes"
 
 
 class ScalarSchema104(BaseModel):
-    name: Optional[Name861] = None
-    value: float
-
-
-class Name862(Enum):
-    smearing = "smearing"
-
-
-class ScalarSchema105(BaseModel):
     name: Optional[Name862] = None
     value: float
 
 
 class Name863(Enum):
-    one_electron = "one_electron"
+    smearing = "smearing"
 
 
-class ScalarSchema106(BaseModel):
+class ScalarSchema105(BaseModel):
     name: Optional[Name863] = None
     value: float
 
 
 class Name864(Enum):
-    hartree = "hartree"
+    one_electron = "one_electron"
 
 
-class ScalarSchema107(BaseModel):
+class ScalarSchema106(BaseModel):
     name: Optional[Name864] = None
     value: float
 
 
 class Name865(Enum):
-    exchange = "exchange"
+    hartree = "hartree"
 
 
-class ScalarSchema108(BaseModel):
+class ScalarSchema107(BaseModel):
     name: Optional[Name865] = None
     value: float
 
 
 class Name866(Enum):
-    exchange_correlation = "exchange_correlation"
+    exchange = "exchange"
 
 
-class ScalarSchema109(BaseModel):
+class ScalarSchema108(BaseModel):
     name: Optional[Name866] = None
     value: float
 
 
 class Name867(Enum):
-    ewald = "ewald"
+    exchange_correlation = "exchange_correlation"
 
 
-class ScalarSchema110(BaseModel):
+class ScalarSchema109(BaseModel):
     name: Optional[Name867] = None
     value: float
 
 
 class Name868(Enum):
-    alphaZ = "alphaZ"
+    ewald = "ewald"
 
 
-class ScalarSchema111(BaseModel):
+class ScalarSchema110(BaseModel):
     name: Optional[Name868] = None
     value: float
 
 
 class Name869(Enum):
-    atomic_energy = "atomic_energy"
+    alphaZ = "alphaZ"
 
 
-class ScalarSchema112(BaseModel):
+class ScalarSchema111(BaseModel):
     name: Optional[Name869] = None
     value: float
 
 
 class Name870(Enum):
-    eigenvalues = "eigenvalues"
+    atomic_energy = "atomic_energy"
 
 
-class ScalarSchema113(BaseModel):
+class ScalarSchema112(BaseModel):
     name: Optional[Name870] = None
     value: float
 
 
 class Name871(Enum):
-    PAW_double_counting_correction_2 = "PAW_double-counting_correction_2"
+    eigenvalues = "eigenvalues"
 
 
-class ScalarSchema114(BaseModel):
+class ScalarSchema113(BaseModel):
     name: Optional[Name871] = None
     value: float
 
 
 class Name872(Enum):
-    PAW_double_counting_correction_3 = "PAW_double-counting_correction_3"
+    PAW_double_counting_correction_2 = "PAW_double-counting_correction_2"
 
 
-class ScalarSchema115(BaseModel):
+class ScalarSchema114(BaseModel):
     name: Optional[Name872] = None
     value: float
 
 
 class Name873(Enum):
-    hartree_fock = "hartree_fock"
+    PAW_double_counting_correction_3 = "PAW_double-counting_correction_3"
 
 
-class ScalarSchema116(BaseModel):
+class ScalarSchema115(BaseModel):
     name: Optional[Name873] = None
     value: float
 
 
 class Name874(Enum):
+    hartree_fock = "hartree_fock"
+
+
+class ScalarSchema116(BaseModel):
+    name: Optional[Name874] = None
+    value: float
+
+
+class Name875(Enum):
     total_energy_contributions = "total_energy_contributions"
 
 
@@ -208,5 +208,5 @@ class TotalEnergyContributionsPropertySchema(BaseModel):
     """
     hartree-fock contribution
     """
-    name: Name874
+    name: Name875
     units: Optional[Units] = None

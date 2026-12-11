@@ -146,6 +146,11 @@ schottky_barrier_height_n:
     units: eV
   schemaId: properties-directory/scalar/schottky-barrier-height-n
 
+work_function:
+  defaults:
+    units: eV
+  schemaId: properties-directory/scalar/work-function
+
 # NON-SCALAR
 phonon_dos:
   defaults:

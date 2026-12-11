@@ -404,30 +404,30 @@ class VolumeSchema(BaseModel):
     value: float
 
 
-class Name772(Enum):
+class Name773(Enum):
     density = "density"
 
 
-class Units348(Enum):
+class Units350(Enum):
     g_cm_3 = "g/cm^3"
 
 
 class DensitySchema(BaseModel):
     name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units348] = None
+    units: Optional[Units350] = None
     value: float
 
 
-class Units349(Enum):
+class Units351(Enum):
     angstrom = "angstrom"
 
 
 class ScalarSchema(BaseModel):
-    units: Optional[Units349] = None
+    units: Optional[Units351] = None
     value: float
 
 
-class Name773(Enum):
+class Name774(Enum):
     symmetry = "symmetry"
 
 
@@ -447,7 +447,7 @@ class SymmetrySchema(BaseModel):
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name774(Enum):
+class Name775(Enum):
     elemental_ratio = "elemental_ratio"
 
 
@@ -460,7 +460,7 @@ class ElementalRatio(BaseModel):
     """
 
 
-class Name775(Enum):
+class Name776(Enum):
     p_norm = "p-norm"
 
 
@@ -473,7 +473,7 @@ class PNorm(BaseModel):
     value: float
 
 
-class Name776(Enum):
+class Name777(Enum):
     inchi = "inchi"
 
 
@@ -482,7 +482,7 @@ class InChIRepresentationSchema(BaseModel):
     value: str
 
 
-class Name777(Enum):
+class Name778(Enum):
     inchi_key = "inchi_key"
 
 
@@ -569,7 +569,7 @@ class FileSourceSchema(BaseModel):
     """
 
 
-class Name778(Enum):
+class Name779(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
@@ -582,7 +582,7 @@ class Severity(Enum):
 
 
 class MaterialConsistencyCheckSchema(BaseModel):
-    name: Name778
+    name: Name779
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """
@@ -952,44 +952,44 @@ class LatticeSchema77(BaseModel):
     )
 
 
-class Name779(Enum):
+class Name780(Enum):
     volume = "volume"
 
 
-class Units350(Enum):
+class Units352(Enum):
     angstrom_3 = "angstrom^3"
 
 
 class VolumeSchema77(BaseModel):
     name: Literal["0#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units350] = None
-    value: float
-
-
-class Name780(Enum):
-    density = "density"
-
-
-class Units351(Enum):
-    g_cm_3 = "g/cm^3"
-
-
-class DensitySchema78(BaseModel):
-    name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units351] = None
-    value: float
-
-
-class Units352(Enum):
-    angstrom = "angstrom"
-
-
-class ScalarSchema93(BaseModel):
     units: Optional[Units352] = None
     value: float
 
 
 class Name781(Enum):
+    density = "density"
+
+
+class Units353(Enum):
+    g_cm_3 = "g/cm^3"
+
+
+class DensitySchema78(BaseModel):
+    name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
+    units: Optional[Units353] = None
+    value: float
+
+
+class Units354(Enum):
+    angstrom = "angstrom"
+
+
+class ScalarSchema93(BaseModel):
+    units: Optional[Units354] = None
+    value: float
+
+
+class Name782(Enum):
     symmetry = "symmetry"
 
 
@@ -1009,7 +1009,7 @@ class SymmetrySchema77(BaseModel):
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name782(Enum):
+class Name783(Enum):
     elemental_ratio = "elemental_ratio"
 
 
@@ -1022,7 +1022,7 @@ class ElementalRatio78(BaseModel):
     """
 
 
-class Name783(Enum):
+class Name784(Enum):
     p_norm = "p-norm"
 
 
@@ -1035,7 +1035,7 @@ class PNorm78(BaseModel):
     value: float
 
 
-class Name784(Enum):
+class Name785(Enum):
     inchi = "inchi"
 
 
@@ -1044,7 +1044,7 @@ class InChIRepresentationSchema78(BaseModel):
     value: str
 
 
-class Name785(Enum):
+class Name786(Enum):
     inchi_key = "inchi_key"
 
 
@@ -1104,14 +1104,14 @@ class DatabaseSourceSchema77(BaseModel):
     """
 
 
-class Name786(Enum):
+class Name787(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
 
 
 class MaterialConsistencyCheckSchema77(BaseModel):
-    name: Name786
+    name: Name787
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """
@@ -1437,44 +1437,44 @@ class LatticeSchema78(BaseModel):
     )
 
 
-class Name787(Enum):
+class Name788(Enum):
     volume = "volume"
 
 
-class Units353(Enum):
+class Units355(Enum):
     angstrom_3 = "angstrom^3"
 
 
 class VolumeSchema78(BaseModel):
     name: Literal["0#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units353] = None
-    value: float
-
-
-class Name788(Enum):
-    density = "density"
-
-
-class Units354(Enum):
-    g_cm_3 = "g/cm^3"
-
-
-class DensitySchema79(BaseModel):
-    name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units354] = None
-    value: float
-
-
-class Units355(Enum):
-    angstrom = "angstrom"
-
-
-class ScalarSchema94(BaseModel):
     units: Optional[Units355] = None
     value: float
 
 
 class Name789(Enum):
+    density = "density"
+
+
+class Units356(Enum):
+    g_cm_3 = "g/cm^3"
+
+
+class DensitySchema79(BaseModel):
+    name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
+    units: Optional[Units356] = None
+    value: float
+
+
+class Units357(Enum):
+    angstrom = "angstrom"
+
+
+class ScalarSchema94(BaseModel):
+    units: Optional[Units357] = None
+    value: float
+
+
+class Name790(Enum):
     symmetry = "symmetry"
 
 
@@ -1494,7 +1494,7 @@ class SymmetrySchema78(BaseModel):
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name790(Enum):
+class Name791(Enum):
     elemental_ratio = "elemental_ratio"
 
 
@@ -1507,7 +1507,7 @@ class ElementalRatio79(BaseModel):
     """
 
 
-class Name791(Enum):
+class Name792(Enum):
     p_norm = "p-norm"
 
 
@@ -1520,7 +1520,7 @@ class PNorm79(BaseModel):
     value: float
 
 
-class Name792(Enum):
+class Name793(Enum):
     inchi = "inchi"
 
 
@@ -1529,7 +1529,7 @@ class InChIRepresentationSchema79(BaseModel):
     value: str
 
 
-class Name793(Enum):
+class Name794(Enum):
     inchi_key = "inchi_key"
 
 
@@ -1589,14 +1589,14 @@ class DatabaseSourceSchema78(BaseModel):
     """
 
 
-class Name794(Enum):
+class Name795(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
 
 
 class MaterialConsistencyCheckSchema78(BaseModel):
-    name: Name794
+    name: Name795
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """

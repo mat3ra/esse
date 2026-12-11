@@ -186,7 +186,7 @@ class AtomicConstraintsPropertySchema(BaseModel):
     """
 
 
-class Name649(Enum):
+class Name650(Enum):
     atomic_labels = "atomic_labels"
 
 
@@ -202,7 +202,7 @@ class AtomicLabelSchema(BaseModel):
 
 
 class AtomicLabelsPropertySchema(BaseModel):
-    name: Name649
+    name: Name650
     values: List[AtomicLabelSchema]
 
 
@@ -305,7 +305,7 @@ class LatticeSchema(BaseModel):
     )
 
 
-class Name650(Enum):
+class Name651(Enum):
     volume = "volume"
 
 
@@ -319,30 +319,30 @@ class VolumeSchema(BaseModel):
     value: float
 
 
-class Name651(Enum):
+class Name652(Enum):
     density = "density"
 
 
-class Units299(Enum):
+class Units301(Enum):
     g_cm_3 = "g/cm^3"
 
 
 class DensitySchema(BaseModel):
     name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units299] = None
+    units: Optional[Units301] = None
     value: float
 
 
-class Units300(Enum):
+class Units302(Enum):
     angstrom = "angstrom"
 
 
 class ScalarSchema(BaseModel):
-    units: Optional[Units300] = None
+    units: Optional[Units302] = None
     value: float
 
 
-class Name652(Enum):
+class Name653(Enum):
     symmetry = "symmetry"
 
 
@@ -362,7 +362,7 @@ class SymmetrySchema(BaseModel):
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name653(Enum):
+class Name654(Enum):
     elemental_ratio = "elemental_ratio"
 
 
@@ -375,7 +375,7 @@ class ElementalRatio(BaseModel):
     """
 
 
-class Name654(Enum):
+class Name655(Enum):
     p_norm = "p-norm"
 
 
@@ -388,7 +388,7 @@ class PNorm(BaseModel):
     value: float
 
 
-class Name655(Enum):
+class Name656(Enum):
     inchi = "inchi"
 
 
@@ -397,7 +397,7 @@ class InChIRepresentationSchema(BaseModel):
     value: str
 
 
-class Name656(Enum):
+class Name657(Enum):
     inchi_key = "inchi_key"
 
 
@@ -484,7 +484,7 @@ class FileSourceSchema(BaseModel):
     """
 
 
-class Name657(Enum):
+class Name658(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
@@ -497,7 +497,7 @@ class Severity(Enum):
 
 
 class MaterialConsistencyCheckSchema(BaseModel):
-    name: Name657
+    name: Name658
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """
