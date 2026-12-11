@@ -150,7 +150,6 @@ work_function:
   defaults:
     units: eV
   schemaId: properties-directory/scalar/work-function
-  isResult: true
 
 # NON-SCALAR
 phonon_dos:
