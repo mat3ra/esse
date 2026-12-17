@@ -1,0 +1,86 @@
+# A small helpdoc definition covering every element the namelist generator converts.
+input_description -distribution {Quantum ESPRESSO} -package Sample -program sample.x {
+
+    namelist SYSTEM {
+
+        var ibrav -type INTEGER {
+            status { REQUIRED }
+            info { Bravais-lattice index, see @ref celldm }
+        }
+
+        var gate_charge -type REAL {
+            status { REQUIRED if @ref gate is set }
+            default { 0.D0 Ry }
+        }
+
+        var occupations -type CHARACTER {
+            default { 'fixed' }
+            options {
+                info { Available options are: }
+                opt -val {'smearing', 'smear'} { metallic smearing }
+                opt -val 'fixed' {}
+            }
+        }
+
+        var vdw_version -type integer {
+            default { 3 }
+            options {
+                opt -val {vdw_version = 2} { first version }
+                opt -val {vdw_version = 3} { second version }
+            }
+        }
+
+        var lspinorb -type LOGICAL {
+            default { .false. }
+        }
+
+        var nstep -type INTEGER {
+            default -kind conditional {
+                case -test {@ref calculation == 'scf'} { 1 }
+                case { 50 }
+            }
+        }
+
+        var nbnd -type INTEGER {
+            default { depends on the number of electrons }
+            info { number of bands (Kohn-Sham states) }
+        }
+
+        dimension starting_charge -start 1 -end ntyp -type REAL {
+            default { 0.0 }
+            info { Starting charge on atomic type 'i'. }
+        }
+
+        group {
+            label { Either: }
+
+            dimension celldm -start 1 -end 6 -type REAL {
+                info { Crystallographic constants. }
+            }
+
+            label { Or: }
+
+            vargroup -type REAL {
+                var A
+                var B {
+                    default { 1.0 }
+                }
+                info { Lattice parameters in ANGSTROM. }
+            }
+        }
+
+        multidimension Hubbard_occ -start 1,1 -end ntyp,3 -indexes ityp,i -type REAL {
+            info { Hubbard occupations. }
+        }
+    }
+
+    card ATOMIC_SPECIES {
+        syntax {
+            table atomic_species {
+                rows -start 1 -end ntyp {
+                    col X -type CHARACTER { info { label } }
+                }
+            }
+        }
+    }
+}

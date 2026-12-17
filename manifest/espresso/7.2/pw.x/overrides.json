@@ -1,0 +1,52 @@
+{
+    "control": {
+        "properties": {
+            "max_seconds": {
+                "default": 10000000
+            },
+            "restart_mode": {
+                "description": null
+            },
+            "verbosity": {
+                "enum": [
+                    "high",
+                    "low",
+                    "debug",
+                    "medium",
+                    "default",
+                    "minimal"
+                ]
+            }
+        }
+    },
+    "system": {
+        "required": [
+            "ibrav",
+            "nat",
+            "ntyp",
+            "ecutwfc"
+        ],
+        "properties": {
+            "ibrav": {
+                "description": null
+            },
+            "esm_bc": {
+                "description": "If assume_isolated = 'esm', determines the boundary conditions used for either side of the slab."
+            }
+        }
+    },
+    "electrons": {
+        "properties": {
+            "adaptive_thr": {
+                "default": false
+            },
+            "efield_cart": {
+                "$ref": "../../../../../../core/primitive/array_of_3_numbers.json",
+                "type": null,
+                "items": null,
+                "minItems": null,
+                "maxItems": null
+            }
+        }
+    }
+}
