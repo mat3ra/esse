@@ -62,10 +62,15 @@ def parse_number(text: str, json_type: str) -> int | float:
 
 
 def parse_string(text: str) -> str:
+    """
+    A quoted Fortran character literal, without its trailing blanks: Fortran pads character values
+    with blanks, so they carry no meaning (`title` defaults to `' '`, which is `''`).
+    """
     match = QUOTED_PATTERN.match(text)
     if not match:
         raise ValueError(f"Not a quoted Fortran string: {text!r}")
-    return match.group(1) if match.group(1) is not None else match.group(2)
+    value = match.group(1) if match.group(1) is not None else match.group(2)
+    return value.rstrip(" ")
 
 
 def parse_option_values(text: str, json_type: str) -> list[JsonValue]:

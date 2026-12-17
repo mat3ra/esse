@@ -19,6 +19,8 @@ class TestFortranValue(unittest.TestCase):
         self.assertEqual(parse_fortran_literal("20.D0", "number"), 20)
         self.assertEqual(parse_fortran_literal(".TRUE.", "boolean"), True)
         self.assertEqual(parse_fortran_literal(" 'scf' ", "string"), "scf")
+        self.assertEqual(parse_fortran_literal("' '", "string"), "")
+        self.assertEqual(parse_fortran_literal("' a b '", "string"), " a b")
 
     def test_rejects_text_that_is_not_a_literal(self):
         for text, json_type in [("50 for the other cases", "integer"), ("2.5", "integer"), ("from_scratch", "string")]:

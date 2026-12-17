@@ -50,7 +50,7 @@ class ControlSchema(BaseModel):
     """
     A string describing the task to be performed. Options are: 'scf', 'nscf', 'bands', 'relax', 'md', 'vc-relax', 'vc-md'. (vc = variable-cell).
     """
-    title: Optional[str] = " "
+    title: Optional[str] = ""
     """
     reprinted on output.
     """

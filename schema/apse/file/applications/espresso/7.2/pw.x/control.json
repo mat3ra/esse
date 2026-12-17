@@ -21,7 +21,7 @@
         },
         "title": {
             "type": "string",
-            "default": " ",
+            "default": "",
             "description": "reprinted on output."
         },
         "verbosity": {
