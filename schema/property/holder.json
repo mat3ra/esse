@@ -28,6 +28,12 @@
                     "$ref": "../properties_directory/scalar/schottky_barrier_height_n.json"
                 },
                 {
+                    "$ref": "../properties_directory/scalar/specific_contact_resistivity_p.json"
+                },
+                {
+                    "$ref": "../properties_directory/scalar/specific_contact_resistivity_n.json"
+                },
+                {
                     "$ref": "../properties_directory/scalar/zero_point_energy.json"
                 },
                 {
@@ -89,6 +95,9 @@
                 },
                 {
                     "$ref": "../properties_directory/non-scalar/formation_energy_contributions.json"
+                },
+                {
+                    "$ref": "../properties_directory/non-scalar/effective_mass.json"
                 },
                 {
                     "$ref": "../properties_directory/non-scalar/phonon_dos.json"

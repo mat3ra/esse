@@ -1,0 +1,39 @@
+{
+    "$id": "core/reusable/effective-mass",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Effective mass schema",
+    "description": "Effective mass tensor of one band at a band edge.",
+    "type": "object",
+    "properties": {
+        "type": {
+            "description": "band edge the band belongs to",
+            "type": "string",
+            "enum": [
+                "valence",
+                "conduction"
+            ]
+        },
+        "bandIndex": {
+            "description": "index of the band",
+            "type": "integer"
+        },
+        "kpoint": {
+            "description": "band edge k-point in crystal coordinates",
+            "$ref": "kpoint.json"
+        },
+        "masses": {
+            "description": "principal effective masses in units of the electron mass, positive for the carrier; for a degenerate band edge, the density-of-states mass three times",
+            "$ref": "../primitive/array_of_3_numbers.json"
+        },
+        "directions": {
+            "description": "principal directions as Cartesian unit vectors, one per mass; absent for a degenerate band edge",
+            "$ref": "../abstract/matrix_3x3.json"
+        }
+    },
+    "required": [
+        "type",
+        "bandIndex",
+        "kpoint",
+        "masses"
+    ]
+}

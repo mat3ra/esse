@@ -18,14 +18,14 @@ class Units(Enum):
     eV = "eV"
 
 
-class Units283(Enum):
+class Units285(Enum):
     eV = "eV"
     Ry = "Ry"
     hartree = "hartree"
 
 
 class Electronic(BaseModel):
-    units: Optional[Units283] = None
+    units: Optional[Units285] = None
     """
     units for force tolerance
     """

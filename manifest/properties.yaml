@@ -146,6 +146,16 @@ schottky_barrier_height_n:
     units: eV
   schemaId: properties-directory/scalar/schottky-barrier-height-n
 
+specific_contact_resistivity_p:
+  defaults:
+    units: ohm*cm^2
+  schemaId: properties-directory/scalar/specific-contact-resistivity-p
+
+specific_contact_resistivity_n:
+  defaults:
+    units: ohm*cm^2
+  schemaId: properties-directory/scalar/specific-contact-resistivity-n
+
 # NON-SCALAR
 phonon_dos:
   defaults:
@@ -178,6 +188,11 @@ total_energy_contributions:
 formation_energy_contributions:
   defaults:
   schemaId: properties-directory/non-scalar/formation-energy-contributions
+  isResult: true
+
+effective_mass:
+  defaults:
+  schemaId: properties-directory/non-scalar/effective-mass
   isResult: true
 
 band_gaps:

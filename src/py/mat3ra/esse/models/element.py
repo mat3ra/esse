@@ -154,16 +154,16 @@ class AtomicRadius(BaseModel):
     value: float
 
 
-class Name503(Enum):
+class Name504(Enum):
     electronegativity = "electronegativity"
 
 
 class Electronegativity(BaseModel):
-    name: Name503
+    name: Name504
     value: float
 
 
-class Name504(Enum):
+class Name505(Enum):
     ionization_potential = "ionization_potential"
 
 
@@ -179,7 +179,7 @@ class Units200(Enum):
 
 
 class IonizationPotentialElementalPropertySchema(BaseModel):
-    name: Name504
+    name: Name505
     units: Units200
     value: float
 
