@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict
 class Subtype(Enum):
     paw = "paw"
     nc = "nc"
+    nc_fr = "nc-fr"
     us = "us"
     any = "any"
 

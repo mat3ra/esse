@@ -46,6 +46,8 @@ class ScalarPropertyEnum(Enum):
     valence_band_offset = "valence_band_offset"
     schottky_barrier_height_p = "schottky_barrier_height_p"
     schottky_barrier_height_n = "schottky_barrier_height_n"
+    specific_contact_resistivity_p = "specific_contact_resistivity_p"
+    specific_contact_resistivity_n = "specific_contact_resistivity_n"
     zero_point_energy = "zero_point_energy"
 
 
@@ -85,6 +87,7 @@ class ObjectPropertyEnum(Enum):
 
 class ArrayOfObjectsPropertyEnum(Enum):
     formation_energy_contributions = "formation_energy_contributions"
+    effective_mass = "effective_mass"
 
 
 class ProtoPropertyEnum(Enum):

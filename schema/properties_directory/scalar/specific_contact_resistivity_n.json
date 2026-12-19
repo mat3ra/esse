@@ -1,0 +1,25 @@
+{
+    "$id": "properties-directory/scalar/specific-contact-resistivity-n",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Specific contact resistivity n-type property schema",
+    "type": "object",
+    "allOf": [
+        {
+            "$ref": "../../core/primitive/scalar.json"
+        }
+    ],
+    "properties": {
+        "name": {
+            "enum": [
+                "specific_contact_resistivity_n"
+            ]
+        },
+        "units": {
+            "$ref": "../../definitions/units.json#/specific_contact_resistivity"
+        }
+    },
+    "required": [
+        "name",
+        "units"
+    ]
+}

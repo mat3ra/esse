@@ -68,6 +68,11 @@
             "eV/A^2"
         ]
     },
+    "specific_contact_resistivity": {
+        "enum": [
+            "ohm*cm^2"
+        ]
+    },
     "force": {
         "enum": [
             "eV/bohr",

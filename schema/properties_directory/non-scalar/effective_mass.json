@@ -1,0 +1,24 @@
+{
+    "$id": "properties-directory/non-scalar/effective-mass",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Effective mass property schema",
+    "description": "Effective mass tensors of the bands at the valence and conduction band edges.",
+    "type": "object",
+    "properties": {
+        "name": {
+            "enum": [
+                "effective_mass"
+            ]
+        },
+        "values": {
+            "type": "array",
+            "items": {
+                "$ref": "../../core/reusable/effective_mass.json"
+            }
+        }
+    },
+    "required": [
+        "name",
+        "values"
+    ]
+}
