@@ -14,7 +14,7 @@
             ]
         },
         "bandIndex": {
-            "description": "index of the band",
+            "description": "1-based band index as numbered by pw.x (with spin-orbit, the first state of the Kramers pair)",
             "type": "integer"
         },
         "kpoint": {

@@ -30,7 +30,7 @@ class EffectiveMassSchema(BaseModel):
     """
     bandIndex: int
     """
-    index of the band
+    1-based band index as numbered by pw.x (with spin-orbit, the first state of the Kramers pair)
     """
     kpoint: List[float] = Field(..., max_length=3, min_length=3, title="kpoint schema")
     """
