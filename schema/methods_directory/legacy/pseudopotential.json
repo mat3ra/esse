@@ -16,6 +16,7 @@
             "enum": [
                 "paw",
                 "nc",
+                "nc-fr",
                 "us",
                 "any"
             ],
