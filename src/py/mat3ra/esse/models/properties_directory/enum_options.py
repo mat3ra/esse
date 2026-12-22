@@ -46,6 +46,7 @@ class ScalarPropertyEnum(Enum):
     valence_band_offset = "valence_band_offset"
     schottky_barrier_height_p = "schottky_barrier_height_p"
     schottky_barrier_height_n = "schottky_barrier_height_n"
+    work_function = "work_function"
     zero_point_energy = "zero_point_energy"
 
 

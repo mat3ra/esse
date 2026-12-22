@@ -28,6 +28,9 @@
                     "$ref": "../properties_directory/scalar/schottky_barrier_height_n.json"
                 },
                 {
+                    "$ref": "../properties_directory/scalar/work_function.json"
+                },
+                {
                     "$ref": "../properties_directory/scalar/zero_point_energy.json"
                 },
                 {
