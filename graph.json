@@ -1,18 +1,18 @@
 {
     "meta": {
-        "nodeCount": 579,
-        "edgeCount": 941,
+        "nodeCount": 580,
+        "edgeCount": 943,
         "edgeCountsByKind": {
-            "extends": 382,
+            "extends": 383,
             "contains": 386,
-            "variant": 173
+            "variant": 174
         },
         "layerCounts": {
             "abstract": 9,
             "application-parsing": 17,
             "category": 152,
             "definition": 4,
-            "directory": 165,
+            "directory": 166,
             "entity": 11,
             "entity-component": 108,
             "in-memory-entity": 7,
@@ -22,7 +22,7 @@
             "system": 38
         },
         "sameDocumentRefCount": 20,
-        "schemasWithExample": 218,
+        "schemasWithExample": 219,
         "isolatedNodeCount": 36
     },
     "nodes": [
@@ -38,7 +38,7 @@
             "outDegree": 0,
             "propertyCount": 69,
             "hasExample": true,
-            "x": 1792.42,
+            "x": 1802.29,
             "y": 0
         },
         {
@@ -53,7 +53,7 @@
             "outDegree": 0,
             "propertyCount": 29,
             "hasExample": true,
-            "x": 1786.12,
+            "x": 1795.99,
             "y": 61.69
         },
         {
@@ -68,7 +68,7 @@
             "outDegree": 4,
             "propertyCount": 7,
             "hasExample": false,
-            "x": 1801.33,
+            "x": 1811.22,
             "y": 124.57
         },
         {
@@ -83,8 +83,8 @@
             "outDegree": 1,
             "propertyCount": 2,
             "hasExample": true,
-            "x": 1782.37,
-            "y": 185.26
+            "x": 1792.29,
+            "y": 185.27
         },
         {
             "id": "apse/db/third-party-sources",
@@ -98,7 +98,7 @@
             "outDegree": 0,
             "propertyCount": 1,
             "hasExample": false,
-            "x": 1791.72,
+            "x": 1801.68,
             "y": 249.01
         },
         {
@@ -113,7 +113,7 @@
             "outDegree": 10,
             "propertyCount": 10,
             "hasExample": true,
-            "x": 1783.75,
+            "x": 1793.76,
             "y": 311
         },
         {
@@ -128,8 +128,8 @@
             "outDegree": 3,
             "propertyCount": 2,
             "hasExample": false,
-            "x": 1756.8,
-            "y": 369.2
+            "x": 1766.88,
+            "y": 369.23
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/atomic-species",
@@ -143,8 +143,8 @@
             "outDegree": 0,
             "propertyCount": 1,
             "hasExample": false,
-            "x": 1746.86,
-            "y": 430.56
+            "x": 1757.01,
+            "y": 430.6
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/cell",
@@ -158,8 +158,8 @@
             "outDegree": 0,
             "propertyCount": 5,
             "hasExample": false,
-            "x": 1716.36,
-            "y": 486.46
+            "x": 1726.59,
+            "y": 486.55
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/cell-parameters",
@@ -173,8 +173,8 @@
             "outDegree": 3,
             "propertyCount": 2,
             "hasExample": false,
-            "x": 1698.1,
-            "y": 545.27
+            "x": 1708.43,
+            "y": 545.39
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/control",
@@ -188,8 +188,8 @@
             "outDegree": 0,
             "propertyCount": 31,
             "hasExample": false,
-            "x": 1693.91,
-            "y": 609.18
+            "x": 1704.34,
+            "y": 609.31
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/electrons",
@@ -203,8 +203,8 @@
             "outDegree": 1,
             "propertyCount": 27,
             "hasExample": false,
-            "x": 1671.54,
-            "y": 667.15
+            "x": 1682.09,
+            "y": 667.32
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/hubbard",
@@ -218,8 +218,8 @@
             "outDegree": 0,
             "propertyCount": 2,
             "hasExample": false,
-            "x": 1636.8,
-            "y": 719.74
+            "x": 1647.47,
+            "y": 719.99
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/ions",
@@ -233,8 +233,8 @@
             "outDegree": 0,
             "propertyCount": 24,
             "hasExample": false,
-            "x": 1629.77,
-            "y": 784.86
+            "x": 1640.59,
+            "y": 785.12
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/k-points",
@@ -248,8 +248,8 @@
             "outDegree": 0,
             "propertyCount": 2,
             "hasExample": false,
-            "x": 1588.18,
-            "y": 833.54
+            "x": 1599.12,
+            "y": 833.9
         },
         {
             "id": "apse/file/applications/espresso/7.2/pw.x/system",
@@ -263,8 +263,8 @@
             "outDegree": 0,
             "propertyCount": 104,
             "hasExample": false,
-            "x": 1548.01,
-            "y": 881.91
+            "x": 1559.09,
+            "y": 882.39
         },
         {
             "id": "apse/materials/builders/slab/pymatgen/parameters",
@@ -278,8 +278,8 @@
             "outDegree": 0,
             "propertyCount": 4,
             "hasExample": true,
-            "x": 1529.48,
-            "y": 942.72
+            "x": 1540.73,
+            "y": 943.25
         },
         {
             "id": "compute/nodes/base",
@@ -376,8 +376,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 1490.64,
-            "y": 991.37
+            "x": 1502.04,
+            "y": 992.02
         },
         {
             "id": "context-providers-directory/by-application/nwchem-total-energy-context-provider",
@@ -396,8 +396,8 @@
                 "catalogue": "context-providers",
                 "scope": "by-application"
             },
-            "x": 1455.17,
-            "y": 1041.97
+            "x": 1466.74,
+            "y": 1042.74
         },
         {
             "id": "context-providers-directory/by-application/qe-neb-context-provider",
@@ -416,8 +416,8 @@
                 "catalogue": "context-providers",
                 "scope": "by-application"
             },
-            "x": 1423.92,
-            "y": 1095.87
+            "x": 1435.68,
+            "y": 1096.75
         },
         {
             "id": "context-providers-directory/by-application/qe-pwx-base-context-provider",
@@ -436,8 +436,8 @@
                 "catalogue": "context-providers",
                 "scope": "by-application"
             },
-            "x": 1385.48,
-            "y": 1144.56
+            "x": 1397.42,
+            "y": 1145.58
         },
         {
             "id": "context-providers-directory/by-application/qe-pwx-context-provider",
@@ -456,8 +456,8 @@
                 "catalogue": "context-providers",
                 "scope": "by-application"
             },
-            "x": 1341.07,
-            "y": 1188.09
+            "x": 1353.18,
+            "y": 1189.28
         },
         {
             "id": "context-providers-directory/by-application/vasp-context-provider",
@@ -476,8 +476,8 @@
                 "catalogue": "context-providers",
                 "scope": "by-application"
             },
-            "x": 1295.37,
-            "y": 1229.97
+            "x": 1307.65,
+            "y": 1231.35
         },
         {
             "id": "context-providers-directory/by-application/vasp-neb-context-provider",
@@ -496,8 +496,8 @@
                 "catalogue": "context-providers",
                 "scope": "by-application"
             },
-            "x": 1266.86,
-            "y": 1288.92
+            "x": 1279.39,
+            "y": 1290.42
         },
         {
             "id": "context-providers-directory/collinear-magnetization-context-provider",
@@ -515,8 +515,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 1213.05,
-            "y": 1322.54
+            "x": 1225.73,
+            "y": 1324.28
         },
         {
             "id": "context-providers-directory/enum",
@@ -534,8 +534,8 @@
                 "catalogue": "context-providers",
                 "role": "enum-options"
             },
-            "x": 1172.29,
-            "y": 1370.18
+            "x": 1185.19,
+            "y": 1372.1
         },
         {
             "id": "context-providers-directory/hubbard-j-context-provider",
@@ -553,8 +553,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 1127.1,
-            "y": 1413.34
+            "x": 1140.21,
+            "y": 1415.48
         },
         {
             "id": "context-providers-directory/hubbard-legacy-context-provider",
@@ -572,8 +572,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 1067.12,
-            "y": 1437.23
+            "x": 1080.35,
+            "y": 1439.66
         },
         {
             "id": "context-providers-directory/hubbard-u-context-provider",
@@ -591,8 +591,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 1017.65,
-            "y": 1474.33
+            "x": 1031.08,
+            "y": 1477.02
         },
         {
             "id": "context-providers-directory/hubbard-v-context-provider",
@@ -610,8 +610,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 966.87,
-            "y": 1509.69
+            "x": 980.49,
+            "y": 1512.66
         },
         {
             "id": "context-providers-directory/ion-dynamics-context-provider",
@@ -629,8 +629,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 919.64,
-            "y": 1551.36
+            "x": 933.48,
+            "y": 1554.59
         },
         {
             "id": "context-providers-directory/ml-settings-context-provider",
@@ -648,8 +648,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 862.26,
-            "y": 1576.17
+            "x": 876.25,
+            "y": 1579.73
         },
         {
             "id": "context-providers-directory/ml-train-test-split-context-provider",
@@ -667,8 +667,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 804.19,
-            "y": 1598.72
+            "x": 818.31,
+            "y": 1602.62
         },
         {
             "id": "context-providers-directory/neb-data-provider",
@@ -686,8 +686,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 747.11,
-            "y": 1622.44
+            "x": 761.37,
+            "y": 1626.69
         },
         {
             "id": "context-providers-directory/non-collinear-magnetization-context-provider",
@@ -705,8 +705,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 692.46,
-            "y": 1651.54
+            "x": 706.91,
+            "y": 1656.14
         },
         {
             "id": "context-providers-directory/planewave-cutoffs-context-provider",
@@ -724,8 +724,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 641.86,
-            "y": 1692.44
+            "x": 656.58,
+            "y": 1697.37
         },
         {
             "id": "context-providers-directory/points-grid-data-provider",
@@ -743,8 +743,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 575.81,
-            "y": 1692.27
+            "x": 590.53,
+            "y": 1697.64
         },
         {
             "id": "context-providers-directory/points-path-data-provider",
@@ -762,8 +762,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 518.84,
-            "y": 1717.04
+            "x": 533.73,
+            "y": 1722.8
         },
         {
             "id": "context-providers-directory/points-path-data-provider-rendering",
@@ -781,8 +781,8 @@
                 "catalogue": "context-providers",
                 "scope": "generic"
             },
-            "x": 459.42,
-            "y": 1734.53
+            "x": 474.44,
+            "y": 1740.71
         },
         {
             "id": "core/abstract/2d-data",
@@ -1827,7 +1827,7 @@
             "description": "",
             "domain": "core",
             "layer": "reusable",
-            "inDegree": 19,
+            "inDegree": 20,
             "outDegree": 3,
             "propertyCount": 2,
             "hasExample": true,
@@ -5200,8 +5200,8 @@
                 "catalogue": "methods",
                 "legacy": "true"
             },
-            "x": 398.57,
-            "y": 1746.23
+            "x": 413.67,
+            "y": 1752.85
         },
         {
             "id": "methods-directory/legacy/pseudopotential",
@@ -5219,8 +5219,8 @@
                 "catalogue": "methods",
                 "legacy": "true"
             },
-            "x": 340.42,
-            "y": 1771.25
+            "x": 355.71,
+            "y": 1778.3
         },
         {
             "id": "methods-directory/legacy/regression",
@@ -5238,8 +5238,8 @@
                 "catalogue": "methods",
                 "legacy": "true"
             },
-            "x": 277.47,
-            "y": 1771.65
+            "x": 292.76,
+            "y": 1779.19
         },
         {
             "id": "methods-directory/legacy/unknown",
@@ -5257,8 +5257,8 @@
                 "catalogue": "methods",
                 "legacy": "true"
             },
-            "x": 218.18,
-            "y": 1796.89
+            "x": 233.68,
+            "y": 1804.89
         },
         {
             "id": "methods-directory/mathematical/cg",
@@ -5280,8 +5280,8 @@
                 "tier3": "ordern",
                 "type": "cg"
             },
-            "x": 155.66,
-            "y": 1799.11
+            "x": 171.18,
+            "y": 1807.62
         },
         {
             "id": "methods-directory/mathematical/davidson",
@@ -5302,8 +5302,8 @@
                 "tier2": "diag",
                 "type": "davidson"
             },
-            "x": 92.65,
-            "y": 1787.59
+            "x": 108.08,
+            "y": 1796.61
         },
         {
             "id": "methods-directory/mathematical/regression",
@@ -5323,8 +5323,8 @@
                 "subtype": "least_squares|ridge",
                 "type": "linear|kernel_ridge"
             },
-            "x": 31.05,
-            "y": 1798.91
+            "x": 46.58,
+            "y": 1808.44
         },
         {
             "id": "methods-directory/mathematical/regression/data",
@@ -5342,8 +5342,8 @@
                 "branch": "mathematical",
                 "catalogue": "methods"
             },
-            "x": -31.22,
-            "y": 1808.24
+            "x": -15.61,
+            "y": 1818.31
         },
         {
             "id": "methods-directory/mathematical/regression/dataset",
@@ -5361,8 +5361,8 @@
                 "branch": "mathematical",
                 "catalogue": "methods"
             },
-            "x": -93.67,
-            "y": 1807.22
+            "x": -78.07,
+            "y": 1817.83
         },
         {
             "id": "methods-directory/mathematical/regression/kernel-ridge/data-per-property",
@@ -5380,8 +5380,8 @@
                 "branch": "mathematical",
                 "catalogue": "methods"
             },
-            "x": -156.01,
-            "y": 1803.13
+            "x": -140.44,
+            "y": 1814.31
         },
         {
             "id": "methods-directory/mathematical/regression/linear/data-per-property",
@@ -5399,8 +5399,8 @@
                 "branch": "mathematical",
                 "catalogue": "methods"
             },
-            "x": -217.31,
-            "y": 1789.69
+            "x": -201.85,
+            "y": 1801.43
         },
         {
             "id": "methods-directory/mathematical/regression/per-feature-item",
@@ -5418,8 +5418,8 @@
                 "branch": "mathematical",
                 "catalogue": "methods"
             },
-            "x": -278.13,
-            "y": 1775.89
+            "x": -262.8,
+            "y": 1788.2
         },
         {
             "id": "methods-directory/mathematical/regression/precision",
@@ -5437,8 +5437,8 @@
                 "branch": "mathematical",
                 "catalogue": "methods"
             },
-            "x": -339.87,
-            "y": 1768.37
+            "x": -324.61,
+            "y": 1781.26
         },
         {
             "id": "methods-directory/mathematical/regression/precision-per-property",
@@ -5456,8 +5456,8 @@
                 "branch": "mathematical",
                 "catalogue": "methods"
             },
-            "x": -399.57,
-            "y": 1750.63
+            "x": -384.48,
+            "y": 1764.11
         },
         {
             "id": "methods-directory/physical/ao/dunning",
@@ -5479,8 +5479,8 @@
                 "tier2": "wf",
                 "type": "ao"
             },
-            "x": -456.36,
-            "y": 1722.98
+            "x": -441.54,
+            "y": 1737.02
         },
         {
             "id": "methods-directory/physical/ao/enum-options",
@@ -5498,8 +5498,8 @@
                 "catalogue": "methods",
                 "role": "enum-options"
             },
-            "x": -516.91,
-            "y": 1710.65
+            "x": -502.21,
+            "y": 1725.3
         },
         {
             "id": "methods-directory/physical/ao/other",
@@ -5521,8 +5521,8 @@
                 "tier2": "wf",
                 "type": "ao"
             },
-            "x": -580.59,
-            "y": 1706.32
+            "x": -565.93,
+            "y": 1721.63
         },
         {
             "id": "methods-directory/physical/ao/pople",
@@ -5544,8 +5544,8 @@
                 "tier2": "wf",
                 "type": "ao"
             },
-            "x": -632.45,
-            "y": 1667.63
+            "x": -618.2,
+            "y": 1683.48
         },
         {
             "id": "methods-directory/physical/psp",
@@ -5567,8 +5567,8 @@
                 "tier2": "wf",
                 "type": "psp"
             },
-            "x": -697.14,
-            "y": 1662.73
+            "x": -682.94,
+            "y": 1679.27
         },
         {
             "id": "methods-directory/physical/psp/file",
@@ -5586,8 +5586,8 @@
                 "branch": "physical",
                 "catalogue": "methods"
             },
-            "x": -748.58,
-            "y": 1625.64
+            "x": -734.78,
+            "y": 1642.74
         },
         {
             "id": "methods-directory/physical/psp/file-data-item",
@@ -5605,8 +5605,8 @@
                 "branch": "physical",
                 "catalogue": "methods"
             },
-            "x": -808.39,
-            "y": 1607.08
+            "x": -794.79,
+            "y": 1624.84
         },
         {
             "id": "methods-directory/physical/pw",
@@ -5627,8 +5627,8 @@
                 "tier2": "wf",
                 "type": "pw"
             },
-            "x": -867.44,
-            "y": 1585.64
+            "x": -854.08,
+            "y": 1604.07
         },
         {
             "id": "methods-directory/physical/smearing",
@@ -5650,8 +5650,8 @@
                 "tier2": "wf",
                 "type": "smearing"
             },
-            "x": -908.61,
-            "y": 1532.76
+            "x": -895.85,
+            "y": 1551.65
         },
         {
             "id": "methods-directory/physical/tetrahedron",
@@ -5673,8 +5673,8 @@
                 "tier2": "wf",
                 "type": "tetrahedron"
             },
-            "x": -972.01,
-            "y": 1517.7
+            "x": -959.41,
+            "y": 1537.34
         },
         {
             "id": "model",
@@ -6466,8 +6466,8 @@
                 "tier3": "dft",
                 "type": "ksdft"
             },
-            "x": -1025.52,
-            "y": 1485.72
+            "x": -1013.29,
+            "y": 1505.99
         },
         {
             "id": "models-directory/gga",
@@ -6489,8 +6489,8 @@
                 "tier3": "dft",
                 "type": "ksdft"
             },
-            "x": -1063.74,
-            "y": 1432.68
+            "x": -1052.16,
+            "y": 1453.41
         },
         {
             "id": "models-directory/gw",
@@ -6512,8 +6512,8 @@
                 "tier3": "abin",
                 "type": "gw"
             },
-            "x": -1111.74,
-            "y": 1394.07
+            "x": -1100.62,
+            "y": 1415.39
         },
         {
             "id": "models-directory/hybrid",
@@ -6535,8 +6535,8 @@
                 "tier3": "dft",
                 "type": "ksdft"
             },
-            "x": -1165.56,
-            "y": 1362.32
+            "x": -1154.83,
+            "y": 1384.3
         },
         {
             "id": "models-directory/lda",
@@ -6558,8 +6558,8 @@
                 "tier3": "dft",
                 "type": "ksdft"
             },
-            "x": -1208.7,
-            "y": 1317.8
+            "x": -1198.53,
+            "y": 1340.33
         },
         {
             "id": "models-directory/legacy/any",
@@ -6577,8 +6577,8 @@
                 "catalogue": "models",
                 "legacy": "true"
             },
-            "x": -1256.54,
-            "y": 1278.42
+            "x": -1246.87,
+            "y": 1301.56
         },
         {
             "id": "models-directory/legacy/dft",
@@ -6596,8 +6596,8 @@
                 "catalogue": "models",
                 "legacy": "true"
             },
-            "x": -1309.31,
-            "y": 1243.21
+            "x": -1300.09,
+            "y": 1267.03
         },
         {
             "id": "models-directory/legacy/dft-gga",
@@ -6615,8 +6615,8 @@
                 "catalogue": "models",
                 "legacy": "true"
             },
-            "x": -1343.79,
-            "y": 1190.49
+            "x": -1335.25,
+            "y": 1214.78
         },
         {
             "id": "models-directory/legacy/dft-hybrid",
@@ -6634,8 +6634,8 @@
                 "catalogue": "models",
                 "legacy": "true"
             },
-            "x": -1394.71,
-            "y": 1152.19
+            "x": -1386.68,
+            "y": 1177.15
         },
         {
             "id": "models-directory/legacy/dft-lda",
@@ -6653,8 +6653,8 @@
                 "catalogue": "models",
                 "legacy": "true"
             },
-            "x": -1418.78,
-            "y": 1091.92
+            "x": -1411.56,
+            "y": 1117.21
         },
         {
             "id": "models-directory/legacy/ml",
@@ -6672,8 +6672,8 @@
                 "catalogue": "models",
                 "legacy": "true"
             },
-            "x": -1457.69,
-            "y": 1043.77
+            "x": -1451.12,
+            "y": 1069.6
         },
         {
             "id": "models-directory/legacy/unknown",
@@ -6691,8 +6691,8 @@
                 "catalogue": "models",
                 "legacy": "true"
             },
-            "x": -1490.37,
-            "y": 991.19
+            "x": -1484.52,
+            "y": 1017.47
         },
         {
             "id": "models-directory/mgga",
@@ -6714,8 +6714,8 @@
                 "tier3": "dft",
                 "type": "ksdft"
             },
-            "x": -1535.03,
-            "y": 946.14
+            "x": -1529.82,
+            "y": 973.06
         },
         {
             "id": "models-directory/re",
@@ -6736,8 +6736,8 @@
                 "tier3": "ml",
                 "type": "re"
             },
-            "x": -1549.49,
-            "y": 882.75
+            "x": -1545.18,
+            "y": 909.88
         },
         {
             "id": "project",
@@ -6769,8 +6769,8 @@
             "facets": {
                 "catalogue": "properties"
             },
-            "x": -1586.67,
-            "y": 832.75
+            "x": -1583.07,
+            "y": 860.42
         },
         {
             "id": "properties-directory/electronic-configuration",
@@ -6787,8 +6787,8 @@
             "facets": {
                 "catalogue": "properties"
             },
-            "x": -1608.07,
-            "y": 774.4
+            "x": -1605.33,
+            "y": 802.39
         },
         {
             "id": "properties-directory/elemental/atomic-radius",
@@ -6806,8 +6806,8 @@
                 "catalogue": "properties",
                 "valueShape": "elemental"
             },
-            "x": -1644.14,
-            "y": 722.97
+            "x": -1642.16,
+            "y": 751.5
         },
         {
             "id": "properties-directory/elemental/electronegativity",
@@ -6825,8 +6825,8 @@
                 "catalogue": "properties",
                 "valueShape": "elemental"
             },
-            "x": -1680.2,
-            "y": 670.61
+            "x": -1678.99,
+            "y": 699.69
         },
         {
             "id": "properties-directory/elemental/ionization-potential",
@@ -6844,8 +6844,8 @@
                 "catalogue": "properties",
                 "valueShape": "elemental"
             },
-            "x": -1691.66,
-            "y": 608.37
+            "x": -1691.4,
+            "y": 637.63
         },
         {
             "id": "properties-directory/enum-options",
@@ -6863,8 +6863,8 @@
                 "catalogue": "properties",
                 "role": "enum-options"
             },
-            "x": -1710.77,
-            "y": 549.34
+            "x": -1711.42,
+            "y": 578.9
         },
         {
             "id": "properties-directory/jupyter-notebook-endpoint",
@@ -6881,8 +6881,8 @@
             "facets": {
                 "catalogue": "properties"
             },
-            "x": -1730.28,
-            "y": 490.41
+            "x": -1731.84,
+            "y": 520.28
         },
         {
             "id": "properties-directory/non-scalar/average-potential-profile",
@@ -6904,8 +6904,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1748.29,
-            "y": 430.92
+            "x": -1750.79,
+            "y": 461.08
         },
         {
             "id": "properties-directory/non-scalar/band-gaps",
@@ -6928,8 +6928,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1756.92,
-            "y": 369.22
+            "x": -1760.4,
+            "y": 399.53
         },
         {
             "id": "properties-directory/non-scalar/band-structure",
@@ -6951,8 +6951,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1769.03,
-            "y": 308.43
+            "x": -1773.48,
+            "y": 338.94
         },
         {
             "id": "properties-directory/non-scalar/charge-density-profile",
@@ -6974,8 +6974,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1771.8,
-            "y": 246.24
+            "x": -1777.27,
+            "y": 276.8
         },
         {
             "id": "properties-directory/non-scalar/density-of-states",
@@ -6997,8 +6997,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1797.79,
-            "y": 186.86
+            "x": -1804.23,
+            "y": 217.86
         },
         {
             "id": "properties-directory/non-scalar/dielectric-tensor",
@@ -7020,8 +7020,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1781.45,
-            "y": 123.2
+            "x": -1788.96,
+            "y": 153.94
         },
         {
             "id": "properties-directory/non-scalar/eigenvalues-at-kpoints",
@@ -7044,8 +7044,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1808.45,
-            "y": 62.46
+            "x": -1816.98,
+            "y": 93.66
         },
         {
             "id": "properties-directory/non-scalar/file-content",
@@ -7067,8 +7067,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1795.26,
-            "y": 0
+            "x": -1804.86,
+            "y": 30.99
         },
         {
             "id": "properties-directory/non-scalar/final-structure",
@@ -7086,8 +7086,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1793.65,
-            "y": -61.95
+            "x": -1804.32,
+            "y": -30.98
         },
         {
             "id": "properties-directory/non-scalar/formation-energy-contributions",
@@ -7109,8 +7109,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1783.29,
-            "y": -123.32
+            "x": -1795.03,
+            "y": -92.53
         },
         {
             "id": "properties-directory/non-scalar/hubbard-u",
@@ -7133,8 +7133,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1795.46,
-            "y": -186.62
+            "x": -1808.32,
+            "y": -155.6
         },
         {
             "id": "properties-directory/non-scalar/hubbard-v",
@@ -7157,8 +7157,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1766.44,
-            "y": -245.49
+            "x": -1780.35,
+            "y": -214.98
         },
         {
             "id": "properties-directory/non-scalar/hubbard-v-nn",
@@ -7181,8 +7181,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1778.62,
-            "y": -310.1
+            "x": -1793.69,
+            "y": -279.36
         },
         {
             "id": "properties-directory/non-scalar/is-relaxed",
@@ -7200,8 +7200,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1752.18,
-            "y": -368.23
+            "x": -1768.32,
+            "y": -337.95
         },
         {
             "id": "properties-directory/non-scalar/phonon-dispersions",
@@ -7223,8 +7223,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1753.32,
-            "y": -432.15
+            "x": -1770.63,
+            "y": -401.85
         },
         {
             "id": "properties-directory/non-scalar/phonon-dos",
@@ -7246,8 +7246,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1735.94,
-            "y": -492.01
+            "x": -1754.37,
+            "y": -462.02
         },
         {
             "id": "properties-directory/non-scalar/potential-profile",
@@ -7269,8 +7269,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1718.49,
-            "y": -551.82
+            "x": -1738.05,
+            "y": -522.14
         },
         {
             "id": "properties-directory/non-scalar/reaction-energy-profile",
@@ -7292,8 +7292,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1685.77,
-            "y": -606.26
+            "x": -1706.36,
+            "y": -577.19
         },
         {
             "id": "properties-directory/non-scalar/stress-tensor",
@@ -7316,8 +7316,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1673.72,
-            "y": -668.02
+            "x": -1695.49,
+            "y": -639.18
         },
         {
             "id": "properties-directory/non-scalar/total-energy-contributions",
@@ -7340,8 +7340,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1649.1,
-            "y": -725.15
+            "x": -1671.98,
+            "y": -696.77
         },
         {
             "id": "properties-directory/non-scalar/vibrational-spectrum",
@@ -7363,8 +7363,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1604.46,
-            "y": -772.66
+            "x": -1628.28,
+            "y": -745.15
         },
         {
             "id": "properties-directory/non-scalar/wavefunction-amplitude",
@@ -7386,8 +7386,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1581.42,
-            "y": -829.99
+            "x": -1606.37,
+            "y": -802.92
         },
         {
             "id": "properties-directory/non-scalar/workflow",
@@ -7405,8 +7405,8 @@
                 "catalogue": "properties",
                 "valueShape": "non-scalar"
             },
-            "x": -1571.82,
-            "y": -895.47
+            "x": -1598.08,
+            "y": -868.57
         },
         {
             "id": "properties-directory/reusable/hubbard-parameters",
@@ -7423,8 +7423,8 @@
             "facets": {
                 "catalogue": "properties"
             },
-            "x": -1538.64,
-            "y": -948.37
+            "x": -1565.97,
+            "y": -922.13
         },
         {
             "id": "properties-directory/scalar/band-edge-conduction-min",
@@ -7447,8 +7447,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1483.97,
-            "y": -986.93
+            "x": -1512.1,
+            "y": -961.79
         },
         {
             "id": "properties-directory/scalar/band-edge-valence-max",
@@ -7471,8 +7471,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1455.95,
-            "y": -1042.53
+            "x": -1485.22,
+            "y": -1017.95
         },
         {
             "id": "properties-directory/scalar/defect-formation-energy",
@@ -7495,8 +7495,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1414.13,
-            "y": -1088.34
+            "x": -1444.35,
+            "y": -1064.61
         },
         {
             "id": "properties-directory/scalar/electron-affinity",
@@ -7519,8 +7519,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1388.95,
-            "y": -1147.42
+            "x": -1420.41,
+            "y": -1124.21
         },
         {
             "id": "properties-directory/scalar/fermi-energy",
@@ -7543,8 +7543,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1344.63,
-            "y": -1191.24
+            "x": -1377.02,
+            "y": -1168.95
         },
         {
             "id": "properties-directory/scalar/formation-energy",
@@ -7567,8 +7567,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1308.56,
-            "y": -1242.49
+            "x": -1342.05,
+            "y": -1220.96
         },
         {
             "id": "properties-directory/scalar/homo-energy",
@@ -7591,8 +7591,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1259.59,
-            "y": -1281.52
+            "x": -1293.92,
+            "y": -1261.02
         },
         {
             "id": "properties-directory/scalar/interfacial-energy",
@@ -7615,8 +7615,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1214.74,
-            "y": -1324.38
+            "x": -1250.01,
+            "y": -1304.84
         },
         {
             "id": "properties-directory/scalar/ionization-potential",
@@ -7639,8 +7639,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1175,
-            "y": -1373.34
+            "x": -1211.34,
+            "y": -1354.66
         },
         {
             "id": "properties-directory/scalar/lumo-energy",
@@ -7663,8 +7663,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1118.97,
-            "y": -1403.15
+            "x": -1155.99,
+            "y": -1385.69
         },
         {
             "id": "properties-directory/scalar/magnetization-absolute",
@@ -7687,8 +7687,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1073.84,
-            "y": -1446.28
+            "x": -1111.83,
+            "y": -1429.81
         },
         {
             "id": "properties-directory/scalar/magnetization-total",
@@ -7711,8 +7711,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -1019.64,
-            "y": -1477.2
+            "x": -1058.33,
+            "y": -1461.93
         },
         {
             "id": "properties-directory/scalar/pressure",
@@ -7735,8 +7735,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -961.86,
-            "y": -1501.86
+            "x": -1001.12,
+            "y": -1487.89
         },
         {
             "id": "properties-directory/scalar/reaction-energy-barrier",
@@ -7759,8 +7759,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -922.59,
-            "y": -1556.34
+            "x": -963.1,
+            "y": -1543.25
         },
         {
             "id": "properties-directory/scalar/schottky-barrier-height-n",
@@ -7782,8 +7782,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -865.77,
-            "y": -1582.59
+            "x": -906.9,
+            "y": -1570.79
         },
         {
             "id": "properties-directory/scalar/schottky-barrier-height-p",
@@ -7805,8 +7805,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -800.88,
-            "y": -1592.14
+            "x": -842.24,
+            "y": -1581.84
         },
         {
             "id": "properties-directory/scalar/surface-energy",
@@ -7829,8 +7829,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -753.4,
-            "y": -1636.12
+            "x": -795.8,
+            "y": -1626.91
         },
         {
             "id": "properties-directory/scalar/thermal-correction-to-energy",
@@ -7853,8 +7853,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -698.84,
-            "y": -1666.77
+            "x": -741.98,
+            "y": -1658.83
         },
         {
             "id": "properties-directory/scalar/thermal-correction-to-enthalpy",
@@ -7877,8 +7877,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -641.95,
-            "y": -1692.68
+            "x": -685.72,
+            "y": -1686.08
         },
         {
             "id": "properties-directory/scalar/total-energy",
@@ -7901,8 +7901,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -575.27,
-            "y": -1690.7
+            "x": -619.01,
+            "y": -1685.69
         },
         {
             "id": "properties-directory/scalar/total-force",
@@ -7925,8 +7925,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -523.58,
-            "y": -1732.73
+            "x": -568.34,
+            "y": -1728.96
         },
         {
             "id": "properties-directory/scalar/valence-band-offset",
@@ -7948,8 +7948,31 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -459.26,
-            "y": -1733.91
+            "x": -504.07,
+            "y": -1731.7
+        },
+        {
+            "id": "properties-directory/scalar/work-function",
+            "path": "schema/properties_directory/scalar/work_function.json",
+            "publishedPath": "schema/properties_directory/scalar/work_function.json",
+            "title": "Work function property schema",
+            "description": "",
+            "domain": "properties_directory",
+            "layer": "directory",
+            "inDegree": 1,
+            "outDegree": 1,
+            "propertyCount": 1,
+            "hasExample": true,
+            "manifest": {
+                "name": "work_function",
+                "defaultUnits": "eV"
+            },
+            "facets": {
+                "catalogue": "properties",
+                "valueShape": "scalar"
+            },
+            "x": -441.73,
+            "y": -1737.75
         },
         {
             "id": "properties-directory/scalar/zero-point-energy",
@@ -7972,8 +7995,8 @@
                 "catalogue": "properties",
                 "valueShape": "scalar"
             },
-            "x": -400.11,
-            "y": -1752.98
+            "x": -384.99,
+            "y": -1766.46
         },
         {
             "id": "properties-directory/structural/atomic-forces",
@@ -7996,8 +8019,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": -338.93,
-            "y": -1763.51
+            "x": -323.72,
+            "y": -1776.39
         },
         {
             "id": "properties-directory/structural/basis",
@@ -8019,8 +8042,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": -277.3,
-            "y": -1770.6
+            "x": -262.03,
+            "y": -1782.9
         },
         {
             "id": "properties-directory/structural/basis-with-atomic-properties",
@@ -8038,8 +8061,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": -217.26,
-            "y": -1789.33
+            "x": -201.81,
+            "y": -1801.07
         },
         {
             "id": "properties-directory/structural/basis/atomic-constraint",
@@ -8057,8 +8080,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": -155.41,
-            "y": -1796.13
+            "x": -139.9,
+            "y": -1807.3
         },
         {
             "id": "properties-directory/structural/basis/atomic-constraints",
@@ -8079,8 +8102,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": -93.09,
-            "y": -1795.97
+            "x": -77.58,
+            "y": -1806.58
         },
         {
             "id": "properties-directory/structural/basis/atomic-constraints-property",
@@ -8098,8 +8121,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": -31.25,
-            "y": -1810.14
+            "x": -15.62,
+            "y": -1820.21
         },
         {
             "id": "properties-directory/structural/basis/atomic-coordinate",
@@ -8117,8 +8140,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 30.85,
-            "y": -1787.31
+            "x": 46.28,
+            "y": -1796.85
         },
         {
             "id": "properties-directory/structural/basis/atomic-coordinates",
@@ -8136,8 +8159,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 93.52,
-            "y": -1804.32
+            "x": 109.09,
+            "y": -1813.33
         },
         {
             "id": "properties-directory/structural/basis/atomic-element",
@@ -8155,8 +8178,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 156.05,
-            "y": -1803.62
+            "x": 171.61,
+            "y": -1812.12
         },
         {
             "id": "properties-directory/structural/basis/atomic-elements",
@@ -8174,8 +8197,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 216.72,
-            "y": -1784.85
+            "x": 232.12,
+            "y": -1792.86
         },
         {
             "id": "properties-directory/structural/basis/atomic-label",
@@ -8193,8 +8216,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 277.19,
-            "y": -1769.86
+            "x": 292.47,
+            "y": -1777.39
         },
         {
             "id": "properties-directory/structural/basis/atomic-labels",
@@ -8212,8 +8235,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 338.53,
-            "y": -1761.41
+            "x": 353.75,
+            "y": -1768.48
         },
         {
             "id": "properties-directory/structural/basis/atomic-properties",
@@ -8231,8 +8254,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 399.51,
-            "y": -1750.38
+            "x": 414.65,
+            "y": -1756.99
         },
         {
             "id": "properties-directory/structural/basis/atomic-property",
@@ -8250,8 +8273,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 462.41,
-            "y": -1745.82
+            "x": 477.51,
+            "y": -1751.98
         },
         {
             "id": "properties-directory/structural/basis/bonds",
@@ -8273,8 +8296,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 523.24,
-            "y": -1731.6
+            "x": 538.23,
+            "y": -1737.33
         },
         {
             "id": "properties-directory/structural/basis/boundary-conditions",
@@ -8292,8 +8315,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 580.63,
-            "y": -1706.45
+            "x": 595.45,
+            "y": -1711.78
         },
         {
             "id": "properties-directory/structural/basis/units-enum",
@@ -8311,8 +8334,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 639.45,
-            "y": -1686.08
+            "x": 654.13,
+            "y": -1691.03
         },
         {
             "id": "properties-directory/structural/density",
@@ -8334,8 +8357,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 694.67,
-            "y": -1656.82
+            "x": 709.16,
+            "y": -1661.41
         },
         {
             "id": "properties-directory/structural/elemental-ratio",
@@ -8356,8 +8379,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 750.65,
-            "y": -1630.14
+            "x": 764.97,
+            "y": -1634.37
         },
         {
             "id": "properties-directory/structural/inchi",
@@ -8378,8 +8401,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 805.98,
-            "y": -1602.28
+            "x": 820.12,
+            "y": -1606.17
         },
         {
             "id": "properties-directory/structural/inchi-key",
@@ -8400,8 +8423,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 867.29,
-            "y": -1585.36
+            "x": 881.33,
+            "y": -1588.89
         },
         {
             "id": "properties-directory/structural/lattice",
@@ -8423,8 +8446,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 913.26,
-            "y": -1540.6
+            "x": 927.05,
+            "y": -1543.86
         },
         {
             "id": "properties-directory/structural/lattice/type-enum",
@@ -8442,8 +8465,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 967.6,
-            "y": -1510.82
+            "x": 981.21,
+            "y": -1513.78
         },
         {
             "id": "properties-directory/structural/lattice/type-extended-enum",
@@ -8461,8 +8484,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1026.68,
-            "y": -1487.4
+            "x": 1040.17,
+            "y": -1490.05
         },
         {
             "id": "properties-directory/structural/lattice/units",
@@ -8480,8 +8503,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1071.87,
-            "y": -1443.62
+            "x": 1085.13,
+            "y": -1446.03
         },
         {
             "id": "properties-directory/structural/lattice/units/angle-enum",
@@ -8499,8 +8522,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1119.36,
-            "y": -1403.63
+            "x": 1132.42,
+            "y": -1405.81
         },
         {
             "id": "properties-directory/structural/lattice/units/length-enum",
@@ -8518,8 +8541,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1174.85,
-            "y": -1373.17
+            "x": 1187.76,
+            "y": -1375.08
         },
         {
             "id": "properties-directory/structural/lattice/vectors",
@@ -8537,8 +8560,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1212.86,
-            "y": -1322.33
+            "x": 1225.53,
+            "y": -1324.07
         },
         {
             "id": "properties-directory/structural/lattice/vectors/units-enum",
@@ -8556,8 +8579,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1269.14,
-            "y": -1291.24
+            "x": 1281.68,
+            "y": -1292.73
         },
         {
             "id": "properties-directory/structural/magnetic-moments",
@@ -8580,8 +8603,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1298.49,
-            "y": -1232.93
+            "x": 1310.78,
+            "y": -1234.3
         },
         {
             "id": "properties-directory/structural/molecular-pattern",
@@ -8599,8 +8622,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1334.99,
-            "y": -1182.7
+            "x": 1347.08,
+            "y": -1183.92
         },
         {
             "id": "properties-directory/structural/p-norm",
@@ -8621,8 +8644,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1382.71,
-            "y": -1142.27
+            "x": 1394.64,
+            "y": -1143.3
         },
         {
             "id": "properties-directory/structural/patterns/functional-group",
@@ -8640,8 +8663,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1432.57,
-            "y": -1102.53
+            "x": 1444.35,
+            "y": -1103.38
         },
         {
             "id": "properties-directory/structural/patterns/ring",
@@ -8659,8 +8682,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1452.76,
-            "y": -1040.24
+            "x": 1464.32,
+            "y": -1041.02
         },
         {
             "id": "properties-directory/structural/patterns/special-bond",
@@ -8678,8 +8701,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1503.57,
-            "y": -999.97
+            "x": 1515,
+            "y": -1000.58
         },
         {
             "id": "properties-directory/structural/symmetry",
@@ -8701,8 +8724,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1536.13,
-            "y": -946.82
+            "x": 1547.4,
+            "y": -947.33
         },
         {
             "id": "properties-directory/structural/volume",
@@ -8724,8 +8747,8 @@
                 "catalogue": "properties",
                 "valueShape": "structural"
             },
-            "x": 1548.74,
-            "y": -882.32
+            "x": 1559.82,
+            "y": -882.8
         },
         {
             "id": "properties-directory/workflow/convergence/electronic",
@@ -8748,8 +8771,8 @@
                 "catalogue": "properties",
                 "valueShape": "workflow"
             },
-            "x": 1586.36,
-            "y": -832.59
+            "x": 1597.3,
+            "y": -832.96
         },
         {
             "id": "properties-directory/workflow/convergence/ionic",
@@ -8772,8 +8795,8 @@
                 "catalogue": "properties",
                 "valueShape": "workflow"
             },
-            "x": 1605.88,
-            "y": -773.35
+            "x": 1616.68,
+            "y": -773.67
         },
         {
             "id": "properties-directory/workflow/convergence/kpoint",
@@ -8791,8 +8814,8 @@
                 "catalogue": "properties",
                 "valueShape": "workflow"
             },
-            "x": 1651.34,
-            "y": -726.14
+            "x": 1662.02,
+            "y": -726.35
         },
         {
             "id": "property/holder",
@@ -8804,7 +8827,7 @@
             "layer": "entity-component",
             "ownerEntity": "property",
             "inDegree": 0,
-            "outDegree": 46,
+            "outDegree": 47,
             "propertyCount": 7,
             "hasExample": true,
             "x": -350.65,
@@ -8874,8 +8897,8 @@
                 "catalogue": "software",
                 "softwareKind": "modeling"
             },
-            "x": 1670.93,
-            "y": -666.91
+            "x": 1681.49,
+            "y": -667.08
         },
         {
             "id": "software-directory/modeling/espresso",
@@ -8893,8 +8916,8 @@
                 "catalogue": "software",
                 "softwareKind": "modeling"
             },
-            "x": 1691.21,
-            "y": -608.22
+            "x": 1701.65,
+            "y": -608.35
         },
         {
             "id": "software-directory/modeling/espresso/arguments",
@@ -8912,8 +8935,8 @@
                 "catalogue": "software",
                 "softwareKind": "modeling"
             },
-            "x": 1703.91,
-            "y": -547.14
+            "x": 1714.24,
+            "y": -547.24
         },
         {
             "id": "software-directory/modeling/lammps",
@@ -8931,8 +8954,8 @@
                 "catalogue": "software",
                 "softwareKind": "modeling"
             },
-            "x": 1733.5,
-            "y": -491.32
+            "x": 1743.74,
+            "y": -491.38
         },
         {
             "id": "software-directory/modeling/nwchem",
@@ -8950,8 +8973,8 @@
                 "catalogue": "software",
                 "softwareKind": "modeling"
             },
-            "x": 1747.72,
-            "y": -430.77
+            "x": 1757.87,
+            "y": -430.81
         },
         {
             "id": "software-directory/modeling/unit/execution",
@@ -8969,8 +8992,8 @@
                 "catalogue": "software",
                 "softwareKind": "modeling"
             },
-            "x": 1744.97,
-            "y": -366.71
+            "x": 1755.04,
+            "y": -366.75
         },
         {
             "id": "software-directory/modeling/vasp",
@@ -8988,8 +9011,8 @@
                 "catalogue": "software",
                 "softwareKind": "modeling"
             },
-            "x": 1779.26,
-            "y": -310.21
+            "x": 1789.28,
+            "y": -310.22
         },
         {
             "id": "software-directory/scripting/jupyter-lab",
@@ -9007,7 +9030,7 @@
                 "catalogue": "software",
                 "softwareKind": "scripting"
             },
-            "x": 1783.88,
+            "x": 1793.84,
             "y": -247.92
         },
         {
@@ -9026,7 +9049,7 @@
                 "catalogue": "software",
                 "softwareKind": "scripting"
             },
-            "x": 1788.81,
+            "x": 1798.73,
             "y": -185.93
         },
         {
@@ -9045,7 +9068,7 @@
                 "catalogue": "software",
                 "softwareKind": "scripting"
             },
-            "x": 1797.56,
+            "x": 1807.45,
             "y": -124.31
         },
         {
@@ -9064,7 +9087,7 @@
                 "catalogue": "software",
                 "softwareKind": "scripting"
             },
-            "x": 1788.18,
+            "x": 1798.05,
             "y": -61.76
         },
         {
@@ -14672,6 +14695,11 @@
             "kind": "extends"
         },
         {
+            "source": "properties-directory/scalar/work-function",
+            "target": "core/reusable/energy",
+            "kind": "extends"
+        },
+        {
             "source": "properties-directory/scalar/zero-point-energy",
             "target": "core/reusable/energy",
             "kind": "extends"
@@ -15233,6 +15261,12 @@
         {
             "source": "property/holder",
             "target": "properties-directory/scalar/valence-band-offset",
+            "kind": "variant",
+            "label": "data"
+        },
+        {
+            "source": "property/holder",
+            "target": "properties-directory/scalar/work-function",
             "kind": "variant",
             "label": "data"
         },
