@@ -18,14 +18,14 @@ import {
  * change on purpose: update the numbers in the same commit that changes the schemas,
  * and keep plan/context/2026-08-16-schema-graph-measurements.md in step.
  */
-const EXPECTED_NODE_COUNT = 580;
-const EXPECTED_EDGE_COUNT = 943;
-const EXPECTED_EDGE_COUNTS_BY_KIND = { extends: 383, contains: 386, variant: 174 };
+const EXPECTED_NODE_COUNT = 582;
+const EXPECTED_EDGE_COUNT = 950;
+const EXPECTED_EDGE_COUNTS_BY_KIND = { extends: 386, contains: 390, variant: 174 };
 const EXPECTED_SAME_DOCUMENT_REFS = 20;
 const EXPECTED_LAYER_COUNTS = {
     abstract: 9,
     "application-parsing": 17,
-    category: 152,
+    category: 154,
     definition: 4,
     directory: 166,
     entity: 11,
@@ -279,7 +279,7 @@ describe("buildEntityGraph", () => {
     });
 
     it("reports example coverage as a warning", () => {
-        expect(graph.meta.schemasWithExample).to.equal(219);
+        expect(graph.meta.schemasWithExample).to.equal(220);
         expect(lint.warnings.some((warning) => warning.startsWith("L9 example coverage"))).to.be
             .true;
     });

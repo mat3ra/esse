@@ -13,7 +13,7 @@ import {
  * catalogue entries filed under them + 17 M-CODE recipes + 25 component entities + 5
  * operations; Directories is every catalogue entry that is not an enum holder.
  */
-const EXPECTED_CATEGORY_SCHEMAS = 137;
+const EXPECTED_CATEGORY_SCHEMAS = 139;
 const EXPECTED_DIRECTORY_SCHEMAS = 163;
 
 const EXPECTED_CATEGORY_ROOTS = ["Materials · M-CODE", "Methods · CateCom", "Models · CateCom"];

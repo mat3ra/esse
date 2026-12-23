@@ -1,0 +1,11 @@
+{
+    "$id": "materials-category/defective-structures/two-dimensional/grain-boundary-planar/symmetric",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Symmetric Grain Boundary Planar Configuration Schema",
+    "description": "A symmetric tilt grain boundary plane between a crystal and its mirror image across the boundary.",
+    "allOf": [
+        {
+            "$ref": "../../../../materials_category_components/entities/reusable/three-dimensional/mirror_stack_configuration.json"
+        }
+    ]
+}
