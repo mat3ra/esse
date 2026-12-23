@@ -936,7 +936,7 @@ class GridContextItemSchema(BaseModel):
     isEdited: bool
 
 
-class Name878(Enum):
+class Name910(Enum):
     qpath = "qpath"
     ipath = "ipath"
     kpath = "kpath"
