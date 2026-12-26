@@ -1,5 +1,5 @@
 {
     "extends": [
-        "@exabyte-io/eslint-config/json"
+        "@mat3ra/eslint-config/json"
     ]
 }
