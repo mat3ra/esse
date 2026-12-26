@@ -76,7 +76,7 @@
         "@babel/preset-typescript": "^7.29.7",
         "@babel/register": "^7.29.7",
         "@babel/runtime-corejs3": "^7.29.7",
-        "@mat3ra/utils": "^2026.6.11-0",
+        "@mat3ra/utils": "https://github.com/mat3ra/utils/releases/download/wip-31e21d4/utils.tgz",
         "@types/chai": "^4.3.20",
         "@types/js-yaml": "^4.0.9",
         "@types/json-schema-merge-allof": "^0.6.5",
