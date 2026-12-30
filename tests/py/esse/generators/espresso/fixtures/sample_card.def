@@ -1,0 +1,87 @@
+input_description -distribution {Sample} -package PWscf -program sample.x {
+    card HUBBARD {
+        set Hflags { atomic | ortho-atomic }
+        flag hubbard_type {
+            enum $Hflags
+            options {
+                opt -val atomic { use atomic orbitals }
+                opt -val ortho-atomic { use orthogonalized orbitals }
+            }
+        }
+        choose {
+            when -test "DFT+U" {
+                syntax -flag $Hflags {
+                    line {
+                        vargroup -type {CHARACTER-LITERAL, CHARACTER, REAL} {
+                            keyword U
+                            var label(1)-manifold(1)
+                            var u_val(1)
+                            info {
+                                @b Syntax: @b U @i {label-manifold u_val}
+
+                                @b Where:
+                                @b U     = string constant
+                                @i label = label of the atom
+                                           (as defined in @ref ATOMIC_SPECIES)
+                                @i u_val = value of @i U
+
+                                @b Example:
+                                  U Mn-3d 5.0
+                            }
+                        }
+                    }
+                    line { etc }
+                    line {
+                        vargroup -type {CHARACTER-LITERAL, CHARACTER, REAL} {
+                            keyword U
+                            var label(n)-manifold(n)
+                            var u_val(n)
+                        }
+                    }
+                }
+            }
+            elsewhen -test "DFT+U+V" {
+                syntax -flag $Hflags {
+                    line {
+                        vargroup -type {CHARACTER, REAL} {
+                            keyword U
+                            var label(I)-manifold(I)
+                            var u_val(I)
+                        }
+                    }
+                    line {
+                        conditional {
+                            vargroup -type {CHARACTER, CHARACTER, INTEGER, INTEGER, REAL} {
+                                keyword V
+                                var label(I)-manifold(I)
+                                var label(J)-manifold(J)
+                                var I
+                                var J
+                                var v_val(I,J)
+                            }
+                        }
+                    }
+                    line { etc }
+                }
+            }
+            elsewhen -test "orbital-resolved" {
+                syntax -flag $Hflags {
+                    line {
+                        vargroup -type {CHARACTER, REAL, INTEGER} {
+                            var paramType(1)
+                            var u_val(1)
+                            var eigenstate(1,m)
+                            info {
+                                @b Where:
+                                @i paramType     = allowed values: @b U, @b J
+                                @i eigenstate(m) = index of the m-th eigenstate
+                            }
+                        }
+                    }
+                    line { etc }
+                }
+            }
+        }
+    }
+    card OTHER { syntax { line { vargroup -type REAL { var x } } } }
+}

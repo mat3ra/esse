@@ -1,0 +1,100 @@
+input_description -distribution {Sample} -package PWscf -program sample.x {
+    intro {
+        @b &SYSTEM
+          ...
+        @b /
+
+        [ @b &IONS
+          ...
+         @b / ]
+    }
+    namelist SYSTEM { var nat -type INTEGER { status { REQUIRED } } }
+    namelist IONS { var upscale -type REAL { default { 100.D0 } } }
+    card ATOMIC_POSITIONS {
+        flag atompos_unit -use optional {
+            enum { alat | bohr }
+            default { (DEPRECATED) alat }
+            options {
+                opt -val alat { units of the lattice parameter }
+                opt -val bohr { atomic units }
+            }
+        }
+        choose {
+            when -test "calculation == 'bands'" {
+                message { Specified atomic positions will be IGNORED }
+            }
+            otherwise {
+                syntax {
+                    table atomic_coordinates {
+                        rows -start 1 -end nat {
+                            col X -type CHARACTER { info { label of the atom } }
+                            colgroup -type REAL {
+                                info { atomic positions }
+                                col x
+                                col y
+                            }
+                            optional {
+                                colgroup -type INTEGER {
+                                    default { 1 }
+                                    col if_pos(1)
+                                    col if_pos(2)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    card K_POINTS {
+        flag kpoint_type -use optional { enum { tpiba | automatic | gamma } }
+        choose {
+            when -test "tpiba  OR  crystal" {
+                syntax -flag {tpiba} {
+                    line { var nks -type INTEGER { info { Number of k-points. } } }
+                    table kpoints {
+                        rows -start 1 -end nks {
+                            colgroup -type REAL {
+                                col xk_x
+                                col wk
+                            }
+                        }
+                    }
+                }
+            }
+            elsewhen -test "automatic" {
+                syntax -flag {automatic} {
+                    line {
+                        vargroup -type INTEGER {
+                            var nk1
+                            info { size of the grid }
+                        }
+                        vargroup -type INTEGER {
+                            var sk1
+                            info { offset of the grid }
+                        }
+                    }
+                }
+            }
+            elsewhen -test "gamma" { syntax -flag {gamma} {} }
+        }
+    }
+    card CELL_PARAMETERS {
+        flag lattice_type -use optional {
+            enum { alat | bohr | angstrom }
+            info { Unit for lattice vectors }
+        }
+        label { Must be present if @ref ibrav == 0 }
+        syntax {
+            table lattice {
+                cols -start 1 -end 3 {
+                    rowgroup -type REAL {
+                        info { Crystal lattice vectors }
+                        row v1
+                        row v2
+                    }
+                }
+            }
+        }
+    }
+}

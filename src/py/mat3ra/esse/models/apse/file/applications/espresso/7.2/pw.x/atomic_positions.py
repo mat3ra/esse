@@ -22,7 +22,7 @@ class Value(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    X: Optional[str] = None
+    X: str
     """
     label of the atom as specified in ATOMIC_SPECIES
     """
@@ -48,4 +48,7 @@ class AtomicPositionsSchema(BaseModel):
         extra="forbid",
     )
     card_option: Optional[CardOption] = "alat"
+    """
+    Units for ATOMIC_POSITIONS: alat: atomic positions are in cartesian coordinates, in units of the lattice parameter (either celldm(1) or A). If no option is specified, 'alat' is assumed; not specifying units is DEPRECATED and will no longer be allowed in the future. bohr: atomic positions are in cartesian coordinate, in atomic units (i.e. Bohr radii). angstrom: atomic positions are in cartesian coordinates, in Angstrom. crystal: atomic positions are in crystal coordinates, i.e. in relative coordinates of the primitive lattice vectors as defined either in card CELL_PARAMETERS or via the ibrav + celldm / a,b,c... variables. crystal_sg: atomic positions are in crystal coordinates, i.e. in relative coordinates of the primitive lattice. This option differs from the previous one because in this case only the symmetry inequivalent atoms are given. The variable space_group must indicate the space group number used to find the symmetry equivalent atoms. The other variables that control this option are uniqueb, origin_choice, and rhombohedral. Default: (DEPRECATED) alat
+    """
     values: Optional[List[Value]] = None

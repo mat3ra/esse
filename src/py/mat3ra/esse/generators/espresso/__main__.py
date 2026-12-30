@@ -29,7 +29,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--cache", default=".cache/espresso", help="where downloaded definition files are kept")
     parser.add_argument(
         "--namelists",
-        help="comma-separated file names to write, e.g. control,system; default: every namelist of the program",
+        help="comma-separated file names to write, e.g. control,k_points; default: all of them and the main schema",
     )
     parser.add_argument("--log-level", default="error", choices=LOG_LEVELS)
     return parser.parse_args()
@@ -58,10 +58,12 @@ def main() -> None:
     overrides_path = arguments.overrides or OVERRIDES_PATH_TEMPLATE.format(version=arguments.version, program=program)
     generator = InputSchemaGenerator(arguments.version, read_overrides(overrides_path))
     selected_names = arguments.namelists.split(",") if arguments.namelists else None
+    version_directory = os.path.join(arguments.output, arguments.version)
     for file_name, schema in generator.generate(input_description).items():
-        if selected_names is not None and file_name not in selected_names:
-            continue
-        write_schema(schema, os.path.join(arguments.output, arguments.version, program, f"{file_name}.json"))
+        if selected_names is None or file_name in selected_names:
+            write_schema(schema, os.path.join(version_directory, program, f"{file_name}.json"))
+    if selected_names is None:
+        write_schema(generator.generate_main_schema(input_description), f"{version_directory}/{program}.json")
 
 
 if __name__ == "__main__":

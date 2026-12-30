@@ -1,9 +1,10 @@
 # Quantum ESPRESSO input schemas generated from helpdoc definitions
 
-> **Status:** in progress. On `feat/SOF-8171`: the 7.2 namelists (`control`, `system`,
-> `electrons`, `ions`, `cell`) are generated from `qe-7.2` and replace the hand-written files, conforming to them (see "7.2: conforming to the existing schemas"). Cards
-> and `pw.x.json` stay hand-written; `&FCP`/`&RISM` wait for a generated `pw.x.json`. 7.5 is next.
-> **Created:** 2026-12-16 · **Updated:** 2026-12-17
+> **Status:** in progress on `feat/SOF-8171`. Step 1, everything generated from `qe-7.2`: the
+> namelists (`control`, `system`, `electrons`, `ions`, `cell`, `fcp`, `rism`), the cards
+> (`ATOMIC_SPECIES`, `ATOMIC_POSITIONS`, `K_POINTS`, `CELL_PARAMETERS`, `HUBBARD`) and
+> `pw.x.json`. Step 2, afterwards: regenerate from `qe-7.5`.
+> **Created:** 2026-12-16 · **Updated:** 2026-12-30
 > **Ticket:** [SOF-8171](https://mat3ra.atlassian.net/browse/SOF-8171)
 
 ## The problem
@@ -58,23 +59,20 @@ Package `mat3ra.esse.generators.espresso` (`src/py/mat3ra/esse/generators/espres
 | `property_schema_builder.py`                 | type, enum, default and description of one value                            |
 | `*_converter.py`, `elements_converter.py`    | one converter per element (`var`, `vargroup`, `dimension`, `multidimension`, `group`), registered by name: a new element is a new class |
 | `namelist_schema_builder.py`                 | a namelist → its ESSE schema                                                |
-| `input_schema_generator.py`                  | all namelists of a program, with overrides applied                         |
+| `card_schema_builder.py`                     | a card → its ESSE schema (`card_option` + `values`)                         |
+| `card_syntax_converter.py`, `card_*.py`      | the `syntax` of a card: tables, repeated rows, a single record or nothing    |
+| `main_schema_builder.py`                     | `pw.x.json`, referring to all of the above                                  |
+| `input_schema_generator.py`                  | all schemas of a program, with overrides applied                           |
 | `merge_patch.py`                             | RFC 7386 merge patch for overrides                                          |
 | `definition_source.py`, `__main__.py`        | download/cache and the command line                                         |
 
 ```bash
-python -m mat3ra.esse.generators.espresso --tag qe-7.5 --version 7.5
+python -m mat3ra.esse.generators.espresso --tag qe-7.2 --version 7.2
 ```
 
-writes `schema/apse/file/applications/espresso/<version>/pw.x/<namelist>.json`; `7.2` is
-generated with
-
-```bash
-python -m mat3ra.esse.generators.espresso --tag qe-7.2 --version 7.2 --namelists control,system,electrons,ions,cell
-```
-
-`--namelists` limits the output to the files the hand-written `pw.x.json` refers to; without it
-`fcp.json` and `rism.json` are written too, which nothing would reference yet.
+writes `schema/apse/file/applications/espresso/<version>/pw.x.json` and
+`<version>/pw.x/<namelist or card>.json`. `--namelists control,k_points` limits the output to the
+named files.
 
 ### Mapping
 
@@ -90,6 +88,18 @@ python -m mat3ra.esse.generators.espresso --tag qe-7.2 --version 7.2 --namelists
 | `multidimension x -indexes i,j -end ntyp,3`     | array of tuple rows `[i, j, value]` with integer bounds on the indexes   |
 | `vargroup { var A  var B  info }`               | one property per member, sharing the documentation                       |
 | `group { label {Either:} ... label {Or:} ... }` | all properties kept; `dependencies`: each key of the first alternative forbids every key of the second (`allOf` is not allowed in built ESSE schemas) |
+
+Cards become `{ card_option, values }`:
+
+| helpdoc                                         | `values`                                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------------ |
+| `table { rows { col X ... } }`                  | array of objects, one field per column; required unless in `optional`    |
+| `table { cols -end 3 { row v1 ... } }`          | object of 3-item arrays                                                  |
+| `line { var nks }` before such a table          | dropped: it is the length of the array                                   |
+| `line`s with `line { etc }`                     | array of objects, one kind per line before `etc`                         |
+| `line`s without it (`K_POINTS automatic`)       | a single object                                                          |
+| empty `syntax` (`K_POINTS gamma`)               | `null`                                                                   |
+| `choose { when ... }`                           | `anyOf`; cases that hold only a message are skipped                      |
 
 All properties sit in `properties`, so `additionalProperties: false` holds and Python models
 (datamodel-codegen) get every field.
@@ -127,6 +137,11 @@ documentation. What changes:
   mesh); `title` is `' '`.
 - **New**: descriptions on about 35 parameters that had none, and per-option documentation everywhere.
 
+- **Cards**: `K_POINTS` grid fields and the `CELL_PARAMETERS` option get their own descriptions
+  (copied from other fields before); `X`, `v1`…`v3` and the `K_POINTS` fields are required; `nks`
+  is dropped; `HUBBARD` rows are required and plain DFT+U rows validate.
+- **`pw.x.json`**: `FCP` and `RISM` are added, nullable like `IONS` and `CELL`.
+
 No code imports the pw.x models and no stored data uses the reshaped keys (checked across
 `exabyte-libs`), so nothing downstream breaks.
 
@@ -146,21 +161,14 @@ Generated from `qe-7.5`, compared property by property:
 
 ## Still to do
 
-1. **7.5**: generate `7.5/pw.x/` (cards and `pw.x.json` copied from 7.2 until generated), with
-   its own overrides file; add examples under `example/` so `tests/py/esse/test_validate.py`
-   covers them.
-2. **Cards.** Generate `ATOMIC_SPECIES`, `ATOMIC_POSITIONS`, `K_POINTS`, `CELL_PARAMETERS`,
-   `HUBBARD`, and the missing `OCCUPATIONS`, `CONSTRAINTS`, `ATOMIC_VELOCITIES`,
-   `ATOMIC_FORCES`, `ADDITIONAL_K_POINTS`, `SOLVENTS`, from `syntax`/`table`/`choose`. The 7.2
-   card schemas have shapes of their own (`card_option` + `values`, `sk1` for `k1`), so decide
-   first whether 7.5 keeps them; `qe_pwx_base_context_provider.json` refers to
-   `atomic_species.json#/properties/values`.
-3. **Generate `pw.x.json`**: namelists in `.def` order, optional ones (`[ &IONS ... / ]` in the
-   helpdoc intro) nullable as today, `$ref`s to the cards, `FCP` and `RISM` included; and, at this level where `CONTROL` is
-   visible, `if`/`then` rules restricting `ion_dynamics`/`cell_dynamics` by
-   `CONTROL.calculation`.
-4. **Switch references** (`qe_pwx_base_context_provider.json`, `boundary_conditions.json`,
-   `qe_neb_context_provider.json`) from 7.2 to 7.5, then decide whether 7.2 stays.
+1. **7.5**: regenerate with `--tag qe-7.5 --version 7.5`, copy the overrides, and move the example
+   and every `$ref`. It replaces 7.2, since both would export the same TypeScript type names.
+2. **Other cards**: `OCCUPATIONS`, `CONSTRAINTS`, `ATOMIC_VELOCITIES`, `ATOMIC_FORCES`,
+   `ADDITIONAL_K_POINTS`, `SOLVENTS`.
+3. **Rules across namelists** in `pw.x.json`, where `CONTROL` is visible: `if`/`then` restricting
+   `ion_dynamics`/`cell_dynamics` by `CONTROL.calculation`.
+4. **Consumers**: `parsers` (`stdin/parser.py`) and the tests of `ave` (input auto-suggestions)
+   name the 7.2 `$id` and move to 7.5 with the ESSE release that contains it.
 5. **Freshness check in CI**: regenerate and diff, as is done for the Python models.
 6. **Other programs** (ph.x, pp.x, projwfc.x, ...): same generator, other `.def` files.
 

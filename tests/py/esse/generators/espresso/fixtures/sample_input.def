@@ -74,7 +74,7 @@ input_description -distribution {Quantum ESPRESSO} -package Sample -program samp
         }
     }
 
-    card ATOMIC_SPECIES {
+    card UNSUPPORTED_CARD {
         syntax {
             table atomic_species {
                 rows -start 1 -end ntyp {

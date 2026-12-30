@@ -34,6 +34,26 @@
                 }
             ]
         },
+        "FCP": {
+            "oneOf": [
+                {
+                    "$ref": "./pw.x/fcp.json"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "RISM": {
+            "oneOf": [
+                {
+                    "$ref": "./pw.x/rism.json"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
         "ATOMIC_SPECIES": {
             "$ref": "./pw.x/atomic_species.json"
         },

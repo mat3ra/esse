@@ -48,5 +48,71 @@
                 "maxItems": null
             }
         }
+    },
+    "atomic_positions": {
+        "properties": {
+            "card_option": {
+                "default": "alat"
+            },
+            "values": {
+                "items": {
+                    "properties": {
+                        "x": {
+                            "description": "atomic positions"
+                        },
+                        "y": {
+                            "description": "atomic positions"
+                        },
+                        "z": {
+                            "description": "atomic positions"
+                        },
+                        "if_pos(1)": {
+                            "$ref": "../../../../../../core/primitive/integer_one_or_zero.json",
+                            "type": null
+                        },
+                        "if_pos(2)": {
+                            "$ref": "../../../../../../core/primitive/integer_one_or_zero.json",
+                            "type": null
+                        },
+                        "if_pos(3)": {
+                            "$ref": "../../../../../../core/primitive/integer_one_or_zero.json",
+                            "type": null
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "cell_parameters": {
+        "properties": {
+            "values": {
+                "properties": {
+                    "v1": {
+                        "$ref": "../../../../../../core/primitive/array_of_3_numbers.json",
+                        "type": null,
+                        "items": null,
+                        "minItems": null,
+                        "maxItems": null,
+                        "description": "1st lattice vector"
+                    },
+                    "v2": {
+                        "$ref": "../../../../../../core/primitive/array_of_3_numbers.json",
+                        "type": null,
+                        "items": null,
+                        "minItems": null,
+                        "maxItems": null,
+                        "description": "2nd lattice vector"
+                    },
+                    "v3": {
+                        "$ref": "../../../../../../core/primitive/array_of_3_numbers.json",
+                        "type": null,
+                        "items": null,
+                        "minItems": null,
+                        "maxItems": null,
+                        "description": "3rd lattice vector"
+                    }
+                }
+            }
+        }
     }
 }

@@ -1070,6 +1070,276 @@ class CellSchema(BaseModel):
     """
 
 
+class FcpDynamics(Enum):
+    bfgs = "bfgs"
+    newton = "newton"
+    damp = "damp"
+    lm = "lm"
+    velocity_verlet = "velocity-verlet"
+    verlet = "verlet"
+
+
+class FcpTemperature(Enum):
+    rescaling = "rescaling"
+    rescale_v = "rescale-v"
+    rescale_T = "rescale-T"
+    reduce_T = "reduce-T"
+    berendsen = "berendsen"
+    andersen = "andersen"
+    initial = "initial"
+    not_controlled = "not_controlled"
+
+
+class FcpSchema(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    fcp_mu: float
+    """
+    The target Fermi energy (eV). One can start with appropriate total charge of the system by giving tot_charge .
+    """
+    fcp_dynamics: Optional[FcpDynamics] = None
+    """
+    Specify the type of dynamics for the Fictitious Charge Particle (FCP). For different type of calculation different possibilities are allowed and different default values apply: CASE ( calculation == 'relax' ). 'bfgs': (default) BFGS quasi-newton algorithm, coupling with ions relaxation ion_dynamics must be 'bfgs' too. 'newton': Newton-Raphson algorithm with DIIS ion_dynamics must be 'damp' too. 'damp': damped (quick-min Verlet) dynamics for FCP relaxation ion_dynamics must be 'damp' too. 'lm': Line-Minimization algorithm for FCP relaxation ion_dynamics must be 'damp' too. CASE ( calculation == 'md' ). 'velocity-verlet': (default) Velocity-Verlet algorithm to integrate Newton's equation. ion_dynamics must be 'verlet' too. 'verlet': Verlet algorithm to integrate Newton's equation. ion_dynamics must be 'verlet' too.
+    """
+    fcp_conv_thr: Optional[float] = 0.01
+    """
+    Convergence threshold on force (eV) for FCP relaxation.
+    """
+    fcp_ndiis: Optional[int] = 4
+    """
+    Size of DIIS for FCP relaxation, used only if fcp_dynamics = 'newton'.
+    """
+    fcp_mass: Optional[float] = None
+    """
+    Mass of the FCP. Default: 5.D+6 / (xy area) for ESM only; 5.D+4 / (xy area) for ESM-RISM
+    """
+    fcp_velocity: Optional[float] = None
+    """
+    Initial velocity of the FCP. Default: determined by fcp_temperature
+    """
+    fcp_temperature: Optional[FcpTemperature] = None
+    """
+    Available options are: 'rescaling': control FCP's temperature via velocity rescaling (first method) see parameters fpc_tempw and fcp_tolp. 'rescale-v': control FCP's temperature via velocity rescaling (second method) see parameters fcp_tempw and fcp_nraise. 'rescale-T': control FCP's temperature via velocity rescaling (third method) see parameter fcp_delta_t. 'reduce-T': reduce FCP's temperature every fcp_nraise steps by the (negative) value fcp_delta_t. 'berendsen': control FCP's temperature using "soft" velocity rescaling - see parameters fcp_tempw and fcp_nraise. 'andersen': control FCP's temperature using Andersen thermostat see parameters fcp_tempw and fcp_nraise. 'initial': initialize FCP's velocities to temperature fcp_tempw and leave uncontrolled further on. 'not_controlled': (default) FCP's temperature is not controlled. Default: ion_temperature
+    """
+    fcp_tempw: Optional[float] = None
+    """
+    Starting temperature (Kelvin) in FCP dynamics runs target temperature for most thermostats. Default: tempw
+    """
+    fcp_tolp: Optional[float] = None
+    """
+    Tolerance for velocity rescaling. Velocities are rescaled if the run-averaged and target temperature differ more than tolp. Default: tolp
+    """
+    fcp_delta_t: Optional[float] = None
+    """
+    if fcp_temperature == 'rescale-T' : at each step the instantaneous temperature is multiplied by fcp_delta_t; this is done rescaling all the velocities. if fcp_temperature == 'reduce-T' : every fcp_nraise steps the instantaneous temperature is reduced by -fcp_delta_t (i.e. fcp_delta_t < 0 is added to T) The instantaneous temperature is calculated at the end of FCP's move and BEFORE rescaling. This is the temperature reported in the main output. For fcp_delta_t < 0, the actual average rate of heating or cooling should be roughly C*fcp_delta_t/(fcp_nraise*dt) (C=1 for an ideal gas, C=0.5 for a harmonic solid, theorem of energy equipartition between all quadratic degrees of freedom). Default: delta_t
+    """
+    fcp_nraise: Optional[int] = None
+    """
+    if fcp_temperature == 'reduce-T' : every fcp_nraise steps the instantaneous temperature is reduced by -fcp_delta_t (i.e. fcp_delta_t is added to the temperature) if fcp_temperature == 'rescale-v' : every fcp_nraise steps the average temperature, computed from the last fcp_nraise steps, is rescaled to fcp_tempw if fcp_temperature == 'berendsen' : the "rise time" parameter is given in units of the time step: tau = fcp_nraise*dt, so dt/tau = 1/fcp_nraise if fcp_temperature == 'andersen' : the "collision frequency" parameter is given as nu=1/tau defined above, so nu*dt = 1/fcp_nraise. Default: nraise
+    """
+    freeze_all_atoms: Optional[bool] = False
+    """
+    If .TRUE., freeze all atoms to perform relaxation or dynamics only with FCP.
+    """
+
+
+class Closure(Enum):
+    kh = "kh"
+    hnc = "hnc"
+
+
+class SoluteLjEnum(Enum):
+    none = "none"
+    uff = "uff"
+    clayff = "clayff"
+    opls_aa = "opls-aa"
+
+
+class Starting1d(Enum):
+    zero = "zero"
+    file = "file"
+    fix = "fix"
+
+
+class Starting3d(Enum):
+    zero = "zero"
+    file = "file"
+
+
+class Rism3dConvLevel(Enum):
+    number_0 = 0
+    number_1 = 1
+
+
+class LaueWall(Enum):
+    none = "none"
+    auto = "auto"
+    manual = "manual"
+
+
+class RismSchema(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid",
+    )
+    nsolv: int
+    """
+    The number of solvents (i.e. molecular species) in the unit cell
+    """
+    closure: Optional[Closure] = "kh"
+    """
+    Specify the type of closure equation: 'kh': The Kovalenko and Hirata's model. [A.Kovalenko, F.Hirata, JCP 110, 10095 (1999), doi:10.1063/1.478883]. 'hnc': The HyperNetted-Chain model, which is suitable only for solvents without charge. [J.P.Hansen et al., Theory of simple liquids. Academic Press, London, 1990].
+    """
+    tempv: Optional[float] = 300
+    """
+    Temperature (Kelvin) of solvents.
+    """
+    ecutsolv: Optional[float] = None
+    """
+    Kinetic energy cutoff (Ry) for solvent's correlation functions. If a solute is an isolated system or slab, you may allowed to use default value. For a frameworked or porous solute (e.g. Zeolite, MOF), it is desirable to apply a larger value. Solvents confined in a framework often have a high frequency. Default: 4 * ecutwfc
+    """
+    solute_lj: Optional[List[SoluteLjEnum]] = None
+    """
+    Specify the Lennard-Jones potential of solute on atomic type 'i': 'none': The Lennard-Jones potential is not specified here. you must set solute_epsilon and solute_sigma. 'uff': Universal Force Field. [A.K.Rappe et al., JACS 144, 10024 (1992), doi:10.1021/ja00051a040]. 'clayff': Clay's Force Field [R.T.Cygan et al., JPC B 108, 1255 (2004), doi:10.1021/jp0363287]. 'opls-aa': OPLS-AA (generic parameters for QM/MM).
+    """
+    solute_epsilon: Optional[List[float]] = None
+    """
+    The Lennard-Jones potential of solute on atomic type 'i'. Here, you can set the parameter 'epsilon' (kcal/mol).
+    """
+    solute_sigma: Optional[List[float]] = None
+    """
+    The Lennard-Jones potential of solute on atomic type 'i'. Here, you can set the parameter 'sigma' (Angstrom).
+    """
+    starting1d: Optional[Starting1d] = None
+    """
+    'zero': Starting correlation functions of 1D-RISM from zero. ( default for scf, *relax, *md ). 'file': Start from existing "1d-rism_csvv_r.xml" file in the directory specified by variables "prefix" and "outdir". 'fix': Read from existing "1d-rism_csvv_r.xml" file in the directory specified by variables "prefix" and "outdir", and never calculate 1D-RISM. For nscf and bands calculation this is the default.
+    """
+    starting3d: Optional[Starting3d] = None
+    """
+    'zero': Starting correlation functions of 3D-RISM from zero. ( default for scf, *relax, *md ). 'file': Start from existing "3d-rism_csuv_r.dat" file in the directory specified by variables "prefix" and "outdir". For nscf and bands calculation this is the default.
+    """
+    smear1d: Optional[float] = 2
+    """
+    Coulomb smearing radius (a.u.) for 1D-RISM.
+    """
+    smear3d: Optional[float] = 2
+    """
+    Coulomb smearing radius (a.u.) for 3D-RISM.
+    """
+    rism1d_maxstep: Optional[int] = 50000
+    """
+    Maximum number of iterations in a 1D-RISM step.
+    """
+    rism3d_maxstep: Optional[int] = 5000
+    """
+    Maximum number of iterations in a 3D-RISM step.
+    """
+    rism1d_conv_thr: Optional[float] = "1e-8"
+    """
+    Convergence threshold for 1D-RISM.
+    """
+    rism3d_conv_thr: Optional[float] = None
+    """
+    Convergence threshold for 3D-RISM. Default: 1.D-5 if lgcscf == .FALSE.; 5.D-6 if lgcscf == .TRUE.
+    """
+    mdiis1d_size: Optional[int] = 20
+    """
+    Size of Modified DIIS (MDIIS) for 1D-RISM.
+    """
+    mdiis3d_size: Optional[int] = 10
+    """
+    Size of Modified DIIS (MDIIS) for 3D-RISM.
+    """
+    mdiis1d_step: Optional[float] = 0.5
+    """
+    Step of Modified DIIS (MDIIS) for 1D-RISM.
+    """
+    mdiis3d_step: Optional[float] = 0.8
+    """
+    Step of Modified DIIS (MDIIS) for 3D-RISM.
+    """
+    rism1d_bond_width: Optional[float] = None
+    """
+    Gaussian width of bonds to smear intra-molecular correlation for 1D-RISM. If 3D-RISM calculation, default is 0. If Laue-RISM calculation, default is 2 / SQRT(ecutwfc).
+    """
+    rism1d_dielectric: Optional[float] = -1
+    """
+    Dielectric constant for 1D-RISM. If rism1d_dielectric > 0, dielectrically consistent RISM (DRISM) is performed. For details of DRISM, see: J.S.Perkyns and B.M.Pettitt, CPL 1992, 190, 626, doi:10.1016/0009-2614(92)85201-K
+    """
+    rism1d_molesize: Optional[float] = 2
+    """
+    Size of solvent molecules (a.u.) for 1D-RISM. This is used only if rism1d_dielectric > 0. If you have large molecules, you have to set ~ 20 a.u. .
+    """
+    rism1d_nproc: Optional[int] = 128
+    """
+    Number of processes to calculate 1D-RISM.
+    """
+    rism3d_conv_level: Optional[Rism3dConvLevel] = None
+    """
+    Convergence level of 3D-RISM. 0.0: Convergence level is 'low'. Convergence threshold of 3D-RISM is greater than rism3d_conv_thr, when estimated energy error >> conv_thr . The threshold becomes rism3d_conv_thr, when estimated energy error is enough small. 0.0<x<1.0: Convergence level is 'medium'. Convergence threshold of 3D-RISM is intermediate value between 'low' and 'high', where rism3d_conv_level is mixing rate. 1.0: Convergence level is 'high'. Convergence threshold of 3D-RISM is always rism3d_conv_thr . Default: 0.1 if laue_both_hands == .FALSE. .AND. lgcscf == .FALSE.; 0.3 if laue_both_hands == .FALSE. .AND. lgcscf == .TRUE.; 0.5 if laue_both_hands == .TRUE.
+    """
+    rism3d_planar_average: Optional[bool] = None
+    """
+    If .TRUE., planar averages of solvent densities and potentials are calculated and written to 'prefix.rism1'. For 3D-RISM, default is .FALSE. For Laue-RISM, default is .TRUE.
+    """
+    laue_nfit: Optional[int] = 4
+    """
+    The number of z-grid points for the polynomial fit along the cell edge. This is only for Laue-RISM.
+    """
+    laue_expand_right: Optional[float] = -1
+    """
+    If positive value, set the ending position offset [in a.u.] of the solvent region on right-hand side of the unit cell, measured relative to the unit cell edge. (the solvent region ends at z = + [L_z/2 + laue_expand_right].) This is only for Laue-RISM.
+    """
+    laue_expand_left: Optional[float] = -1
+    """
+    If positive value, set the ending position offset [in a.u.] of the solvent region on left-hand side of the unit cell, measured relative to the unit cell edge. (the solvent region ends at z = - [L_z/2 + laue_expand_left].) This is only for Laue-RISM.
+    """
+    laue_starting_right: Optional[float] = 0
+    """
+    Set the starting position [in a.u.] of the solvent region on right-hand side of the unit cell. Then the solvent region is defined as [ laue_starting_right , L_z/2 + laue_expand_right ], where distribution functions are finite. This is only for Laue-RISM.
+    """
+    laue_starting_left: Optional[float] = 0
+    """
+    Set the starting position [in a.u.] of the solvent region on left-hand side of the unit cell. Then the solvent region is defined as [ -L_z/2 - laue_expand_left , laue_starting_left ], where distribution functions are finite. This is only for Laue-RISM.
+    """
+    laue_buffer_right: Optional[float] = None
+    """
+    If positive value, set the buffering length [in a.u.] of the solvent region on right-hand side of the unit cell. Then correlation functions are defined inside of [ laue_starting_right - laue_buffer_right , L_z/2 + laue_expand_right ]. This is only for Laue-RISM. Default: 8.0 if laue_expand_right > 0.0; -1.0 if laue_expand_right <= 0.0
+    """
+    laue_buffer_left: Optional[float] = None
+    """
+    If positive value, set the buffering length [in a.u.] of the solvent region on left-hand side of the unit cell. Then correlation functions are defined inside of [ -L_z/2 - laue_expand_left , laue_starting_left + laue_buffer_left ]. This is only for Laue-RISM. Default: 8.0 if laue_expand_left > 0.0; -1.0 if laue_expand_left <= 0.0
+    """
+    laue_both_hands: Optional[bool] = False
+    """
+    If .TRUE., you can set different densities to the solvent regions of right-hand side and left-hand side. See SOLVENTS card.
+    """
+    laue_wall: Optional[LaueWall] = "auto"
+    """
+    Set the repulsive wall with (1/r)^12 term of Lennard-Jones potential. This is only for Laue-RISM. 'none': The repulsive wall is not defined. 'auto': The repulsive wall is defined, whose edge position is set automatically. One does not have to set laue_wall_z (the edge position). 'manual': The repulsive wall is defined, whose edge position is set manually. One have to set laue_wall_z (the edge position).
+    """
+    laue_wall_z: Optional[float] = 0
+    """
+    Set the edge position [in a.u.] of the repulsive wall. If laue_expand_right > 0.0, the repulsive wall is defined on [ -inf , laue_wall_z ]. If laue_expand_left > 0.0, the repulsive wall is defined on [ laue_wall_z , inf ]. This is only for Laue-RISM and laue_wall == 'manual' .
+    """
+    laue_wall_rho: Optional[float] = 0.01
+    """
+    The density (1/bohr^3) of the repulsive wall. This is only for Laue-RISM and laue_wall /= 'none' .
+    """
+    laue_wall_epsilon: Optional[float] = 0.1
+    """
+    The Lennard-Jones potential of the repulsive wall. Here, you can set the parameter 'epsilon' (kcal/mol). This is only for Laue-RISM and laue_wall /= 'none' .
+    """
+    laue_wall_sigma: Optional[float] = 4
+    """
+    The Lennard-Jones potential of the repulsive wall. Here, you can set the parameter 'sigma' (Angstrom). This is only for Laue-RISM and laue_wall /= 'none' .
+    """
+    laue_wall_lj6: Optional[bool] = False
+    """
+    If .TRUE., the attractive term -(1/r)^6 of Lennard-Jones potential is added. This is only for Laue-RISM and laue_wall /= 'none' .
+    """
+
+
 class Value(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
@@ -1080,11 +1350,11 @@ class Value(BaseModel):
     """
     Mass_X: float
     """
-    mass of the atomic species [amu: mass of C = 12]. Used only when performing Molecular Dynamics run or structural optimization runs using Damped MD. Not actually used in all other cases (but stored in data files, so phonon calculations will use these values unless other values are provided)
+    mass of the atomic species [amu: mass of C = 12] Used only when performing Molecular Dynamics run or structural optimization runs using Damped MD. Not actually used in all other cases (but stored in data files, so phonon calculations will use these values unless other values are provided)
     """
     PseudoPot_X: str
     """
-    PseudoPot_X
+    File containing PP for this species. The pseudopotential file is assumed to be in the new UPF format. If it doesn't work, the pseudopotential format is determined by the file name: *.vdb or *.van Vanderbilt US pseudopotential code *.RRKJ3 Andrea Dal Corso's code (old format) none of the above old PWscf norm-conserving format
     """
 
 
@@ -1107,7 +1377,7 @@ class Value159(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    X: Optional[str] = None
+    X: str
     """
     label of the atom as specified in ATOMIC_SPECIES
     """
@@ -1133,6 +1403,9 @@ class AtomicPositionsSchema(BaseModel):
         extra="forbid",
     )
     card_option: Optional[CardOption] = "alat"
+    """
+    Units for ATOMIC_POSITIONS: alat: atomic positions are in cartesian coordinates, in units of the lattice parameter (either celldm(1) or A). If no option is specified, 'alat' is assumed; not specifying units is DEPRECATED and will no longer be allowed in the future. bohr: atomic positions are in cartesian coordinate, in atomic units (i.e. Bohr radii). angstrom: atomic positions are in cartesian coordinates, in Angstrom. crystal: atomic positions are in crystal coordinates, i.e. in relative coordinates of the primitive lattice vectors as defined either in card CELL_PARAMETERS or via the ibrav + celldm / a,b,c... variables. crystal_sg: atomic positions are in crystal coordinates, i.e. in relative coordinates of the primitive lattice. This option differs from the previous one because in this case only the symmetry inequivalent atoms are given. The variable space_group must indicate the space group number used to find the symmetry equivalent atoms. The other variables that control this option are uniqueb, origin_choice, and rhombohedral. Default: (DEPRECATED) alat
+    """
     values: Optional[List[Value159]] = None
 
 
@@ -1151,43 +1424,51 @@ class Value160(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    nks: Optional[int] = None
+    xk_x: float
     """
-    Number of supplied special k-points.
+    Special k-points (xk_x/y/z) in the irreducible Brillouin Zone (IBZ) of the lattice (with all symmetries) and weights (wk) See the literature for lists of special points and the corresponding weights. If the symmetry is lower than the full symmetry of the lattice, additional points with appropriate weights are generated. Notice that such procedure assumes that ONLY k-points in the IBZ are provided in input In a non-scf calculation, weights do not affect the results. If you just need eigenvalues and eigenvectors (for instance, for a band-structure plot), weights can be set to any value (for instance all equal to 1).
     """
-    xk_x: Optional[float] = None
-    xk_y: Optional[float] = None
-    xk_z: Optional[float] = None
-    wk: Optional[float] = None
+    xk_y: float
+    """
+    Special k-points (xk_x/y/z) in the irreducible Brillouin Zone (IBZ) of the lattice (with all symmetries) and weights (wk) See the literature for lists of special points and the corresponding weights. If the symmetry is lower than the full symmetry of the lattice, additional points with appropriate weights are generated. Notice that such procedure assumes that ONLY k-points in the IBZ are provided in input In a non-scf calculation, weights do not affect the results. If you just need eigenvalues and eigenvectors (for instance, for a band-structure plot), weights can be set to any value (for instance all equal to 1).
+    """
+    xk_z: float
+    """
+    Special k-points (xk_x/y/z) in the irreducible Brillouin Zone (IBZ) of the lattice (with all symmetries) and weights (wk) See the literature for lists of special points and the corresponding weights. If the symmetry is lower than the full symmetry of the lattice, additional points with appropriate weights are generated. Notice that such procedure assumes that ONLY k-points in the IBZ are provided in input In a non-scf calculation, weights do not affect the results. If you just need eigenvalues and eigenvectors (for instance, for a band-structure plot), weights can be set to any value (for instance all equal to 1).
+    """
+    wk: float
+    """
+    Special k-points (xk_x/y/z) in the irreducible Brillouin Zone (IBZ) of the lattice (with all symmetries) and weights (wk) See the literature for lists of special points and the corresponding weights. If the symmetry is lower than the full symmetry of the lattice, additional points with appropriate weights are generated. Notice that such procedure assumes that ONLY k-points in the IBZ are provided in input In a non-scf calculation, weights do not affect the results. If you just need eigenvalues and eigenvectors (for instance, for a band-structure plot), weights can be set to any value (for instance all equal to 1).
+    """
 
 
 class Values(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    nk1: Optional[int] = None
+    nk1: int
     """
-    Number of supplied special k-points.
+    These parameters specify the k-point grid (nk1 x nk2 x nk3) as in Monkhorst-Pack grids.
     """
-    nk2: Optional[int] = None
+    nk2: int
     """
-    Number of supplied special k-points.
+    These parameters specify the k-point grid (nk1 x nk2 x nk3) as in Monkhorst-Pack grids.
     """
-    nk3: Optional[int] = None
+    nk3: int
     """
-    Number of supplied special k-points.
+    These parameters specify the k-point grid (nk1 x nk2 x nk3) as in Monkhorst-Pack grids.
     """
-    sk1: Optional[int] = None
+    sk1: int
     """
-    Number of supplied special k-points.
+    The grid offsets; sk1, sk2, sk3 must be 0 ( no offset ) or 1 ( grid displaced by half a grid step in the corresponding direction ).
     """
-    sk2: Optional[int] = None
+    sk2: int
     """
-    Number of supplied special k-points.
+    The grid offsets; sk1, sk2, sk3 must be 0 ( no offset ) or 1 ( grid displaced by half a grid step in the corresponding direction ).
     """
-    sk3: Optional[int] = None
+    sk3: int
     """
-    Number of supplied special k-points.
+    The grid offsets; sk1, sk2, sk3 must be 0 ( no offset ) or 1 ( grid displaced by half a grid step in the corresponding direction ).
     """
 
 
@@ -1196,6 +1477,9 @@ class KPointsSchema(BaseModel):
         extra="forbid",
     )
     card_option: Optional[CardOption5] = None
+    """
+    K_POINTS options are: tpiba: read k-points in cartesian coordinates, in units of 2 pi/a (default). automatic: automatically generated uniform grid of k-points, i.e, generates ( nk1, nk2, nk3 ) grid with ( sk1, sk2, sk3 ) offset. nk1, nk2, nk3 as in Monkhorst-Pack grids k1, k2, k3 must be 0 ( no offset ) or 1 ( grid displaced by half a grid step in the corresponding direction ) BEWARE: only grids having the full symmetry of the crystal work with tetrahedra. Some grids with offset may not work. crystal: read k-points in crystal coordinates, i.e. in relative coordinates of the reciprocal lattice vectors. gamma: use k = 0 (no need to list k-point specifications after card) In this case wavefunctions can be chosen as real, and specialized subroutines optimized for calculations at the gamma point are used (memory and cpu requirements are reduced by approximately one half). tpiba_b: Used for band-structure plots. See Doc/brillouin_zones.pdf for usage of BZ labels; otherwise, k-points are in units of 2 pi/a. nks points specify nks-1 lines in reciprocal space. Every couple of points identifies the initial and final point of a line. pw.x generates N intermediate points of the line where N is the weight of the first point. crystal_b: As tpiba_b, but k-points are in crystal coordinates. See Doc/brillouin_zones.pdf for usage of BZ labels. tpiba_c: Used for band-structure contour plots. k-points are in units of 2 pi/a. nks must be 3. 3 k-points k_0, k_1, and k_2 specify a rectangle in reciprocal space of vertices k_0, k_1, k_2, k_1 + k_2 - k_0: k_0 + \alpha (k_1-k_0)+ \beta (k_2-k_0) with 0 <\alpha,\beta < 1. The code produces a uniform mesh n1 x n2 k points in this rectangle. n1 and n2 are the weights of k_1 and k_2. The weight of k_0 is not used. crystal_c: As tpiba_c, but k-points are in crystal coordinates. Default: tbipa
+    """
     values: Optional[Union[List[Value160], Values]] = None
 
 
@@ -1209,9 +1493,9 @@ class Values8(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    v1: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
-    v2: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
-    v3: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
+    v1: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
+    v2: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
+    v3: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
 
 
 class CellParametersSchema(BaseModel):
@@ -1220,7 +1504,7 @@ class CellParametersSchema(BaseModel):
     )
     card_option: Optional[CardOption6] = None
     """
-    label of the atom. Acceptable syntax: chemical symbol X (1 or 2 characters, case-insensitive) or chemical symbol plus a number or a letter, as in "Xn" (e.g. Fe1) or "X_*" or "X-*" (e.g. C1, C_h; max total length cannot exceed 3 characters)
+    Unit for lattice vectors; options are: 'bohr' / 'angstrom': lattice vectors in bohr-radii / angstrom. In this case the lattice parameter alat = sqrt(v1*v1). 'alat' / nothing specified: lattice vectors in units of the lattice parameter (either celldm(1) or A). Not specifying units is DEPRECATED and will not be allowed in the future. If neither unit nor lattice parameter are specified, 'bohr' is assumed - DEPRECATED, will no longer be allowed
     """
     values: Optional[Values8] = None
 
@@ -1241,19 +1525,19 @@ class Values9(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    U_1: Optional[U] = Field(None, alias="U")
+    U_1: U = Field(..., alias="U")
     """
     string constant "U"; indicates the specs for the U parameter will be given
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    u_val: Optional[float] = None
+    u_val: float
     """
     value of the U parameter (in eV)
     """
@@ -1267,19 +1551,19 @@ class Values10(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    J0_1: Optional[J0] = Field(None, alias="J0")
+    J0_1: J0 = Field(..., alias="J0")
     """
     string constant "J0"; indicates the specs for the J0 parameter will be given
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    j0_val: Optional[float] = None
+    j0_val: float
     """
     value of the J0 parameter (in eV)
     """
@@ -1297,21 +1581,21 @@ class Value161(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    paramType: Optional[ParamType] = None
+    paramType: ParamType
     """
     character describing the type of Hubbard parameter allowed values: U, J and either B (for d-orbitals) or E2 and E3 (for f-orbitals)
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    paramValue: Optional[float] = None
+    paramValue: float
     """
-    value of the J0 parameter (in eV)
+    value of the parameter (in eV)
     """
 
 
@@ -1319,19 +1603,19 @@ class Values11(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    U_1: Optional[U] = Field(None, alias="U")
+    U_1: U = Field(..., alias="U")
     """
     string constant "U"; indicates the specs for the U parameter will be given
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    u_val: Optional[float] = None
+    u_val: float
     """
     value of the U parameter (in eV)
     """
@@ -1341,19 +1625,19 @@ class Values12(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    J0_1: Optional[J0] = Field(None, alias="J0")
+    J0_1: J0 = Field(..., alias="J0")
     """
     string constant "J0"; indicates the specs for the J0 parameter will be given
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    j0_val: Optional[float] = None
+    j0_val: float
     """
     value of the J0 parameter (in eV)
     """
@@ -1367,35 +1651,35 @@ class Values13(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    V_1: Optional[V] = Field(None, alias="V")
+    V_1: V = Field(..., alias="V")
     """
     string constant "V"; indicates the specs for the V parameter will be given
     """
-    label_I_: Optional[str] = Field(None, alias="label(I)")
+    label_I_: str = Field(..., alias="label(I)")
     """
     label of the atom I (as defined in ATOMIC_SPECIES)
     """
-    manifold_I_: Optional[str] = Field(None, alias="manifold(I)")
+    manifold_I_: str = Field(..., alias="manifold(I)")
     """
     specs of the manifold for atom I (e.g., 3d, 2p...)
     """
-    label_J_: Optional[str] = Field(None, alias="label(J)")
+    label_J_: str = Field(..., alias="label(J)")
     """
     label of the atom J (as defined in ATOMIC_SPECIES)
     """
-    manifold_J_: Optional[str] = Field(None, alias="manifold(J)")
+    manifold_J_: str = Field(..., alias="manifold(J)")
     """
     specs of the manifold for atom J (e.g., 3d, 2p...)
     """
-    I: Optional[int] = None
+    I: int
     """
     index of the atom I
     """
-    J: Optional[int] = None
+    J: int
     """
     index of the atom J
     """
-    v_val_I_J_: Optional[float] = Field(None, alias="v_val(I,J)")
+    v_val_I_J_: float = Field(..., alias="v_val(I,J)")
     """
     value of the V parameter for the atom pair I,J (in eV)
     """
@@ -1406,6 +1690,9 @@ class HubbardSchema(BaseModel):
         extra="forbid",
     )
     card_option: Optional[CardOption7] = None
+    """
+    HUBBARD options are: atomic: use atomic orbitals (read from pseudopotential) to build the Hubbard projectors. ortho-atomic: use Lowdin orthogonalized atomic orbitals. This option is recommended to be used whenever possible instead of atomic because it allows to avoid applying Hubbard corrections twice in the orbital overlap regions. norm-atomic: Lowdin normalization of atomic orbitals. Keep in mind: atomic orbitals are not orthogonalized in this case. This is a "quick and dirty" trick to be used when atomic orbitals from the pseudopotential are not normalized (and thus produce occupation whose value exceeds unity). wf: use Wannier functions to built Hubbard projectors. The information about the Wannier functionas are read from file "prefix".hub that must be generated using pmw.x (see PP/src/poormanwannier.f90 for details). Note: these are not maximally localized Wannier functions. (see PP/examples/example05). pseudo: use the pseudopotential projectors. The charge density outside the atomic core radii is excluded. N.B.: for atoms with +U, a pseudopotential with the all-electron atomic orbitals are required (i.e., as generated by ld1.x with lsave_wfc flag). NB: forces and stress are currently implemented only for the 'atomic', 'ortho-atomic', and 'pseudo' Hubbard projectors. Check Doc/Hubbard_input.pdf to see how to specify Hubbard parameters U, J0, J, B, E2, E3, V in the HUBBARD card.
+    """
     values: Optional[
         Union[List[Union[Values9, Values10]], List[Value161], List[Union[Values11, Values12, Values13]]]
     ] = None
@@ -1420,11 +1707,13 @@ class PwxMainSchema(BaseModel):
     ELECTRONS: Optional[ElectronsSchema] = Field(None, title="electrons schema")
     IONS: Optional[IonsSchema] = None
     CELL: Optional[CellSchema] = None
+    FCP: Optional[FcpSchema] = None
+    RISM: Optional[RismSchema] = None
     ATOMIC_SPECIES: Optional[AtomicSpeciesSchema] = Field(None, title="atomic species schema")
     ATOMIC_POSITIONS: Optional[AtomicPositionsSchema] = Field(None, title="atomic positions schema")
-    """
-    https://www.quantum-espresso.org/Doc/INPUT_PW.html#idm1493
-    """
     K_POINTS: Optional[KPointsSchema] = Field(None, title="k points schema")
     CELL_PARAMETERS: Optional[CellParametersSchema] = Field(None, title="cell parameters schema")
+    """
+    Optional card, must be present if ibrav == 0, must be absent otherwise
+    """
     HUBBARD: Optional[HubbardSchema] = Field(None, title="hubbard schema")
