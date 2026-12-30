@@ -270,30 +270,30 @@ class VolumeSchema(BaseModel):
     value: float
 
 
-class Name830(Enum):
+class Name831(Enum):
     density = "density"
 
 
-class Units370(Enum):
+class Units372(Enum):
     g_cm_3 = "g/cm^3"
 
 
 class DensitySchema(BaseModel):
     name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units370] = None
+    units: Optional[Units372] = None
     value: float
 
 
-class Units371(Enum):
+class Units373(Enum):
     angstrom = "angstrom"
 
 
 class ScalarSchema(BaseModel):
-    units: Optional[Units371] = None
+    units: Optional[Units373] = None
     value: float
 
 
-class Name831(Enum):
+class Name832(Enum):
     symmetry = "symmetry"
 
 
@@ -313,7 +313,7 @@ class SymmetrySchema(BaseModel):
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name832(Enum):
+class Name833(Enum):
     elemental_ratio = "elemental_ratio"
 
 
@@ -326,7 +326,7 @@ class ElementalRatio(BaseModel):
     """
 
 
-class Name833(Enum):
+class Name834(Enum):
     p_norm = "p-norm"
 
 
@@ -339,7 +339,7 @@ class PNorm(BaseModel):
     value: float
 
 
-class Name834(Enum):
+class Name835(Enum):
     inchi = "inchi"
 
 
@@ -348,7 +348,7 @@ class InChIRepresentationSchema(BaseModel):
     value: str
 
 
-class Name835(Enum):
+class Name836(Enum):
     inchi_key = "inchi_key"
 
 
@@ -435,7 +435,7 @@ class FileSourceSchema(BaseModel):
     """
 
 
-class Name836(Enum):
+class Name837(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
@@ -448,7 +448,7 @@ class Severity(Enum):
 
 
 class MaterialConsistencyCheckSchema(BaseModel):
-    name: Name836
+    name: Name837
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """
@@ -789,44 +789,44 @@ class LatticeSchema84(BaseModel):
     )
 
 
-class Name837(Enum):
+class Name838(Enum):
     volume = "volume"
 
 
-class Units372(Enum):
+class Units374(Enum):
     angstrom_3 = "angstrom^3"
 
 
 class VolumeSchema84(BaseModel):
     name: Literal["0#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units372] = None
-    value: float
-
-
-class Name838(Enum):
-    density = "density"
-
-
-class Units373(Enum):
-    g_cm_3 = "g/cm^3"
-
-
-class DensitySchema85(BaseModel):
-    name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
-    units: Optional[Units373] = None
-    value: float
-
-
-class Units374(Enum):
-    angstrom = "angstrom"
-
-
-class ScalarSchema100(BaseModel):
     units: Optional[Units374] = None
     value: float
 
 
 class Name839(Enum):
+    density = "density"
+
+
+class Units375(Enum):
+    g_cm_3 = "g/cm^3"
+
+
+class DensitySchema85(BaseModel):
+    name: Literal["1#-datamodel-code-generator-#-object-#-special-#"]
+    units: Optional[Units375] = None
+    value: float
+
+
+class Units376(Enum):
+    angstrom = "angstrom"
+
+
+class ScalarSchema100(BaseModel):
+    units: Optional[Units376] = None
+    value: float
+
+
+class Name840(Enum):
     symmetry = "symmetry"
 
 
@@ -846,7 +846,7 @@ class SymmetrySchema84(BaseModel):
     name: Literal["2#-datamodel-code-generator-#-object-#-special-#"]
 
 
-class Name840(Enum):
+class Name841(Enum):
     elemental_ratio = "elemental_ratio"
 
 
@@ -859,7 +859,7 @@ class ElementalRatio85(BaseModel):
     """
 
 
-class Name841(Enum):
+class Name842(Enum):
     p_norm = "p-norm"
 
 
@@ -872,7 +872,7 @@ class PNorm85(BaseModel):
     value: float
 
 
-class Name842(Enum):
+class Name843(Enum):
     inchi = "inchi"
 
 
@@ -881,7 +881,7 @@ class InChIRepresentationSchema85(BaseModel):
     value: str
 
 
-class Name843(Enum):
+class Name844(Enum):
     inchi_key = "inchi_key"
 
 
@@ -941,14 +941,14 @@ class DatabaseSourceSchema84(BaseModel):
     """
 
 
-class Name844(Enum):
+class Name845(Enum):
     default = "default"
     atomsTooClose = "atomsTooClose"
     atomsOverlap = "atomsOverlap"
 
 
 class MaterialConsistencyCheckSchema84(BaseModel):
-    name: Name844
+    name: Name845
     """
     Name of the consistency check that is performed, which is listed in an enum.
     """

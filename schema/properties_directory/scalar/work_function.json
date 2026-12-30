@@ -1,0 +1,21 @@
+{
+    "$id": "properties-directory/scalar/work-function",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Work function property schema",
+    "type": "object",
+    "allOf": [
+        {
+            "$ref": "../../core/reusable/energy.json"
+        }
+    ],
+    "properties": {
+        "name": {
+            "enum": [
+                "work_function"
+            ]
+        }
+    },
+    "required": [
+        "name"
+    ]
+}
