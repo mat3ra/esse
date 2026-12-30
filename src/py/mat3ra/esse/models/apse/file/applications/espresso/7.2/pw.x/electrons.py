@@ -60,48 +60,57 @@ class ElectronsSchema(BaseModel):
     """
     If .false. do not stop molecular dynamics or ionic relaxation when electron_maxstep is reached. Use with care.
     """
-    conv_thr: Optional[float] = None
+    conv_thr: Optional[float] = 1e-06
+    """
+    Convergence threshold for selfconsistency: estimated energy error < conv_thr (note that conv_thr is extensive, like the total energy). For non-self-consistent calculations, conv_thr is used to set the default value of the threshold (ethr) for iterative diagonalization: see diago_thr_init
+    """
     adaptive_thr: Optional[bool] = False
     """
-    If .TRUE. this turns on the use of an adaptive conv_thr for the inner scf loops when using EXX.
+    If .TRUE. this turns on the use of an adaptive conv_thr for the inner scf loops when using EXX. Default: .FALSE
     """
-    conv_thr_init: Optional[float] = None
+    conv_thr_init: Optional[float] = 0.001
     """
     When adaptive_thr = .TRUE. this is the convergence threshold used for the first scf cycle.
     """
-    conv_thr_multi: Optional[float] = None
+    conv_thr_multi: Optional[float] = 0.1
     """
     When adaptive_thr = .TRUE. the convergence threshold for each scf cycle is given by: max( conv_thr, conv_thr_multi * dexx )
     """
     mixing_mode: Optional[MixingMode] = "plain"
-    mixing_beta: Optional[float] = None
+    """
+    Available options are: 'plain': charge density Broyden mixing. 'TF': as above, with simple Thomas-Fermi screening (for highly homogeneous systems). 'local-TF': as above, with local-density-dependent TF screening (for highly inhomogeneous systems).
+    """
+    mixing_beta: Optional[float] = 0.7
     """
     mixing factor for self-consistency
     """
     mixing_ndim: Optional[int] = 8
     """
-    number of iterations used in mixing scheme
+    number of iterations used in mixing scheme. If you are tight with memory, you may reduce it to 4 or so.
     """
     mixing_fixed_ns: Optional[int] = 0
     """
     For DFT+U : number of iterations with fixed ns ( ns is the atomic density appearing in the Hubbard term ).
     """
     diagonalization: Optional[Diagonalization] = "david"
+    """
+    Available options are: 'david': Davidson iterative diagonalization with overlap matrix (default). Fast, may in some rare cases fail. 'cg': Conjugate-gradient-like band-by-band diagonalization. MUCH slower than 'david' but uses less memory and is (a little bit) more robust. 'ppcg': PPCG iterative diagonalization. 'paro', 'ParO': ParO iterative diagonalization. 'rmm-davidson', 'rmm-paro': RMM-DIIS iterative diagonalization. To stabilize the SCF loop RMM-DIIS is alternated with calls to Davidson or ParO solvers depending on the string used. Other variables that can be used to tune the behavior of RMM-DIIS are: diago_rmm_ndim and diago_rmm_conv.
+    """
     diago_thr_init: Optional[float] = None
     """
-    Convergence threshold (ethr) for iterative diagonalization (the check is on eigenvalue convergence).
+    Convergence threshold (ethr) for iterative diagonalization (the check is on eigenvalue convergence). For scf calculations: default is 1.D-2 if starting from a superposition of atomic orbitals; 1.D-5 if starting from a charge density. During self consistency the threshold is automatically reduced (but never below 1.D-13) when approaching convergence. For non-scf calculations: default is (conv_thr/N elec)/10.
     """
     diago_cg_maxiter: Optional[int] = None
     """
-    For conjugate gradient diagonalization:  max number of iterations
+    For conjugate gradient diagonalization: max number of iterations
     """
     diago_ppcg_maxiter: Optional[int] = None
     """
-    For ppcg diagonalization:  max number of iterations
+    For ppcg diagonalization: max number of iterations
     """
     diago_david_ndim: Optional[int] = 2
     """
-    For Davidson diagonalization: dimension of workspace (number of wavefunction packets, at least 2 needed).
+    For Davidson diagonalization: dimension of workspace (number of wavefunction packets, at least 2 needed). A larger value may yield a smaller number of iterations in the algorithm but uses more memory and more CPU time in subspace diagonalization (cdiaghg/rdiaghg). You may try diago_david_ndim=4 if you are not tight on memory and if the time spent in subspace diagonalization is small compared to the time spent in h_psi
     """
     diago_rmm_ndim: Optional[int] = 4
     """
@@ -119,7 +128,7 @@ class ElectronsSchema(BaseModel):
     """
     If .TRUE. all the empty states are diagonalized at the same level of accuracy of the occupied ones. Otherwise the empty states are diagonalized using a larger threshold (this should not affect total energy, forces, and other ground-state properties).
     """
-    efield: Optional[float] = None
+    efield: Optional[float] = 0
     """
     Amplitude of the finite electric field (in Ry a.u.; 1 a.u. = 36.3609*10^10 V/m). Used only if lelfield==.TRUE. and if k-points (K_POINTS card) are not automatic.
     """
@@ -127,8 +136,17 @@ class ElectronsSchema(BaseModel):
         None, max_length=3, min_length=3, title="array of 3 number elements schema"
     )
     efield_phase: Optional[EfieldPhase] = "none"
+    """
+    Available options are: 'read': set the zero of the electronic polarization (with lelfield==.true..) to the result of a previous calculation. 'write': write on disk data on electronic polarization to be read in another calculation. 'none': none of the above points.
+    """
     startingpot: Optional[Startingpot] = None
+    """
+    Available options are: 'atomic': starting potential from atomic charge superposition (default for scf, *relax, *md). 'file': start from existing "charge-density.xml" file in the directory specified by variables prefix and outdir For nscf and bands calculation this is the default and the only sensible possibility.
+    """
     startingwfc: Optional[Startingwfc] = "atomic+random"
+    """
+    Available options are: 'atomic': Start from superposition of atomic orbitals. If not enough atomic orbitals are available, fill with random numbers the remaining wfcs The scf typically starts better with this option, but in some high-symmetry cases one can "loose" valence states, ending up in the wrong ground state. 'atomic+random': As above, plus a superimposed "randomization" of atomic orbitals. Prevents the "loss" of states mentioned above. 'random': Start from random wfcs. Slower start of scf but safe. It may also reduce memory usage in conjunction with diagonalization='cg'. 'file': Start from an existing wavefunction file in the directory specified by variables prefix and outdir.
+    """
     tqr: Optional[bool] = False
     """
     If .true., use a real-space algorithm for augmentation charges of ultrasoft pseudopotentials and PAWsets. Faster but numerically less accurate than the default G-space algorithm. Use with care and after testing!

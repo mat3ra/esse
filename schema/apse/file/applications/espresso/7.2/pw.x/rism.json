@@ -1,0 +1,232 @@
+{
+    "$id": "apse/file/applications/espresso/7.2/pw.x/rism",
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "rism schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "nsolv": {
+            "type": "integer",
+            "description": "The number of solvents (i.e. molecular species) in the unit cell"
+        },
+        "closure": {
+            "type": "string",
+            "enum": [
+                "kh",
+                "hnc"
+            ],
+            "default": "kh",
+            "description": "Specify the type of closure equation: 'kh': The Kovalenko and Hirata's model. [A.Kovalenko, F.Hirata, JCP 110, 10095 (1999), doi:10.1063/1.478883]. 'hnc': The HyperNetted-Chain model, which is suitable only for solvents without charge. [J.P.Hansen et al., Theory of simple liquids. Academic Press, London, 1990]."
+        },
+        "tempv": {
+            "type": "number",
+            "default": 300,
+            "description": "Temperature (Kelvin) of solvents."
+        },
+        "ecutsolv": {
+            "type": "number",
+            "description": "Kinetic energy cutoff (Ry) for solvent's correlation functions. If a solute is an isolated system or slab, you may allowed to use default value. For a frameworked or porous solute (e.g. Zeolite, MOF), it is desirable to apply a larger value. Solvents confined in a framework often have a high frequency. Default: 4 * ecutwfc"
+        },
+        "solute_lj": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "none",
+                    "uff",
+                    "clayff",
+                    "opls-aa"
+                ],
+                "default": "uff"
+            },
+            "description": "Specify the Lennard-Jones potential of solute on atomic type 'i': 'none': The Lennard-Jones potential is not specified here. you must set solute_epsilon and solute_sigma. 'uff': Universal Force Field. [A.K.Rappe et al., JACS 144, 10024 (1992), doi:10.1021/ja00051a040]. 'clayff': Clay's Force Field [R.T.Cygan et al., JPC B 108, 1255 (2004), doi:10.1021/jp0363287]. 'opls-aa': OPLS-AA (generic parameters for QM/MM)."
+        },
+        "solute_epsilon": {
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "description": "The Lennard-Jones potential of solute on atomic type 'i'. Here, you can set the parameter 'epsilon' (kcal/mol)."
+        },
+        "solute_sigma": {
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "description": "The Lennard-Jones potential of solute on atomic type 'i'. Here, you can set the parameter 'sigma' (Angstrom)."
+        },
+        "starting1d": {
+            "type": "string",
+            "enum": [
+                "zero",
+                "file",
+                "fix"
+            ],
+            "description": "'zero': Starting correlation functions of 1D-RISM from zero. ( default for scf, *relax, *md ). 'file': Start from existing \"1d-rism_csvv_r.xml\" file in the directory specified by variables \"prefix\" and \"outdir\". 'fix': Read from existing \"1d-rism_csvv_r.xml\" file in the directory specified by variables \"prefix\" and \"outdir\", and never calculate 1D-RISM. For nscf and bands calculation this is the default."
+        },
+        "starting3d": {
+            "type": "string",
+            "enum": [
+                "zero",
+                "file"
+            ],
+            "description": "'zero': Starting correlation functions of 3D-RISM from zero. ( default for scf, *relax, *md ). 'file': Start from existing \"3d-rism_csuv_r.dat\" file in the directory specified by variables \"prefix\" and \"outdir\". For nscf and bands calculation this is the default."
+        },
+        "smear1d": {
+            "type": "number",
+            "default": 2,
+            "description": "Coulomb smearing radius (a.u.) for 1D-RISM."
+        },
+        "smear3d": {
+            "type": "number",
+            "default": 2,
+            "description": "Coulomb smearing radius (a.u.) for 3D-RISM."
+        },
+        "rism1d_maxstep": {
+            "type": "integer",
+            "default": 50000,
+            "description": "Maximum number of iterations in a 1D-RISM step."
+        },
+        "rism3d_maxstep": {
+            "type": "integer",
+            "default": 5000,
+            "description": "Maximum number of iterations in a 3D-RISM step."
+        },
+        "rism1d_conv_thr": {
+            "type": "number",
+            "default": 1e-08,
+            "description": "Convergence threshold for 1D-RISM."
+        },
+        "rism3d_conv_thr": {
+            "type": "number",
+            "description": "Convergence threshold for 3D-RISM. Default: 1.D-5 if lgcscf == .FALSE.; 5.D-6 if lgcscf == .TRUE."
+        },
+        "mdiis1d_size": {
+            "type": "integer",
+            "default": 20,
+            "description": "Size of Modified DIIS (MDIIS) for 1D-RISM."
+        },
+        "mdiis3d_size": {
+            "type": "integer",
+            "default": 10,
+            "description": "Size of Modified DIIS (MDIIS) for 3D-RISM."
+        },
+        "mdiis1d_step": {
+            "type": "number",
+            "default": 0.5,
+            "description": "Step of Modified DIIS (MDIIS) for 1D-RISM."
+        },
+        "mdiis3d_step": {
+            "type": "number",
+            "default": 0.8,
+            "description": "Step of Modified DIIS (MDIIS) for 3D-RISM."
+        },
+        "rism1d_bond_width": {
+            "type": "number",
+            "description": "Gaussian width of bonds to smear intra-molecular correlation for 1D-RISM. If 3D-RISM calculation, default is 0. If Laue-RISM calculation, default is 2 / SQRT(ecutwfc)."
+        },
+        "rism1d_dielectric": {
+            "type": "number",
+            "default": -1,
+            "description": "Dielectric constant for 1D-RISM. If rism1d_dielectric > 0, dielectrically consistent RISM (DRISM) is performed. For details of DRISM, see: J.S.Perkyns and B.M.Pettitt, CPL 1992, 190, 626, doi:10.1016/0009-2614(92)85201-K"
+        },
+        "rism1d_molesize": {
+            "type": "number",
+            "default": 2,
+            "description": "Size of solvent molecules (a.u.) for 1D-RISM. This is used only if rism1d_dielectric > 0. If you have large molecules, you have to set ~ 20 a.u. ."
+        },
+        "rism1d_nproc": {
+            "type": "integer",
+            "default": 128,
+            "description": "Number of processes to calculate 1D-RISM."
+        },
+        "rism3d_conv_level": {
+            "type": "number",
+            "enum": [
+                0,
+                1
+            ],
+            "description": "Convergence level of 3D-RISM. 0.0: Convergence level is 'low'. Convergence threshold of 3D-RISM is greater than rism3d_conv_thr, when estimated energy error >> conv_thr . The threshold becomes rism3d_conv_thr, when estimated energy error is enough small. 0.0<x<1.0: Convergence level is 'medium'. Convergence threshold of 3D-RISM is intermediate value between 'low' and 'high', where rism3d_conv_level is mixing rate. 1.0: Convergence level is 'high'. Convergence threshold of 3D-RISM is always rism3d_conv_thr . Default: 0.1 if laue_both_hands == .FALSE. .AND. lgcscf == .FALSE.; 0.3 if laue_both_hands == .FALSE. .AND. lgcscf == .TRUE.; 0.5 if laue_both_hands == .TRUE."
+        },
+        "rism3d_planar_average": {
+            "type": "boolean",
+            "description": "If .TRUE., planar averages of solvent densities and potentials are calculated and written to 'prefix.rism1'. For 3D-RISM, default is .FALSE. For Laue-RISM, default is .TRUE."
+        },
+        "laue_nfit": {
+            "type": "integer",
+            "default": 4,
+            "description": "The number of z-grid points for the polynomial fit along the cell edge. This is only for Laue-RISM."
+        },
+        "laue_expand_right": {
+            "type": "number",
+            "default": -1,
+            "description": "If positive value, set the ending position offset [in a.u.] of the solvent region on right-hand side of the unit cell, measured relative to the unit cell edge. (the solvent region ends at z = + [L_z/2 + laue_expand_right].) This is only for Laue-RISM."
+        },
+        "laue_expand_left": {
+            "type": "number",
+            "default": -1,
+            "description": "If positive value, set the ending position offset [in a.u.] of the solvent region on left-hand side of the unit cell, measured relative to the unit cell edge. (the solvent region ends at z = - [L_z/2 + laue_expand_left].) This is only for Laue-RISM."
+        },
+        "laue_starting_right": {
+            "type": "number",
+            "default": 0,
+            "description": "Set the starting position [in a.u.] of the solvent region on right-hand side of the unit cell. Then the solvent region is defined as [ laue_starting_right , L_z/2 + laue_expand_right ], where distribution functions are finite. This is only for Laue-RISM."
+        },
+        "laue_starting_left": {
+            "type": "number",
+            "default": 0,
+            "description": "Set the starting position [in a.u.] of the solvent region on left-hand side of the unit cell. Then the solvent region is defined as [ -L_z/2 - laue_expand_left , laue_starting_left ], where distribution functions are finite. This is only for Laue-RISM."
+        },
+        "laue_buffer_right": {
+            "type": "number",
+            "description": "If positive value, set the buffering length [in a.u.] of the solvent region on right-hand side of the unit cell. Then correlation functions are defined inside of [ laue_starting_right - laue_buffer_right , L_z/2 + laue_expand_right ]. This is only for Laue-RISM. Default: 8.0 if laue_expand_right > 0.0; -1.0 if laue_expand_right <= 0.0"
+        },
+        "laue_buffer_left": {
+            "type": "number",
+            "description": "If positive value, set the buffering length [in a.u.] of the solvent region on left-hand side of the unit cell. Then correlation functions are defined inside of [ -L_z/2 - laue_expand_left , laue_starting_left + laue_buffer_left ]. This is only for Laue-RISM. Default: 8.0 if laue_expand_left > 0.0; -1.0 if laue_expand_left <= 0.0"
+        },
+        "laue_both_hands": {
+            "type": "boolean",
+            "default": false,
+            "description": "If .TRUE., you can set different densities to the solvent regions of right-hand side and left-hand side. See SOLVENTS card."
+        },
+        "laue_wall": {
+            "type": "string",
+            "enum": [
+                "none",
+                "auto",
+                "manual"
+            ],
+            "default": "auto",
+            "description": "Set the repulsive wall with (1/r)^12 term of Lennard-Jones potential. This is only for Laue-RISM. 'none': The repulsive wall is not defined. 'auto': The repulsive wall is defined, whose edge position is set automatically. One does not have to set laue_wall_z (the edge position). 'manual': The repulsive wall is defined, whose edge position is set manually. One have to set laue_wall_z (the edge position)."
+        },
+        "laue_wall_z": {
+            "type": "number",
+            "default": 0,
+            "description": "Set the edge position [in a.u.] of the repulsive wall. If laue_expand_right > 0.0, the repulsive wall is defined on [ -inf , laue_wall_z ]. If laue_expand_left > 0.0, the repulsive wall is defined on [ laue_wall_z , inf ]. This is only for Laue-RISM and laue_wall == 'manual' ."
+        },
+        "laue_wall_rho": {
+            "type": "number",
+            "default": 0.01,
+            "description": "The density (1/bohr^3) of the repulsive wall. This is only for Laue-RISM and laue_wall /= 'none' ."
+        },
+        "laue_wall_epsilon": {
+            "type": "number",
+            "default": 0.1,
+            "description": "The Lennard-Jones potential of the repulsive wall. Here, you can set the parameter 'epsilon' (kcal/mol). This is only for Laue-RISM and laue_wall /= 'none' ."
+        },
+        "laue_wall_sigma": {
+            "type": "number",
+            "default": 4,
+            "description": "The Lennard-Jones potential of the repulsive wall. Here, you can set the parameter 'sigma' (Angstrom). This is only for Laue-RISM and laue_wall /= 'none' ."
+        },
+        "laue_wall_lj6": {
+            "type": "boolean",
+            "default": false,
+            "description": "If .TRUE., the attractive term -(1/r)^6 of Lennard-Jones potential is added. This is only for Laue-RISM and laue_wall /= 'none' ."
+        }
+    },
+    "required": [
+        "nsolv"
+    ]
+}

@@ -2,7 +2,6 @@
     "$id": "apse/file/applications/espresso/7.2/pw.x/atomic-positions",
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "atomic positions schema",
-    "description": "https://www.quantum-espresso.org/Doc/INPUT_PW.html#idm1493",
     "type": "object",
     "additionalProperties": false,
     "properties": {
@@ -15,6 +14,7 @@
                 "crystal",
                 "crystal_sg"
             ],
+            "description": "Units for ATOMIC_POSITIONS: alat: atomic positions are in cartesian coordinates, in units of the lattice parameter (either celldm(1) or A). If no option is specified, 'alat' is assumed; not specifying units is DEPRECATED and will no longer be allowed in the future. bohr: atomic positions are in cartesian coordinate, in atomic units (i.e. Bohr radii). angstrom: atomic positions are in cartesian coordinates, in Angstrom. crystal: atomic positions are in crystal coordinates, i.e. in relative coordinates of the primitive lattice vectors as defined either in card CELL_PARAMETERS or via the ibrav + celldm / a,b,c... variables. crystal_sg: atomic positions are in crystal coordinates, i.e. in relative coordinates of the primitive lattice. This option differs from the previous one because in this case only the symmetry inequivalent atoms are given. The variable space_group must indicate the space group number used to find the symmetry equivalent atoms. The other variables that control this option are uniqueb, origin_choice, and rhombohedral. Default: (DEPRECATED) alat",
             "default": "alat"
         },
         "values": {
@@ -40,22 +40,23 @@
                         "description": "atomic positions"
                     },
                     "if_pos(1)": {
-                        "$ref": "../../../../../../core/primitive/integer_one_or_zero.json",
                         "default": 1,
-                        "description": "component i of the force for this atom is multiplied by if_pos(i), which must be either 0 or 1.  Used to keep selected atoms and/or selected components fixed in MD dynamics or structural optimization run."
+                        "description": "component i of the force for this atom is multiplied by if_pos(i), which must be either 0 or 1. Used to keep selected atoms and/or selected components fixed in MD dynamics or structural optimization run. With crystal_sg atomic coordinates the constraints are copied in all equivalent atoms.",
+                        "$ref": "../../../../../../core/primitive/integer_one_or_zero.json"
                     },
                     "if_pos(2)": {
-                        "$ref": "../../../../../../core/primitive/integer_one_or_zero.json",
                         "default": 1,
-                        "description": "component i of the force for this atom is multiplied by if_pos(i), which must be either 0 or 1.  Used to keep selected atoms and/or selected components fixed in MD dynamics or structural optimization run."
+                        "description": "component i of the force for this atom is multiplied by if_pos(i), which must be either 0 or 1. Used to keep selected atoms and/or selected components fixed in MD dynamics or structural optimization run. With crystal_sg atomic coordinates the constraints are copied in all equivalent atoms.",
+                        "$ref": "../../../../../../core/primitive/integer_one_or_zero.json"
                     },
                     "if_pos(3)": {
-                        "$ref": "../../../../../../core/primitive/integer_one_or_zero.json",
                         "default": 1,
-                        "description": "component i of the force for this atom is multiplied by if_pos(i), which must be either 0 or 1.  Used to keep selected atoms and/or selected components fixed in MD dynamics or structural optimization run."
+                        "description": "component i of the force for this atom is multiplied by if_pos(i), which must be either 0 or 1. Used to keep selected atoms and/or selected components fixed in MD dynamics or structural optimization run. With crystal_sg atomic coordinates the constraints are copied in all equivalent atoms.",
+                        "$ref": "../../../../../../core/primitive/integer_one_or_zero.json"
                     }
                 },
                 "required": [
+                    "X",
                     "x",
                     "y",
                     "z"

@@ -76,11 +76,11 @@ class ATOMICSPECY(BaseModel):
     """
     Mass_X: float
     """
-    mass of the atomic species [amu: mass of C = 12]. Used only when performing Molecular Dynamics run or structural optimization runs using Damped MD. Not actually used in all other cases (but stored in data files, so phonon calculations will use these values unless other values are provided)
+    mass of the atomic species [amu: mass of C = 12] Used only when performing Molecular Dynamics run or structural optimization runs using Damped MD. Not actually used in all other cases (but stored in data files, so phonon calculations will use these values unless other values are provided)
     """
     PseudoPot_X: str
     """
-    PseudoPot_X
+    File containing PP for this species. The pseudopotential file is assumed to be in the new UPF format. If it doesn't work, the pseudopotential format is determined by the file name: *.vdb or *.van Vanderbilt US pseudopotential code *.RRKJ3 Andrea Dal Corso's code (old format) none of the above old PWscf norm-conserving format
     """
 
 
@@ -94,11 +94,11 @@ class ATOMICSPECIESWITHLABEL(BaseModel):
     """
     Mass_X: float
     """
-    mass of the atomic species [amu: mass of C = 12]. Used only when performing Molecular Dynamics run or structural optimization runs using Damped MD. Not actually used in all other cases (but stored in data files, so phonon calculations will use these values unless other values are provided)
+    mass of the atomic species [amu: mass of C = 12] Used only when performing Molecular Dynamics run or structural optimization runs using Damped MD. Not actually used in all other cases (but stored in data files, so phonon calculations will use these values unless other values are provided)
     """
     PseudoPot_X: str
     """
-    PseudoPot_X
+    File containing PP for this species. The pseudopotential file is assumed to be in the new UPF format. If it doesn't work, the pseudopotential format is determined by the file name: *.vdb or *.van Vanderbilt US pseudopotential code *.RRKJ3 Andrea Dal Corso's code (old format) none of the above old PWscf norm-conserving format
     """
 
 
@@ -106,7 +106,7 @@ class ATOMICPOSITION(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    X: Optional[str] = None
+    X: str
     """
     label of the atom as specified in ATOMIC_SPECIES
     """
@@ -131,16 +131,16 @@ class CELLPARAMETERS(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    v1: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
-    v2: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
-    v3: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
+    v1: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
+    v2: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
+    v3: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
 
 
 class FIRSTIMAGEItem(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    X: Optional[str] = None
+    X: str
     """
     label of the atom as specified in ATOMIC_SPECIES
     """
@@ -165,7 +165,7 @@ class LASTIMAGEItem(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    X: Optional[str] = None
+    X: str
     """
     label of the atom as specified in ATOMIC_SPECIES
     """
@@ -190,7 +190,7 @@ class INTERMEDIATEIMAGE(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    X: Optional[str] = None
+    X: str
     """
     label of the atom as specified in ATOMIC_SPECIES
     """

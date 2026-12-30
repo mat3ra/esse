@@ -26,19 +26,19 @@ class Values(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    U_1: Optional[U] = Field(None, alias="U")
+    U_1: U = Field(..., alias="U")
     """
     string constant "U"; indicates the specs for the U parameter will be given
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    u_val: Optional[float] = None
+    u_val: float
     """
     value of the U parameter (in eV)
     """
@@ -52,19 +52,19 @@ class Values2(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    J0_1: Optional[J0] = Field(None, alias="J0")
+    J0_1: J0 = Field(..., alias="J0")
     """
     string constant "J0"; indicates the specs for the J0 parameter will be given
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    j0_val: Optional[float] = None
+    j0_val: float
     """
     value of the J0 parameter (in eV)
     """
@@ -82,21 +82,21 @@ class Value(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    paramType: Optional[ParamType] = None
+    paramType: ParamType
     """
     character describing the type of Hubbard parameter allowed values: U, J and either B (for d-orbitals) or E2 and E3 (for f-orbitals)
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    paramValue: Optional[float] = None
+    paramValue: float
     """
-    value of the J0 parameter (in eV)
+    value of the parameter (in eV)
     """
 
 
@@ -104,19 +104,19 @@ class Values3(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    U_1: Optional[U] = Field(None, alias="U")
+    U_1: U = Field(..., alias="U")
     """
     string constant "U"; indicates the specs for the U parameter will be given
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    u_val: Optional[float] = None
+    u_val: float
     """
     value of the U parameter (in eV)
     """
@@ -126,19 +126,19 @@ class Values4(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    J0_1: Optional[J0] = Field(None, alias="J0")
+    J0_1: J0 = Field(..., alias="J0")
     """
     string constant "J0"; indicates the specs for the J0 parameter will be given
     """
-    label: Optional[str] = None
+    label: str
     """
     label of the atom (as defined in ATOMIC_SPECIES)
     """
-    manifold: Optional[str] = None
+    manifold: str
     """
     specs of the manifold (e.g., 3d, 2p...)
     """
-    j0_val: Optional[float] = None
+    j0_val: float
     """
     value of the J0 parameter (in eV)
     """
@@ -152,35 +152,35 @@ class Values5(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    V_1: Optional[V] = Field(None, alias="V")
+    V_1: V = Field(..., alias="V")
     """
     string constant "V"; indicates the specs for the V parameter will be given
     """
-    label_I_: Optional[str] = Field(None, alias="label(I)")
+    label_I_: str = Field(..., alias="label(I)")
     """
     label of the atom I (as defined in ATOMIC_SPECIES)
     """
-    manifold_I_: Optional[str] = Field(None, alias="manifold(I)")
+    manifold_I_: str = Field(..., alias="manifold(I)")
     """
     specs of the manifold for atom I (e.g., 3d, 2p...)
     """
-    label_J_: Optional[str] = Field(None, alias="label(J)")
+    label_J_: str = Field(..., alias="label(J)")
     """
     label of the atom J (as defined in ATOMIC_SPECIES)
     """
-    manifold_J_: Optional[str] = Field(None, alias="manifold(J)")
+    manifold_J_: str = Field(..., alias="manifold(J)")
     """
     specs of the manifold for atom J (e.g., 3d, 2p...)
     """
-    I: Optional[int] = None
+    I: int
     """
     index of the atom I
     """
-    J: Optional[int] = None
+    J: int
     """
     index of the atom J
     """
-    v_val_I_J_: Optional[float] = Field(None, alias="v_val(I,J)")
+    v_val_I_J_: float = Field(..., alias="v_val(I,J)")
     """
     value of the V parameter for the atom pair I,J (in eV)
     """
@@ -191,4 +191,7 @@ class HubbardSchema(BaseModel):
         extra="forbid",
     )
     card_option: Optional[CardOption] = None
+    """
+    HUBBARD options are: atomic: use atomic orbitals (read from pseudopotential) to build the Hubbard projectors. ortho-atomic: use Lowdin orthogonalized atomic orbitals. This option is recommended to be used whenever possible instead of atomic because it allows to avoid applying Hubbard corrections twice in the orbital overlap regions. norm-atomic: Lowdin normalization of atomic orbitals. Keep in mind: atomic orbitals are not orthogonalized in this case. This is a "quick and dirty" trick to be used when atomic orbitals from the pseudopotential are not normalized (and thus produce occupation whose value exceeds unity). wf: use Wannier functions to built Hubbard projectors. The information about the Wannier functionas are read from file "prefix".hub that must be generated using pmw.x (see PP/src/poormanwannier.f90 for details). Note: these are not maximally localized Wannier functions. (see PP/examples/example05). pseudo: use the pseudopotential projectors. The charge density outside the atomic core radii is excluded. N.B.: for atoms with +U, a pseudopotential with the all-electron atomic orbitals are required (i.e., as generated by ld1.x with lsave_wfc flag). NB: forces and stress are currently implemented only for the 'atomic', 'ortho-atomic', and 'pseudo' Hubbard projectors. Check Doc/Hubbard_input.pdf to see how to specify Hubbard parameters U, J0, J, B, E2, E3, V in the HUBBARD card.
+    """
     values: Optional[Union[List[Union[Values, Values2]], List[Value], List[Union[Values3, Values4, Values5]]]] = None

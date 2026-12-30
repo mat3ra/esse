@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/mat3ra/pre-commit-hooks
-    rev: 2023.6.13
+    rev: 2026.12.29-0
     hooks:
       - id: ruff
         exclude: ^src/py/mat3ra/esse/data|^src/py/mat3ra/esse/models|^dist*

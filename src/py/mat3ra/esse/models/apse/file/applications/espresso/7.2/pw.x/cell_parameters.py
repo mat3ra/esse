@@ -20,9 +20,9 @@ class Values(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
-    v1: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
-    v2: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
-    v3: Optional[List[float]] = Field(None, max_length=3, min_length=3, title="array of 3 number elements schema")
+    v1: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
+    v2: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
+    v3: List[float] = Field(..., max_length=3, min_length=3, title="array of 3 number elements schema")
 
 
 class CellParametersSchema(BaseModel):
@@ -31,6 +31,6 @@ class CellParametersSchema(BaseModel):
     )
     card_option: Optional[CardOption] = None
     """
-    label of the atom. Acceptable syntax: chemical symbol X (1 or 2 characters, case-insensitive) or chemical symbol plus a number or a letter, as in "Xn" (e.g. Fe1) or "X_*" or "X-*" (e.g. C1, C_h; max total length cannot exceed 3 characters)
+    Unit for lattice vectors; options are: 'bohr' / 'angstrom': lattice vectors in bohr-radii / angstrom. In this case the lattice parameter alat = sqrt(v1*v1). 'alat' / nothing specified: lattice vectors in units of the lattice parameter (either celldm(1) or A). Not specifying units is DEPRECATED and will not be allowed in the future. If neither unit nor lattice parameter are specified, 'bohr' is assumed - DEPRECATED, will no longer be allowed
     """
     values: Optional[Values] = None

@@ -5,9 +5,9 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Optional, Union
+from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel
+from pydantic import BaseModel, ConfigDict
 
 
 class IonPositions(Enum):
@@ -18,6 +18,16 @@ class IonPositions(Enum):
 class IonVelocities(Enum):
     default = "default"
     from_input = "from_input"
+
+
+class IonDynamics(Enum):
+    bfgs = "bfgs"
+    damp = "damp"
+    fire = "fire"
+    verlet = "verlet"
+    langevin = "langevin"
+    langevin_smc = "langevin-smc"
+    beeman = "beeman"
 
 
 class PotExtrapolation(Enum):
@@ -45,31 +55,38 @@ class IonTemperature(Enum):
     not_controlled = "not_controlled"
 
 
-class IonDynamics(Enum):
-    bfgs = "bfgs"
-    damp = "damp"
-    fire = "fire"
-
-
 class IonsSchema(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
     ion_positions: Optional[IonPositions] = "default"
+    """
+    Available options are: 'default': if restarting, use atomic positions read from the restart file; in all other cases, use atomic positions from standard input. 'from_input': read atomic positions from standard input, even if restarting.
+    """
     ion_velocities: Optional[IonVelocities] = "default"
+    """
+    Initial ionic velocities. Available options are: 'default': start a new simulation from random thermalized distribution of velocities if tempw is set, with zero velocities otherwise; restart from atomic velocities read from the restart file. 'from_input': start or continue the simulation with atomic velocities read from standard input - see card ATOMIC_VELOCITIES.
+    """
+    ion_dynamics: Optional[IonDynamics] = None
+    """
+    Specify the type of ionic dynamics. For different type of calculation different possibilities are allowed and different default values apply: CASE ( calculation == 'relax' ). 'bfgs': (default) use BFGS quasi-newton algorithm, based on the trust radius procedure, for structural relaxation. 'damp': use damped (quick-min Verlet) dynamics for structural relaxation Can be used for constrained optimisation: see CONSTRAINTS card. 'fire': use the FIRE minimization algorithm employing the semi-implicit Euler integration scheme see: Bitzek et al.,PRL, 97, 170201, (2006), doi: 10.1103/PhysRevLett.97.170201 Guenole et al.,CMS, 175, 109584, (2020), doi: 10.1016/j.commatsci.2020.109584 Can be used for constrained optimisation: see CONSTRAINTS card. CASE ( calculation == 'md' ). 'verlet': (default) use Verlet algorithm to integrate Newton's equation. For constrained dynamics, see CONSTRAINTS card. 'langevin': ion dynamics is over-damped Langevin. 'langevin-smc': over-damped Langevin with Smart Monte Carlo: see R.J. Rossky, JCP, 69, 4628 (1978), doi:10.1063/1.436415. CASE ( calculation == 'vc-relax' ). 'bfgs': (default) use BFGS quasi-newton algorithm; cell_dynamics must be 'bfgs' too. 'damp': use damped (Beeman) dynamics for structural relaxation. CASE ( calculation == 'vc-md' ). 'beeman': (default) use Beeman algorithm to integrate Newton's equation.
+    """
     pot_extrapolation: Optional[PotExtrapolation] = "atomic"
     """
-    Used to extrapolate the potential from preceding ionic steps.
+    Used to extrapolate the potential from preceding ionic steps. 'none': no extrapolation. 'atomic': extrapolate the potential as if it was a sum of atomic-like orbitals. 'first_order': extrapolate the potential with first-order formula. 'second_order': as above, with second order formula. Note: 'first_order' and 'second-order' extrapolation make sense only for molecular dynamics calculations.
     """
     wfc_extrapolation: Optional[WfcExtrapolation] = "none"
     """
-    Used to extrapolate the wavefunctions from preceding ionic steps.
+    Used to extrapolate the wavefunctions from preceding ionic steps. 'none': no extrapolation. 'first_order': extrapolate the wave-functions with first-order formula. 'second_order': as above, with second order formula. Note: 'first_order' and 'second-order' extrapolation make sense only for molecular dynamics calculations.
     """
     remove_rigid_rot: Optional[bool] = False
     """
-    This keyword is useful when simulating the dynamics and/or the thermodynamics of an isolated system. If set to true the total torque of the internal forces is set to zero by adding new forces that compensate the spurious interaction with the periodic images. This allows for the use of smaller supercells.
+    This keyword is useful when simulating the dynamics and/or the thermodynamics of an isolated system. If set to true the total torque of the internal forces is set to zero by adding new forces that compensate the spurious interaction with the periodic images. This allows for the use of smaller supercells. BEWARE: since the potential energy is no longer consistent with the forces (it still contains the spurious interaction with the repeated images), the total energy is not conserved anymore. However the dynamical and thermodynamical properties should be in closer agreement with those of an isolated system. Also the final energy of a structural relaxation will be higher, but the relaxation itself should be faster.
     """
     ion_temperature: Optional[IonTemperature] = "not_controlled"
+    """
+    Available options are: 'rescaling': control ionic temperature via velocity rescaling (first method) see parameters tempw, tolp, and nraise (for VC-MD only). This rescaling method is the only one currently implemented in VC-MD. 'rescale-v': control ionic temperature via velocity rescaling (second method) see parameters tempw and nraise. 'rescale-T': scale temperature of the thermostat every nraise steps by delta_t, starting from tempw. The temperature is controlled via velocitiy rescaling. 'reduce-T': reduce temperature of the thermostat every nraise steps by the (negative) value delta_t, starting from tempw. If delta_t is positive, the target temperature is augmented. The temperature is controlled via velocitiy rescaling. 'berendsen': control ionic temperature using "soft" velocity rescaling - see parameters tempw and nraise. 'andersen': control ionic temperature using Andersen thermostat see parameters tempw and nraise. 'svr': control ionic temperature using stochastic-velocity rescaling (Donadio, Bussi, Parrinello, J. Chem. Phys. 126, 014101, 2007), with parameters tempw and nraise. 'initial': initialize ion velocities to temperature tempw and leave uncontrolled further on. 'not_controlled': (default) ionic temperature is not controlled.
+    """
     tempw: Optional[float] = 300
     """
     Starting temperature (Kelvin) in MD runs target temperature for most thermostats.
@@ -79,7 +96,13 @@ class IonsSchema(BaseModel):
     Tolerance for velocity rescaling. Velocities are rescaled if the run-averaged and target temperature differ more than tolp.
     """
     delta_t: Optional[float] = 1
+    """
+    if ion_temperature == 'rescale-T' : at each step the instantaneous temperature is multiplied by delta_t; this is done rescaling all the velocities. if ion_temperature == 'reduce-T' : every 'nraise' steps the instantaneous temperature is reduced by -delta_t (i.e. delta_t < 0 is added to T) The instantaneous temperature is calculated at the end of every ionic move and BEFORE rescaling. This is the temperature reported in the main output. For delta_t < 0, the actual average rate of heating or cooling should be roughly C*delta_t/(nraise*dt) (C=1 for an ideal gas, C=0.5 for a harmonic solid, theorem of energy equipartition between all quadratic degrees of freedom).
+    """
     nraise: Optional[int] = 1
+    """
+    if ion_temperature == 'reduce-T' : every nraise steps the instantaneous temperature is reduced by -delta_t (i.e. delta_t is added to the temperature) if ion_temperature == 'rescale-v' : every nraise steps the average temperature, computed from the last nraise steps, is rescaled to tempw if ion_temperature == 'rescaling' and calculation == 'vc-md' : every nraise steps the instantaneous temperature is rescaled to tempw if ion_temperature == 'berendsen' : the "rise time" parameter is given in units of the time step: tau = nraise*dt, so dt/tau = 1/nraise if ion_temperature == 'andersen' : the "collision frequency" parameter is given as nu=1/tau defined above, so nu*dt = 1/nraise if ion_temperature == 'svr' : the "characteristic time" of the thermostat is set to tau = nraise*dt
+    """
     refold_pos: Optional[bool] = False
     """
     This keyword applies only in the case of molecular dynamics or damped dynamics. If true the ions are refolded at each step into the supercell.
@@ -90,7 +113,7 @@ class IonsSchema(BaseModel):
     """
     bfgs_ndim: Optional[int] = 1
     """
-    Number of old forces and displacements vectors used in the PULAY mixing of the residual vectors obtained on the basis of the inverse hessian matrix given by the BFGS algorithm.
+    Number of old forces and displacements vectors used in the PULAY mixing of the residual vectors obtained on the basis of the inverse hessian matrix given by the BFGS algorithm. When bfgs_ndim = 1, the standard quasi-Newton BFGS method is used. (bfgs only)
     """
     trust_radius_max: Optional[float] = 0.8
     """
@@ -133,290 +156,3 @@ class IonsSchema(BaseModel):
     """
     Determines the maximum value of dt in the FIRE minimization; dtmax = fire_dtmax*dt
     """
-    ion_dynamics: Optional[IonDynamics] = "bfgs"
-    """
-    CASE: calculation == 'relax'
-    """
-
-
-class IonDynamics1(Enum):
-    verlet = "verlet"
-    langevin = "langevin"
-    langevin_smc = "langevin-smc"
-
-
-class IonsSchema1(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    ion_positions: Optional[IonPositions] = "default"
-    ion_velocities: Optional[IonVelocities] = "default"
-    pot_extrapolation: Optional[PotExtrapolation] = "atomic"
-    """
-    Used to extrapolate the potential from preceding ionic steps.
-    """
-    wfc_extrapolation: Optional[WfcExtrapolation] = "none"
-    """
-    Used to extrapolate the wavefunctions from preceding ionic steps.
-    """
-    remove_rigid_rot: Optional[bool] = False
-    """
-    This keyword is useful when simulating the dynamics and/or the thermodynamics of an isolated system. If set to true the total torque of the internal forces is set to zero by adding new forces that compensate the spurious interaction with the periodic images. This allows for the use of smaller supercells.
-    """
-    ion_temperature: Optional[IonTemperature] = "not_controlled"
-    tempw: Optional[float] = 300
-    """
-    Starting temperature (Kelvin) in MD runs target temperature for most thermostats.
-    """
-    tolp: Optional[float] = 100
-    """
-    Tolerance for velocity rescaling. Velocities are rescaled if the run-averaged and target temperature differ more than tolp.
-    """
-    delta_t: Optional[float] = 1
-    nraise: Optional[int] = 1
-    refold_pos: Optional[bool] = False
-    """
-    This keyword applies only in the case of molecular dynamics or damped dynamics. If true the ions are refolded at each step into the supercell.
-    """
-    upscale: Optional[float] = 100
-    """
-    Max reduction factor for conv_thr during structural optimization conv_thr is automatically reduced when the relaxation approaches convergence so that forces are still accurate, but conv_thr will not be reduced to less that conv_thr / upscale.
-    """
-    bfgs_ndim: Optional[int] = 1
-    """
-    Number of old forces and displacements vectors used in the PULAY mixing of the residual vectors obtained on the basis of the inverse hessian matrix given by the BFGS algorithm.
-    """
-    trust_radius_max: Optional[float] = 0.8
-    """
-    Maximum ionic displacement in the structural relaxation. (bfgs only)
-    """
-    trust_radius_min: Optional[float] = 0.001
-    """
-    Minimum ionic displacement in the structural relaxation BFGS is reset when trust_radius < trust_radius_min. (bfgs only)
-    """
-    trust_radius_ini: Optional[float] = 0.5
-    """
-    Initial ionic displacement in the structural relaxation. (bfgs only)
-    """
-    w_1: Optional[float] = 0.01
-    w_2: Optional[float] = 0.5
-    """
-    Parameters used in line search based on the Wolfe conditions. (bfgs only)
-    """
-    fire_alpha_init: Optional[float] = 0.2
-    """
-    Initial value of the alpha mixing factor in the FIRE minimization scheme; recommended values are between 0.1 and 0.3
-    """
-    fire_falpha: Optional[float] = 0.99
-    """
-    Scaling of the alpha mixing parameter for steps with P > 0;
-    """
-    fire_nmin: Optional[int] = 5
-    """
-    Minimum number of steps with P > 0 before increase of dt
-    """
-    fire_f_inc: Optional[float] = 1.1
-    """
-    Factor for increasing dt
-    """
-    fire_f_dec: Optional[float] = 0.5
-    """
-    Factor for decreasing dt
-    """
-    fire_dtmax: Optional[float] = 10
-    """
-    Determines the maximum value of dt in the FIRE minimization; dtmax = fire_dtmax*dt
-    """
-    ion_dynamics: Optional[IonDynamics1] = "verlet"
-    """
-    CASE: calculation == 'md'
-    """
-
-
-class IonDynamics2(Enum):
-    bfgs = "bfgs"
-    damp = "damp"
-
-
-class IonsSchema2(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    ion_positions: Optional[IonPositions] = "default"
-    ion_velocities: Optional[IonVelocities] = "default"
-    pot_extrapolation: Optional[PotExtrapolation] = "atomic"
-    """
-    Used to extrapolate the potential from preceding ionic steps.
-    """
-    wfc_extrapolation: Optional[WfcExtrapolation] = "none"
-    """
-    Used to extrapolate the wavefunctions from preceding ionic steps.
-    """
-    remove_rigid_rot: Optional[bool] = False
-    """
-    This keyword is useful when simulating the dynamics and/or the thermodynamics of an isolated system. If set to true the total torque of the internal forces is set to zero by adding new forces that compensate the spurious interaction with the periodic images. This allows for the use of smaller supercells.
-    """
-    ion_temperature: Optional[IonTemperature] = "not_controlled"
-    tempw: Optional[float] = 300
-    """
-    Starting temperature (Kelvin) in MD runs target temperature for most thermostats.
-    """
-    tolp: Optional[float] = 100
-    """
-    Tolerance for velocity rescaling. Velocities are rescaled if the run-averaged and target temperature differ more than tolp.
-    """
-    delta_t: Optional[float] = 1
-    nraise: Optional[int] = 1
-    refold_pos: Optional[bool] = False
-    """
-    This keyword applies only in the case of molecular dynamics or damped dynamics. If true the ions are refolded at each step into the supercell.
-    """
-    upscale: Optional[float] = 100
-    """
-    Max reduction factor for conv_thr during structural optimization conv_thr is automatically reduced when the relaxation approaches convergence so that forces are still accurate, but conv_thr will not be reduced to less that conv_thr / upscale.
-    """
-    bfgs_ndim: Optional[int] = 1
-    """
-    Number of old forces and displacements vectors used in the PULAY mixing of the residual vectors obtained on the basis of the inverse hessian matrix given by the BFGS algorithm.
-    """
-    trust_radius_max: Optional[float] = 0.8
-    """
-    Maximum ionic displacement in the structural relaxation. (bfgs only)
-    """
-    trust_radius_min: Optional[float] = 0.001
-    """
-    Minimum ionic displacement in the structural relaxation BFGS is reset when trust_radius < trust_radius_min. (bfgs only)
-    """
-    trust_radius_ini: Optional[float] = 0.5
-    """
-    Initial ionic displacement in the structural relaxation. (bfgs only)
-    """
-    w_1: Optional[float] = 0.01
-    w_2: Optional[float] = 0.5
-    """
-    Parameters used in line search based on the Wolfe conditions. (bfgs only)
-    """
-    fire_alpha_init: Optional[float] = 0.2
-    """
-    Initial value of the alpha mixing factor in the FIRE minimization scheme; recommended values are between 0.1 and 0.3
-    """
-    fire_falpha: Optional[float] = 0.99
-    """
-    Scaling of the alpha mixing parameter for steps with P > 0;
-    """
-    fire_nmin: Optional[int] = 5
-    """
-    Minimum number of steps with P > 0 before increase of dt
-    """
-    fire_f_inc: Optional[float] = 1.1
-    """
-    Factor for increasing dt
-    """
-    fire_f_dec: Optional[float] = 0.5
-    """
-    Factor for decreasing dt
-    """
-    fire_dtmax: Optional[float] = 10
-    """
-    Determines the maximum value of dt in the FIRE minimization; dtmax = fire_dtmax*dt
-    """
-    ion_dynamics: Optional[IonDynamics2] = "bfgs"
-    """
-    CASE: calculation == 'vc-relax'
-    """
-
-
-class IonDynamics3(Enum):
-    beeman = "beeman"
-
-
-class IonsSchema3(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    ion_positions: Optional[IonPositions] = "default"
-    ion_velocities: Optional[IonVelocities] = "default"
-    pot_extrapolation: Optional[PotExtrapolation] = "atomic"
-    """
-    Used to extrapolate the potential from preceding ionic steps.
-    """
-    wfc_extrapolation: Optional[WfcExtrapolation] = "none"
-    """
-    Used to extrapolate the wavefunctions from preceding ionic steps.
-    """
-    remove_rigid_rot: Optional[bool] = False
-    """
-    This keyword is useful when simulating the dynamics and/or the thermodynamics of an isolated system. If set to true the total torque of the internal forces is set to zero by adding new forces that compensate the spurious interaction with the periodic images. This allows for the use of smaller supercells.
-    """
-    ion_temperature: Optional[IonTemperature] = "not_controlled"
-    tempw: Optional[float] = 300
-    """
-    Starting temperature (Kelvin) in MD runs target temperature for most thermostats.
-    """
-    tolp: Optional[float] = 100
-    """
-    Tolerance for velocity rescaling. Velocities are rescaled if the run-averaged and target temperature differ more than tolp.
-    """
-    delta_t: Optional[float] = 1
-    nraise: Optional[int] = 1
-    refold_pos: Optional[bool] = False
-    """
-    This keyword applies only in the case of molecular dynamics or damped dynamics. If true the ions are refolded at each step into the supercell.
-    """
-    upscale: Optional[float] = 100
-    """
-    Max reduction factor for conv_thr during structural optimization conv_thr is automatically reduced when the relaxation approaches convergence so that forces are still accurate, but conv_thr will not be reduced to less that conv_thr / upscale.
-    """
-    bfgs_ndim: Optional[int] = 1
-    """
-    Number of old forces and displacements vectors used in the PULAY mixing of the residual vectors obtained on the basis of the inverse hessian matrix given by the BFGS algorithm.
-    """
-    trust_radius_max: Optional[float] = 0.8
-    """
-    Maximum ionic displacement in the structural relaxation. (bfgs only)
-    """
-    trust_radius_min: Optional[float] = 0.001
-    """
-    Minimum ionic displacement in the structural relaxation BFGS is reset when trust_radius < trust_radius_min. (bfgs only)
-    """
-    trust_radius_ini: Optional[float] = 0.5
-    """
-    Initial ionic displacement in the structural relaxation. (bfgs only)
-    """
-    w_1: Optional[float] = 0.01
-    w_2: Optional[float] = 0.5
-    """
-    Parameters used in line search based on the Wolfe conditions. (bfgs only)
-    """
-    fire_alpha_init: Optional[float] = 0.2
-    """
-    Initial value of the alpha mixing factor in the FIRE minimization scheme; recommended values are between 0.1 and 0.3
-    """
-    fire_falpha: Optional[float] = 0.99
-    """
-    Scaling of the alpha mixing parameter for steps with P > 0;
-    """
-    fire_nmin: Optional[int] = 5
-    """
-    Minimum number of steps with P > 0 before increase of dt
-    """
-    fire_f_inc: Optional[float] = 1.1
-    """
-    Factor for increasing dt
-    """
-    fire_f_dec: Optional[float] = 0.5
-    """
-    Factor for decreasing dt
-    """
-    fire_dtmax: Optional[float] = 10
-    """
-    Determines the maximum value of dt in the FIRE minimization; dtmax = fire_dtmax*dt
-    """
-    ion_dynamics: Optional[IonDynamics3] = "beeman"
-    """
-    CASE: calculation == 'vc-md'
-    """
-
-
-class ESSE(RootModel[Union[IonsSchema, IonsSchema1, IonsSchema2, IonsSchema3]]):
-    root: Union[IonsSchema, IonsSchema1, IonsSchema2, IonsSchema3] = Field(..., title="ions schema")

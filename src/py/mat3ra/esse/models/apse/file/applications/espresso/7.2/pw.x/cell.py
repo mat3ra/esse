@@ -5,9 +5,19 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Optional, Union
+from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel
+from pydantic import BaseModel, ConfigDict
+
+
+class CellDynamics(Enum):
+    none = "none"
+    sd = "sd"
+    damp_pr = "damp-pr"
+    damp_w = "damp-w"
+    bfgs = "bfgs"
+    pr = "pr"
+    w = "w"
 
 
 class CellDofree(Enum):
@@ -21,8 +31,10 @@ class CellDofree(Enum):
     fixc = "fixc"
     x = "x"
     y = "y"
+    z = "z"
     xy = "xy"
     xz = "xz"
+    yz = "yz"
     xyz = "xyz"
     shape = "shape"
     volume = "volume"
@@ -33,18 +45,14 @@ class CellDofree(Enum):
     epitaxial_bc = "epitaxial_bc"
 
 
-class CellDynamics(Enum):
-    none = "none"
-    sd = "sd"
-    damp_pr = "damp-pr"
-    damp_w = "damp-w"
-    bfgs = "bfgs"
-
-
 class CellSchema(BaseModel):
     model_config = ConfigDict(
         extra="forbid",
     )
+    cell_dynamics: Optional[CellDynamics] = None
+    """
+    Specify the type of dynamics for the cell. For different type of calculation different possibilities are allowed and different default values apply: CASE ( calculation == 'vc-relax' ). 'none': no dynamics. 'sd': steepest descent ( not implemented ). 'damp-pr': damped (Beeman) dynamics of the Parrinello-Rahman extended lagrangian. 'damp-w': damped (Beeman) dynamics of the new Wentzcovitch extended lagrangian. 'bfgs': BFGS quasi-newton algorithm (default) ion_dynamics must be 'bfgs' too. CASE ( calculation == 'vc-md' ). 'none': no dynamics. 'pr': (Beeman) molecular dynamics of the Parrinello-Rahman extended lagrangian. 'w': (Beeman) molecular dynamics of the new Wentzcovitch extended lagrangian.
+    """
     press: Optional[float] = 0
     """
     Target pressure [KBar] in a variable-cell md or relaxation run.
@@ -63,49 +71,5 @@ class CellSchema(BaseModel):
     """
     cell_dofree: Optional[CellDofree] = "all"
     """
-    Select which of the cell parameters should be moved
+    Select which of the cell parameters should be moved: 'all': all axis and angles are moved. 'ibrav': all axis and angles are moved, but the lattice remains consistent with the initial ibrav choice. You can use this option in combination with any other one by specifying "ibrav+option". Please note that some combinations do not make sense for some crystals and will guarantee that the relax will never converge. E.g. 'ibrav+2Dxy' is not a problem for hexagonal cells, but will never converge for cubic ones. 'a': the x component of axis 1 (v1_x) is fixed. 'b': the y component of axis 2 (v2_y) is fixed. 'c': the z component of axis 3 (v3_z) is fixed. 'fixa': axis 1 (v1_x,v1_y,v1_z) is fixed. 'fixb': axis 2 (v2_x,v2_y,v2_z) is fixed. 'fixc': axis 3 (v3_x,v3_y,v3_z) is fixed. 'x': only the x component of axis 1 (v1_x) is moved. 'y': only the y component of axis 2 (v2_y) is moved. 'z': only the z component of axis 3 (v3_z) is moved. 'xy': only v1_x and v2_y are moved. 'xz': only v1_x and v3_z are moved. 'yz': only v2_y and v3_z are moved. 'xyz': only v1_x, v2_y, v3_z are moved. 'shape': all axis and angles, keeping the volume fixed. 'volume': the volume changes, keeping all angles fixed (i.e. only celldm(1) changes). '2Dxy': only x and y components are allowed to change. '2Dshape': as above, keeping the area in xy plane fixed. 'epitaxial_ab': fix axis 1 and 2 while allowing axis 3 to move. 'epitaxial_ac': fix axis 1 and 3 while allowing axis 2 to move. 'epitaxial_bc': fix axis 2 and 3 while allowing axis 1 to move. BEWARE: if axis are not orthogonal, some of these options do not work (symmetry is broken). If you are not happy with them, edit subroutine init_dofree in file Modules/cell_base.f90.
     """
-    cell_dynamics: Optional[CellDynamics] = "bfgs"
-    """
-    CASE ( calculation == 'vc-relax' )
-    """
-
-
-class CellDynamics1(Enum):
-    none = "none"
-    pr = "pr"
-    w = "w"
-
-
-class CellSchema1(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-    )
-    press: Optional[float] = 0
-    """
-    Target pressure [KBar] in a variable-cell md or relaxation run.
-    """
-    wmass: Optional[float] = None
-    """
-    Fictitious cell mass [amu] for variable-cell simulations (both 'vc-md' and 'vc-relax'). Default: 0.75*Tot_Mass/pi**2 for Parrinello-Rahman MD; 0.75*Tot_Mass/pi**2/Omega**(2/3) for Wentzcovitch MD
-    """
-    cell_factor: Optional[float] = None
-    """
-    Used in the construction of the pseudopotential tables. It should exceed the maximum linear contraction of the cell during a simulation. Default: 2.0 for variable-cell calculations, 1.0 otherwise
-    """
-    press_conv_thr: Optional[float] = 0.5
-    """
-    Convergence threshold on the pressure for variable cell relaxation ('vc-relax' : note that the other convergence thresholds for ionic relaxation apply as well).
-    """
-    cell_dofree: Optional[CellDofree] = "all"
-    """
-    Select which of the cell parameters should be moved
-    """
-    cell_dynamics: Optional[CellDynamics1] = None
-    """
-    CASE ( calculation == 'vc-md' )
-    """
-
-
-class ESSE(RootModel[Union[CellSchema, CellSchema1]]):
-    root: Union[CellSchema, CellSchema1] = Field(..., title="cell schema")

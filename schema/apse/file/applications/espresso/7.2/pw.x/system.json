@@ -4,45 +4,42 @@
     "title": "system schema",
     "type": "object",
     "additionalProperties": false,
-    "anyOf": [
-        {
-            "properties": {
-                "celldm": {
-                    "type": "array",
-                    "items": {
-                        "type": "number"
-                    },
-                    "minItems": 6,
-                    "maxItems": 6
-                }
-            }
-        },
-        {
-            "properties": {
-                "A": {
-                    "type": "number"
-                },
-                "B": {
-                    "type": "number"
-                },
-                "C": {
-                    "type": "number"
-                },
-                "cosAB": {
-                    "type": "number"
-                },
-                "cosAC": {
-                    "type": "number"
-                },
-                "cosBC": {
-                    "type": "number"
-                }
-            }
-        }
-    ],
     "properties": {
         "ibrav": {
             "type": "integer"
+        },
+        "celldm": {
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "minItems": 6,
+            "maxItems": 6,
+            "description": "Crystallographic constants - see the ibrav variable. Specify either these OR A,B,C,cosAB,cosBC,cosAC NOT both. Only needed values (depending on \"ibrav\") must be specified alat = celldm(1) is the lattice parameter \"a\" (in BOHR) If ibrav==0, only celldm(1) is used if present; cell vectors are read from card CELL_PARAMETERS"
+        },
+        "A": {
+            "type": "number",
+            "description": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis are chosen according to the value of ibrav. Specify either these OR celldm but NOT both. Only needed values (depending on ibrav) must be specified. The lattice parameter alat = A (in ANGSTROM ). If ibrav == 0, only A is used if present, and cell vectors are read from card CELL_PARAMETERS."
+        },
+        "B": {
+            "type": "number",
+            "description": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis are chosen according to the value of ibrav. Specify either these OR celldm but NOT both. Only needed values (depending on ibrav) must be specified. The lattice parameter alat = A (in ANGSTROM ). If ibrav == 0, only A is used if present, and cell vectors are read from card CELL_PARAMETERS."
+        },
+        "C": {
+            "type": "number",
+            "description": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis are chosen according to the value of ibrav. Specify either these OR celldm but NOT both. Only needed values (depending on ibrav) must be specified. The lattice parameter alat = A (in ANGSTROM ). If ibrav == 0, only A is used if present, and cell vectors are read from card CELL_PARAMETERS."
+        },
+        "cosAB": {
+            "type": "number",
+            "description": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis are chosen according to the value of ibrav. Specify either these OR celldm but NOT both. Only needed values (depending on ibrav) must be specified. The lattice parameter alat = A (in ANGSTROM ). If ibrav == 0, only A is used if present, and cell vectors are read from card CELL_PARAMETERS."
+        },
+        "cosAC": {
+            "type": "number",
+            "description": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis are chosen according to the value of ibrav. Specify either these OR celldm but NOT both. Only needed values (depending on ibrav) must be specified. The lattice parameter alat = A (in ANGSTROM ). If ibrav == 0, only A is used if present, and cell vectors are read from card CELL_PARAMETERS."
+        },
+        "cosBC": {
+            "type": "number",
+            "description": "Traditional crystallographic constants: a,b,c in ANGSTROM cosAB = cosine of the angle between axis a and b (gamma) cosAC = cosine of the angle between axis a and c (beta) cosBC = cosine of the angle between axis b and c (alpha) The axis are chosen according to the value of ibrav. Specify either these OR celldm but NOT both. Only needed values (depending on ibrav) must be specified. The lattice parameter alat = A (in ANGSTROM ). If ibrav == 0, only A is used if present, and cell vectors are read from card CELL_PARAMETERS."
         },
         "nat": {
             "type": "integer",
@@ -54,19 +51,23 @@
         },
         "nbnd": {
             "type": "integer",
-            "description": "Default: for an insulator, nbnd = number of valence bands (nbnd = # of electrons /2); for a metal, 20% more (minimum 4 more)"
+            "description": "Number of electronic states (bands) to be calculated. Note that in spin-polarized calculations the number of k-point, not the number of bands per k-point, is doubled. Default: for an insulator, nbnd = number of valence bands (nbnd = # of electrons /2); for a metal, 20% more (minimum 4 more)"
         },
         "nbnd_cond": {
             "type": "integer",
-            "description": "Default: nbnd_cond = nbnd - # of electrons / 2 in the collinear case; nbnd_cond = nbnd - # of electrons in the noncollinear case."
+            "description": "Number of electronic states in the conduction manifold for a two chemical-potential calculation (twochem=.true.). Default: nbnd_cond = nbnd - # of electrons / 2 in the collinear case; nbnd_cond = nbnd - # of electrons in the noncollinear case."
         },
         "tot_charge": {
             "type": "number",
-            "default": 0
+            "default": 0,
+            "description": "Total charge of the system. Useful for simulations with charged cells. By default the unit cell is assumed to be neutral (tot_charge=0). tot_charge=+1 means one electron missing from the system, tot_charge=-1 means one additional electron, and so on. In a periodic calculation a compensating jellium background is inserted to remove divergences if the cell is not neutral."
         },
         "starting_charge": {
-            "type": "number",
-            "default": 0,
+            "type": "array",
+            "items": {
+                "type": "number",
+                "default": 0
+            },
             "description": "starting charge on atomic type 'i', to create starting potential with startingpot = 'atomic'."
         },
         "tot_magnetization": {
@@ -78,10 +79,9 @@
             "type": "array",
             "items": {
                 "type": "number",
-                "default": 0,
-                "minimum": -1,
-                "maximum": 1
-            }
+                "default": 0
+            },
+            "description": "Starting spin polarization on atomic type 'i' in a spin polarized (LSDA or noncollinear/spin-orbit) calculation. For non-constrained calculations, the allowed values range between -1 (all spins down for the valence electrons of atom type 'i') to 1 (all spins up). If you expect a nonzero magnetization in your ground state, you MUST either specify a nonzero value for at least one atomic type, or constrain the magnetization using variable tot_magnetization for LSDA, constrained_magnetization for noncollinear/spin-orbit calculations. If you don't, you will get a nonmagnetic (zero magnetization) state. In order to perform LSDA calculations for an antiferromagnetic state, define two different atomic species corresponding to sublattices of the same atomic type. {NOTE 1:} starting_magnetization is ignored in most BUT NOT ALL cases in non-scf calculations: it is safe to keep the same values for the scf and subsequent non-scf calculation. {NOTE 2:} If you fix the magnetization with tot_magnetization, do not specify starting_magnetization. {NOTE 3:} In the noncollinear/spin-orbit case, starting with zero starting_magnetization on all atoms imposes time reversal symmetry. The magnetization is never calculated and is set to zero (the internal variable domag is set to .FALSE.)."
         },
         "ecutwfc": {
             "type": "number",
@@ -89,43 +89,45 @@
         },
         "ecutrho": {
             "type": "number",
-            "description": "Kinetic energy cutoff (Ry) for charge density and potential For norm-conserving pseudopotential you should stick to the default value, you can reduce it by a little but it will introduce noise especially on forces and stress. Default: 4 * ecutwfc"
+            "description": "Kinetic energy cutoff (Ry) for charge density and potential For norm-conserving pseudopotential you should stick to the default value, you can reduce it by a little but it will introduce noise especially on forces and stress. If there are ultrasoft PP, a larger value than the default is often desirable (ecutrho = 8 to 12 times ecutwfc, typically). PAW datasets can often be used at 4*ecutwfc, but it depends on the shape of augmentation charge: testing is mandatory. The use of gradient-corrected functional, especially in cells with vacuum, or for pseudopotential without non-linear core correction, usually requires an higher values of ecutrho to be accurately converged. Default: 4 * ecutwfc"
         },
         "ecutfock": {
             "type": "number",
-            "description": "Kinetic energy cutoff (Ry) for the exact exchange operator in EXX type calculations. By default this is the same as ecutrho but in some EXX calculations, a significant speed-up can be obtained by reducing ecutfock, at the expense of some loss in accuracy. Must be .gt. ecutwfc. Not implemented for stress calculation and for US-PP and PAW pseudopotentials."
+            "description": "Kinetic energy cutoff (Ry) for the exact exchange operator in EXX type calculations. By default this is the same as ecutrho but in some EXX calculations, a significant speed-up can be obtained by reducing ecutfock, at the expense of some loss in accuracy. Must be .gt. ecutwfc. Not implemented for stress calculation and for US-PP and PAW pseudopotentials. Use with care, especially in metals where it may give raise to instabilities. Default: ecutrho"
         },
         "nr1": {
             "type": "integer",
-            "description": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential). If not specified the grid is calculated based on the cutoff for charge density (see also ecutrho)"
+            "description": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential). If not specified the grid is calculated based on the cutoff for charge density (see also ecutrho) Note: you must specify all three dimensions for this setting to be used."
         },
         "nr2": {
             "type": "integer",
-            "description": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential). If not specified the grid is calculated based on the cutoff for charge density (see also ecutrho)"
+            "description": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential). If not specified the grid is calculated based on the cutoff for charge density (see also ecutrho) Note: you must specify all three dimensions for this setting to be used."
         },
         "nr3": {
             "type": "integer",
-            "description": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential). If not specified the grid is calculated based on the cutoff for charge density (see also ecutrho)"
+            "description": "Three-dimensional FFT mesh (hard grid) for charge density (and scf potential). If not specified the grid is calculated based on the cutoff for charge density (see also ecutrho) Note: you must specify all three dimensions for this setting to be used."
         },
         "nr1s": {
             "type": "integer",
-            "description": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ). Coincides with nr1, nr2, nr3 if ecutrho = 4 * ecutwfc ( default )"
+            "description": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ). Coincides with nr1, nr2, nr3 if ecutrho = 4 * ecutwfc ( default ) Note: you must specify all three dimensions for this setting to be used."
         },
         "nr2s": {
             "type": "integer",
-            "description": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ). Coincides with nr1, nr2, nr3 if ecutrho = 4 * ecutwfc ( default )"
+            "description": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ). Coincides with nr1, nr2, nr3 if ecutrho = 4 * ecutwfc ( default ) Note: you must specify all three dimensions for this setting to be used."
         },
         "nr3s": {
             "type": "integer",
-            "description": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ). Coincides with nr1, nr2, nr3 if ecutrho = 4 * ecutwfc ( default )"
+            "description": "Three-dimensional mesh for wavefunction FFT and for the smooth part of charge density ( smooth grid ). Coincides with nr1, nr2, nr3 if ecutrho = 4 * ecutwfc ( default ) Note: you must specify all three dimensions for this setting to be used."
         },
         "nosym": {
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "if (.TRUE.) symmetry is not used. Consequences: - if a list of k points is provided in input, it is used \"as is\": symmetry-inequivalent k-points are not generated, and the charge density is not symmetrized; - if a uniform (Monkhorst-Pack) k-point grid is provided in input, it is expanded to cover the entire Brillouin Zone, irrespective of the crystal symmetry. Time reversal symmetry is assumed so k and -k are considered as equivalent unless noinv=.true. is specified. Do not use this option unless you know exactly what you want and what you get. May be useful in the following cases: - in low-symmetry large cells, if you cannot afford a k-point grid with the correct symmetry - in MD simulations - in calculations for isolated atoms"
         },
         "nosym_evc": {
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "if (.TRUE.) symmetry is not used, and k points are forced to have the symmetry of the Bravais lattice; an automatically generated Monkhorst-Pack grid will contain all points of the grid over the entire Brillouin Zone, plus the points rotated by the symmetries of the Bravais lattice which were not in the original grid. The same applies if a k-point list is provided in input instead of a Monkhorst-Pack grid. Time reversal symmetry is assumed so k and -k are equivalent unless noinv=.true. is specified. This option differs from nosym because it forces k-points in all cases to have the full symmetry of the Bravais lattice (not all uniform grids have such property!)"
         },
         "noinv": {
             "type": "boolean",
@@ -144,7 +146,8 @@
         },
         "use_all_frac": {
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "if (.FALSE.) force real-space FFT grids to be commensurate with fractionary translations of non-symmorphic symmetry operations, if present (e.g.: if a fractional translation (0,0,c/4) exists, the FFT dimension along the c axis must be multiple of 4). if (.TRUE.) do not impose any constraints to FFT grids, even in the presence of non-symmorphic symmetry operations. BEWARE: use_all_frac=.TRUE. may lead to wrong results for hybrid functionals and phonon calculations. Both cases use symmetrization in real space that works for non-symmorphic operations only if the real-space FFT grids are commensurate."
         },
         "occupations": {
             "type": "string",
@@ -155,15 +158,18 @@
                 "tetrahedra_opt",
                 "fixed",
                 "from_input"
-            ]
+            ],
+            "description": "Available options are: 'smearing': gaussian smearing for metals; see variables smearing and degauss. 'tetrahedra': Tetrahedron method, Bloechl's version: P.E. Bloechl, PRB 49, 16223 (1994) Requires uniform grid of k-points, to be automatically generated (see card K_POINTS). Well suited for calculation of DOS, less so (because not variational) for force/optimization/dynamics calculations. 'tetrahedra_lin': Original linear tetrahedron method. To be used only as a reference; the optimized tetrahedron method is more efficient. 'tetrahedra_opt': Optimized tetrahedron method: see M. Kawamura, PRB 89, 094515 (2014). Can be used for phonon calculations as well. 'fixed': for insulators with a gap. 'from_input': The occupation are read from input file, card OCCUPATIONS. Option valid only for a single k-point, requires nbnd to be set in input. Occupations should be consistent with the value of tot_charge."
         },
         "one_atom_occupations": {
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "This flag is used for isolated atoms (nat=1) together with occupations='from_input'. If it is .TRUE., the wavefunctions are ordered as the atomic starting wavefunctions, independently from their eigenvalue. The occupations indicate which atomic states are filled. The order of the states is written inside the UPF pseudopotential file. In the scalar relativistic case: S -> l=0, m=0 P -> l=1, z, x, y D -> l=2, r^2-3z^2, xz, yz, xy, x^2-y^2 In the noncollinear magnetic case (with or without spin-orbit), each group of states is doubled. For instance: P -> l=1, z, x, y for spin up, l=1, z, x, y for spin down. Up and down is relative to the direction of the starting magnetization. In the case with spin-orbit and time-reversal (starting_magnetization=0.0) the atomic wavefunctions are radial functions multiplied by spin-angle functions. For instance: P -> l=1, j=1/2, m_j=-1/2,1/2. l=1, j=3/2, m_j=-3/2, -1/2, 1/2, 3/2. In the magnetic case with spin-orbit the atomic wavefunctions can be forced to be spin-angle functions by setting starting_spin_angle to .TRUE.."
         },
         "starting_spin_angle": {
             "type": "boolean",
-            "default": false
+            "default": false,
+            "description": "In the spin-orbit case when domag=.TRUE., by default, the starting wavefunctions are initialized as in scalar relativistic noncollinear case without spin-orbit. By setting starting_spin_angle=.TRUE. this behaviour can be changed and the initial wavefunctions are radial functions multiplied by spin-angle functions. When domag=.FALSE. the initial wavefunctions are always radial functions multiplied by spin-angle functions independently from this flag. When lspinorb is .FALSE. this flag is not used."
         },
         "degauss_cond": {
             "type": "number",
@@ -196,11 +202,13 @@
                 "f-d",
                 "fd"
             ],
-            "default": "gaussian"
+            "default": "gaussian",
+            "description": "Available options are: 'gaussian', 'gauss': ordinary Gaussian spreading (Default). 'methfessel-paxton', 'm-p', 'mp': Methfessel-Paxton first-order spreading (see PRB 40, 3616 (1989)). 'marzari-vanderbilt', 'cold', 'm-v', 'mv': Marzari-Vanderbilt-DeVita-Payne cold smearing (see PRL 82, 3296 (1999)). 'fermi-dirac', 'f-d', 'fd': smearing with Fermi-Dirac function."
         },
         "nspin": {
             "type": "integer",
-            "default": 1
+            "default": 1,
+            "description": "nspin = 1 : non-polarized calculation (default) nspin = 2 : spin-polarized calculation, LSDA (magnetization along z axis) nspin = 4 : spin-polarized calculation, noncollinear (magnetization in generic direction) DO NOT specify nspin in this case; specify noncolin=.TRUE. instead"
         },
         "sic_gamma": {
             "type": "number",
@@ -213,7 +221,7 @@
                 "e",
                 "h"
             ],
-            "description": "Type of polaron in gammaDFT."
+            "description": "Type of polaron in gammaDFT. 'e': electron polaron. 'h': hole polaron."
         },
         "sic_energy": {
             "type": "boolean",
@@ -245,57 +253,59 @@
         },
         "q2sigma": {
             "type": "number",
-            "default": 0.1
+            "default": 0.1,
+            "description": "ecfixed, qcutz, q2sigma: parameters for modified functional to be used in variable-cell molecular dynamics (or in stress calculation). \"ecfixed\" is the value (in Rydberg) of the constant-cutoff; \"qcutz\" and \"q2sigma\" are the height and the width (in Rydberg) of the energy step for reciprocal vectors whose square modulus is greater than \"ecfixed\". In the kinetic energy, G^2 is replaced by G^2 + qcutz * (1 + erf ( (G^2 - ecfixed)/q2sigma) ) See: M. Bernasconi et al, J. Phys. Chem. Solids 56, 501 (1995), doi:10.1016/0022-3697(94)00228-2"
         },
         "input_dft": {
             "type": "string",
-            "description": "Exchange-correlation functional: eg 'PBE', 'BLYP' etc See Modules/funct.f90 for allowed values. Overrides the value read from pseudopotential files. Use with care and if you know what you are doing!"
+            "description": "Exchange-correlation functional: eg 'PBE', 'BLYP' etc See Modules/funct.f90 for allowed values. Overrides the value read from pseudopotential files. Use with care and if you know what you are doing! Default: read from pseudopotential files"
         },
         "ace": {
             "type": "boolean",
             "default": true,
-            "description": "Use Adaptively Compressed Exchange operator as in Lin Lin, J. Chem. Theory Comput. 2016, 12, 2242--2249, doi:10.1021/acs.jctc.6b00092"
+            "description": "Use Adaptively Compressed Exchange operator as in Lin Lin, J. Chem. Theory Comput. 2016, 12, 2242--2249, doi:10.1021/acs.jctc.6b00092 Set to false to use standard Exchange (much slower)"
         },
         "exx_fraction": {
             "type": "number",
-            "description": "Fraction of EXX for hybrid functional calculations. In the case of input_dft='PBE0', the default value is 0.25, while for input_dft='B3LYP' the exx_fraction default value is 0.20."
+            "description": "Fraction of EXX for hybrid functional calculations. In the case of input_dft='PBE0', the default value is 0.25, while for input_dft='B3LYP' the exx_fraction default value is 0.20. Default: it depends on the specified functional"
         },
         "screening_parameter": {
             "type": "number",
             "default": 0.106,
-            "description": "screening_parameter for HSE like hybrid functionals."
+            "description": "screening_parameter for HSE like hybrid functionals. For more information, see: J. Chem. Phys. 118, 8207 (2003), doi:10.1063/1.1564060 J. Chem. Phys. 124, 219906 (2006), doi:10.1063/1.2204597"
         },
         "exxdiv_treatment": {
             "type": "string",
-            "default": "gygi-baldereschi",
             "enum": [
                 "gygi-baldereschi",
                 "vcut_spherical",
                 "vcut_ws",
                 "none"
-            ]
+            ],
+            "default": "gygi-baldereschi",
+            "description": "Specific for EXX. It selects the kind of approach to be used for treating the Coulomb potential divergencies at small q vectors. 'gygi-baldereschi': appropriate for cubic and quasi-cubic supercells. 'vcut_spherical': appropriate for cubic and quasi-cubic supercells. 'vcut_ws': appropriate for strongly anisotropic supercells, see also ecutvcut. 'none': sets Coulomb potential at G,q=0 to 0.0 (required for GAU-PBE)."
         },
         "x_gamma_extrapolation": {
             "type": "boolean",
             "default": true,
-            "description": "Specific for EXX. If .true., extrapolate the G=0 term of the potential"
+            "description": "Specific for EXX. If .true., extrapolate the G=0 term of the potential (see README in examples/EXX_example for more) Set this to .false. for GAU-PBE."
         },
         "ecutvcut": {
             "type": "number",
+            "default": 0,
             "description": "Reciprocal space cutoff for correcting Coulomb potential divergencies at small q vectors."
         },
         "nqx1": {
             "type": "integer",
-            "default": 0,
-            "description": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX). Can be smaller than the number of k-points."
+            "description": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX). Can be smaller than the number of k-points. Currently this defaults to the size of the k-point mesh used. In QE =< 5.0.2 it defaulted to nqx1=nqx2=nqx3=1."
         },
         "nqx2": {
             "type": "integer",
-            "description": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX). Can be smaller than the number of k-points."
+            "description": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX). Can be smaller than the number of k-points. Currently this defaults to the size of the k-point mesh used. In QE =< 5.0.2 it defaulted to nqx1=nqx2=nqx3=1."
         },
         "nqx3": {
             "type": "integer",
-            "description": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX). Can be smaller than the number of k-points."
+            "description": "Three-dimensional mesh for q (k1-k2) sampling of the Fock operator (EXX). Can be smaller than the number of k-points. Currently this defaults to the size of the k-point mesh used. In QE =< 5.0.2 it defaulted to nqx1=nqx2=nqx3=1."
         },
         "localization_thr": {
             "type": "number",
@@ -322,47 +332,64 @@
                 ],
                 "minItems": 3,
                 "maxItems": 3
-            }
+            },
+            "description": "Hubbard occupations is the number of electrons in the Hubbard manifold. By default they are initialized by reading the occupations from pseudopotentials. If specified from the input, then the values read from the pseudopotentials will be overwritten. The second index of the Hubbard_occ array corresponds to the Hubbard manifold number. It is possible to specify up to three Hubbard manifolds per Hubbard atom. However, if you want to specify three manifolds then the second and the third manifolds will be considered as one effective manifold (see Doc/Hubbard_input.pdf) Note: Hubbard_occ cannot be used together with fully-relativistic pseudopotentials (i.e. when noncolin=.true. and lspinorb=.true.) since this variable does not allow to distinguish between the occupied and unoccupied channels (this is needed when determining the atomic orbital offsets). Default: read from pseudopotentials Each item is a row [ityp, i, value]."
         },
         "Hubbard_alpha": {
             "type": "array",
             "items": {
                 "type": "number",
                 "default": 0
-            }
+            },
+            "description": "Hubbard_alpha(i) is the perturbation (on atom i, in eV) used to compute U (and V) with the linear-response method of Cococcioni and de Gironcoli, PRB 71, 035105 (2005) (only for DFT+U or DFT+U+V). Note: Hubbard U and V can be computed using the HP code which is based on density-functional perturbation theory, and it gives exactly the same result as the method of Cococcioni and de Gironcoli."
         },
         "Hubbard_beta": {
             "type": "array",
             "items": {
                 "type": "number",
                 "default": 0
-            }
+            },
+            "description": "Hubbard_beta(i) is the perturbation (on atom i, in eV) used to compute J0 with the linear-response method of Cococcioni and de Gironcoli, PRB 71, 035105 (2005) (only for DFT+U or DFT+U+V). See also PRB 84, 115108 (2011)."
         },
         "starting_ns_eigenvalue": {
             "type": "array",
             "items": {
                 "type": "array",
-                "items": {
-                    "type": "array",
-                    "items": {
+                "items": [
+                    {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    {
                         "type": "number"
                     }
-                }
-            }
+                ],
+                "minItems": 4,
+                "maxItems": 4
+            },
+            "description": "In the first iteration of an DFT+U run it overwrites the m-th eigenvalue of the ns occupation matrix for the ispin component of atomic species ityp. For the noncollinear case, the ispin index runs up to npol=2 The value lmax is given by the maximum angular momentum number to which the Hubbard U is applied. Leave unchanged eigenvalues that are not set. This is useful to suggest the desired orbital occupations when the default choice takes another path. Default: -1.d0 that means NOT SET Each item is a row [m, ispin, ityp, value]."
         },
         "dmft": {
             "type": "boolean",
             "default": false,
-            "description": "If true, nscf calculation will exit in restart mode, scf calculation will restart from there if DMFT updates are provided as hdf5 archive. Scf calculation should be used only with electron_maxstep = 1."
+            "description": "If true, nscf calculation will exit in restart mode, scf calculation will restart from there if DMFT updates are provided as hdf5 archive. Scf calculation should be used only with electron_maxstep = 1. K_POINTS have to be identical and given explicitly with nosym."
         },
         "dmft_prefix": {
             "type": "string",
-            "description": "prepended to hdf5 archive: dmft_prefix.h5"
+            "description": "prepended to hdf5 archive: dmft_prefix.h5 DMFT update should be provided in group/dataset as: - dft_misc_input/band_window with dimension [1, number of k-points, 2 (real + complex)] - dft_update/delta_N with dimension [number of k-points, number of correlated orbitals, number of correlated orbitals, 2 (real + complex)]. Default: prefix"
         },
         "ensemble_energies": {
             "type": "boolean",
             "default": false,
-            "description": "If ensemble_energies = .true., an ensemble of xc energies is calculated non-selfconsistently for perturbed exchange-enhancement factors and LDA vs. PBE correlation ratios after each converged electronic ground state calculation."
+            "description": "If ensemble_energies = .true., an ensemble of xc energies is calculated non-selfconsistently for perturbed exchange-enhancement factors and LDA vs. PBE correlation ratios after each converged electronic ground state calculation. Ensemble energies can be analyzed with the 'bee' utility included with libbeef. Requires linking against libbeef. input_dft must be set to a BEEF-type functional (e.g. input_dft = 'BEEF-vdW')"
         },
         "edir": {
             "type": "integer",
@@ -371,7 +398,7 @@
         "emaxpos": {
             "type": "number",
             "default": 0.5,
-            "description": "Position of the maximum of the saw-like potential along crystal axis edir, within the  unit cell (see below), 0 < emaxpos < 1 Used only if tefield is .TRUE."
+            "description": "Position of the maximum of the saw-like potential along crystal axis edir, within the unit cell (see below), 0 < emaxpos < 1 Used only if tefield is .TRUE."
         },
         "eopreg": {
             "type": "number",
@@ -380,15 +407,14 @@
         },
         "eamp": {
             "type": "number",
-            "default": 0.001
+            "default": 0.001,
+            "description": "Amplitude of the electric field, in ***Hartree*** a.u.; 1 a.u. = 51.4220632*10^10 V/m. Used only if tefield==.TRUE. The saw-like potential increases with slope eamp in the region from (emaxpos+eopreg-1) to (emaxpos), then decreases to 0 until (emaxpos+eopreg), in units of the crystal vector edir. Important: the change of slope of this potential must be located in the empty region, or else unphysical forces will result."
         },
         "angle1": {
             "type": "array",
             "items": {
                 "type": "number"
             },
-            "maxItems": 1,
-            "minItems": 1,
             "description": "The angle expressed in degrees between the initial magnetization and the z-axis. For noncollinear calculations only; index i runs over the atom types."
         },
         "angle2": {
@@ -396,8 +422,6 @@
             "items": {
                 "type": "number"
             },
-            "maxItems": 1,
-            "minItems": 1,
             "description": "The angle expressed in degrees between the projection of the initial magnetization on x-y plane and the x-axis. For noncollinear calculations only."
         },
         "lforcet": {
@@ -414,7 +438,7 @@
                 "atomic direction"
             ],
             "default": "none",
-            "description": "Used to perform constrained calculations in magnetic systems."
+            "description": "Used to perform constrained calculations in magnetic systems. Currently available choices: 'none': no constraint. 'total': total magnetization is constrained by adding a penalty functional to the total energy: LAMBDA * SUM_{i} ( magnetization(i) - fixed_magnetization(i) )**2 where the sum over i runs over the three components of the magnetization. Lambda is a real number (see below). Noncolinear case only. Use tot_magnetization for LSDA. 'atomic': atomic magnetization are constrained to the defined starting magnetization adding a penalty: LAMBDA * SUM_{i,itype} ( magnetic_moment(i,itype) - mcons(i,itype) )**2 where i runs over the cartesian components (or just z in the collinear case) and itype over the types (1-ntype). mcons(:,:) array is defined from starting_magnetization, (also from angle1, angle2 in the noncollinear case). lambda is a real number. 'total direction': the angle theta of the total magnetization with the z axis (theta = fixed_magnetization(3)) is constrained: LAMBDA * ( arccos(magnetization(3)/mag_tot) - theta )**2 where mag_tot is the modulus of the total magnetization. 'atomic direction': not all the components of the atomic magnetic moment are constrained but only the cosine of angle1, and the penalty functional is: LAMBDA * SUM_{itype} ( mag_mom(3,itype)/mag_mom_tot - cos(angle1(ityp)) )**2. N.B.: symmetrization may prevent to reach the desired orientation of the magnetization. Try not to start with very highly symmetric configurations or use the nosym flag (only as a last remedy)."
         },
         "fixed_magnetization": {
             "type": "array",
@@ -422,8 +446,9 @@
                 "type": "number",
                 "default": 0
             },
+            "minItems": 3,
             "maxItems": 3,
-            "minItems": 3
+            "description": "total magnetization vector (x,y,z components) to be kept fixed when constrained_magnetization=='total'"
         },
         "lambda": {
             "type": "number",
@@ -433,7 +458,7 @@
         "report": {
             "type": "integer",
             "default": -1,
-            "description": "determines when atomic magnetic moments are printed on output"
+            "description": "determines when atomic magnetic moments are printed on output: {report = 0} never {report =-1} at the beginning of the scf and at convergence {report = N} as -1, plus every N scf iterations"
         },
         "lspinorb": {
             "type": "boolean",
@@ -453,7 +478,7 @@
                 "2D"
             ],
             "default": "none",
-            "description": "Used to perform calculation assuming the system to be isolated (a molecule or a cluster in a 3D supercell)"
+            "description": "Used to perform calculation assuming the system to be isolated (a molecule or a cluster in a 3D supercell). Currently available choices: 'none': (default): regular periodic calculation w/o any correction. 'makov-payne', 'm-p', 'mp': the Makov-Payne correction to the total energy is computed. An estimate of the vacuum level is also calculated so that eigenvalues can be properly aligned. ONLY FOR CUBIC SYSTEMS (ibrav=1,2,3). Theory: G.Makov, and M.C.Payne, \"Periodic boundary conditions in ab initio calculations\" , PRB 51, 4014 (1995). 'martyna-tuckerman', 'm-t', 'mt': Martyna-Tuckerman correction to both total energy and scf potential. Adapted from: G.J. Martyna, and M.E. Tuckerman, \"A reciprocal space based method for treating long range interactions in ab-initio and force-field-based calculation in clusters\", J. Chem. Phys. 110, 2810 (1999), doi:10.1063/1.477923. 'esm': Effective Screening Medium Method. For polarized or charged slab calculation, embeds the simulation cell within an effective semi- infinite medium in the perpendicular direction (along z). Embedding regions can be vacuum or semi-infinite metal electrodes (use esm_bc to choose boundary conditions). If between two electrodes, an optional electric field (esm_efield) may be applied. Method described in M. Otani and O. Sugino, \"First-principles calculations of charged surfaces and interfaces: A plane-wave nonrepeated slab approach\", PRB 73, 115407 (2006). NB: - Two dimensional (xy plane) average charge density and electrostatic potentials are printed out to 'prefix.esm1'. - Requires cell with a_3 lattice vector along z, normal to the xy plane, with the slab centered around z=0. - For bc2 with an electric field and bc3 boundary conditions, the inversion symmetry along z-direction is automatically eliminated. - In case of calculation='vc-relax', use cell_dofree='2Dxy' or other parameters so that c-vector along z-axis should not be moved. See esm_bc, esm_efield, esm_w, esm_nfit. '2D': Truncation of the Coulomb interaction in the z direction for structures periodic in the x-y plane. Total energy, forces and stresses are computed in a two-dimensional framework. Linear-response calculations () done on top of a self-consistent calculation with this flag will automatically be performed in the 2D framework as well. Please refer to: Sohier, T., Calandra, M., & Mauri, F. (2017), \"Density functional perturbation theory for gated two-dimensional heterostructures: Theoretical developments and application to flexural phonons in graphene\", PRB, 96, 075448 (2017). NB: - The length of the unit-cell along the z direction should be larger than twice the thickness of the 2D material (including electrons). A reasonable estimate for a layer's thickness could be the interlayer distance in the corresponding layered bulk material. Otherwise, the atomic thickness + 10 bohr should be a safe estimate. There is also a lower limit of 20 bohr imposed by the cutoff radius used to read pseudopotentials (see read_pseudo.f90 in Modules). - As for ESM above, only in-plane stresses make sense and one should use cell_dofree= '2Dxy' in a vc-relax calculation."
         },
         "esm_bc": {
             "type": "string",
@@ -484,11 +509,11 @@
         "lgcscf": {
             "type": "boolean",
             "default": false,
-            "description": "If .TRUE. perform a constant bias potential (constant-mu) calculation with Grand-Canonical SCF."
+            "description": "If .TRUE. perform a constant bias potential (constant-mu) calculation with Grand-Canonical SCF. (JCP 146, 114104 (2017), R.Sundararaman, et al.) NB: - The total energy displayed in output includes the potentiostat contribution (-mu*N). - assume_isolated = 'esm' and esm_bc = 'bc2' or 'bc3' must be set in SYSTEM namelist. - ESM-RISM is also supported (assume_isolated = 'esm' and esm_bc = 'bc1' and trism = .TRUE.). - mixing_mode has to be 'TF' or 'local-TF', also its default is 'TF.' - The default of mixing_beta is 0.1 with ESM-RISM, 0.2 without ESM-RISM. - The default of diago_thr_init is 1.D-5. - diago_full_acc is always .TRUE. . - diago_rmm_conv is always .TRUE. ."
         },
         "gcscf_mu": {
             "type": "number",
-            "description": "The target Fermi energy (eV) of GC-SCF. One can start with appropriate total charge of the system by giving tot_charge"
+            "description": "The target Fermi energy (eV) of GC-SCF. One can start with appropriate total charge of the system by giving tot_charge ."
         },
         "gcscf_conv_thr": {
             "type": "number",
@@ -503,7 +528,6 @@
         "vdw_corr": {
             "type": "string",
             "enum": [
-                "none",
                 "grimme-d2",
                 "Grimme-D2",
                 "DFT-D",
@@ -522,15 +546,15 @@
                 "many-body-dispersion",
                 "mbd_vdw",
                 "XDM",
-                "xdm"
+                "xdm",
+                "none"
             ],
             "default": "none",
-            "description": "Type of Van der Waals correction"
+            "description": "Type of Van der Waals correction. Allowed values: 'grimme-d2', 'Grimme-D2', 'DFT-D', 'dft-d': Semiempirical Grimme's DFT-D2. Optional variables: london_s6, london_rcut, london_c6, london_rvdw S. Grimme, J. Comp. Chem. 27, 1787 (2006), doi:10.1002/jcc.20495 V. Barone et al., J. Comp. Chem. 30, 934 (2009), doi:10.1002/jcc.21112. 'grimme-d3', 'Grimme-D3', 'DFT-D3', 'dft-d3': Semiempirical Grimme's DFT-D3. Optional variables: dftd3_version, dftd3_threebody S. Grimme et al, J. Chem. Phys 132, 154104 (2010), doi:10.1063/1.3382344. 'TS', 'ts', 'ts-vdw', 'ts-vdW', 'tkatchenko-scheffler': Tkatchenko-Scheffler dispersion corrections with first-principle derived C6 coefficients. Optional variables: ts_vdw_econv_thr, ts_vdw_isolated See A. Tkatchenko and M. Scheffler, PRL 102, 073005 (2009). 'MBD', 'mbd', 'many-body-dispersion', 'mbd_vdw': Many-body dipersion (MBD) correction to long-range interactions. Optional variables: ts_vdw_isolated A. Ambrosetti, A. M. Reilly, R. A. DiStasio, A. Tkatchenko, J. Chem. Phys. 140 18A508 (2014). 'XDM', 'xdm': Exchange-hole dipole-moment model. Optional variables: xdm_a1, xdm_a2 A. D. Becke et al., J. Chem. Phys. 127, 154108 (2007), doi:10.1063/1.2795701 A. Otero de la Roza et al., J. Chem. Phys. 136, 174109 (2012), doi:10.1063/1.4705760. Note that non-local functionals (eg vdw-DF) are NOT specified here but in input_dft."
         },
         "london": {
             "type": "boolean",
-            "default": false,
-            "description": "OBSOLESCENT, same as vdw_corr='DFT-D'"
+            "default": false
         },
         "london_s6": {
             "type": "number",
@@ -538,12 +562,18 @@
             "description": "global scaling parameter for DFT-D. Default is good for PBE."
         },
         "london_c6": {
-            "type": "number",
-            "description": "atomic C6 coefficient of each atom type"
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "description": "atomic C6 coefficient of each atom type ( if not specified default values from S. Grimme, J. Comp. Chem. 27, 1787 (2006), doi:10.1002/jcc.20495 are used; see file Modules/mm_dispersion.f90 ). Default: standard Grimme-D2 values"
         },
         "london_rvdw": {
-            "type": "number",
-            "description": "atomic vdw radii of each atom type"
+            "type": "array",
+            "items": {
+                "type": "number"
+            },
+            "description": "atomic vdw radii of each atom type ( if not specified default values from S. Grimme, J. Comp. Chem. 27, 1787 (2006), doi:10.1002/jcc.20495 are used; see file Modules/mm_dispersion.f90 ). Default: standard Grimme-D2 values"
         },
         "london_rcut": {
             "type": "number",
@@ -552,10 +582,15 @@
         },
         "dftd3_version": {
             "type": "integer",
+            "enum": [
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
             "default": 3,
-            "minimum": 2,
-            "maximum": 6,
-            "description": "Version of Grimme implementation of Grimme-D3"
+            "description": "Version of Grimme implementation of Grimme-D3: dftd3_version = 2: Original Grimme-D2 parametrization. dftd3_version = 3: Grimme-D3 (zero damping). dftd3_version = 4: Grimme-D3 (BJ damping). dftd3_version = 5: Grimme-D3M (zero damping). dftd3_version = 6: Grimme-D3M (BJ damping). NOTE: not all functionals are parametrized."
         },
         "dftd3_threebody": {
             "type": "boolean",
@@ -564,7 +599,7 @@
         },
         "ts_vdw_econv_thr": {
             "type": "number",
-            "default": 0.000001,
+            "default": 1e-06,
             "description": "Optional: controls the convergence of the vdW energy (and forces). The default value is a safe choice, likely too safe, but you do not gain much in increasing it"
         },
         "ts_vdw_isolated": {
@@ -574,73 +609,72 @@
         },
         "xdm": {
             "type": "boolean",
-            "default": false,
-            "description": "OBSOLESCENT, same as vdw_corr='xdm'"
+            "default": false
         },
         "xdm_a1": {
             "type": "number",
             "default": 0.6836,
-            "description": "Damping function parameter a1 (adimensional)"
+            "description": "Damping function parameter a1 (adimensional). It is NOT necessary to give a value if the functional is one of B86bPBE, PW86PBE, PBE, BLYP. For functionals in this list, the coefficients are given in: http://schooner.chem.dal.ca/wiki/XDM A. Otero de la Roza, E. R. Johnson, J. Chem. Phys. 138, 204109 (2013), doi:10.1063/1.4705760"
         },
         "xdm_a2": {
             "type": "number",
             "default": 1.5045,
-            "description": "Damping function parameter a2 (angstrom)"
+            "description": "Damping function parameter a2 (angstrom). It is NOT necessary to give a value if the functional is one of B86bPBE, PW86PBE, PBE, BLYP. For functionals in this list, the coefficients are given in: http://schooner.chem.dal.ca/wiki/XDM A. Otero de la Roza, E. R. Johnson, J. Chem. Phys. 138, 204109 (2013), doi:10.1063/1.4705760"
         },
         "space_group": {
             "type": "integer",
             "default": 0,
-            "description": "The number of the space group of the crystal, as given in the International Tables of Crystallography A (ITA)"
+            "description": "The number of the space group of the crystal, as given in the International Tables of Crystallography A (ITA). This allows to give in input only the inequivalent atomic positions. The positions of all the symmetry equivalent atoms are calculated by the code. Used only when the atomic positions are of type crystal_sg. See also uniqueb, origin_choice, rhombohedral"
         },
         "uniqueb": {
             "type": "boolean",
             "default": false,
-            "description": "Used only for monoclinic lattices"
+            "description": "Used only for monoclinic lattices. If .TRUE. the b unique ibrav (-12 or -13) are used, and symmetry equivalent positions are chosen assuming that the twofold axis or the mirror normal is parallel to the b axis. If .FALSE. it is parallel to the c axis."
         },
         "origin_choice": {
             "type": "integer",
             "default": 1,
-            "description": "Used only for space groups that in the ITA allow the use of two different origins"
+            "description": "Used only for space groups that in the ITA allow the use of two different origins. origin_choice=1, means the first origin, while origin_choice=2 is the second origin."
         },
         "rhombohedral": {
             "type": "boolean",
             "default": true,
-            "description": "Used only for rhombohedral space groups."
+            "description": "Used only for rhombohedral space groups. When .TRUE. the coordinates of the inequivalent atoms are given with respect to the rhombohedral axes, when .FALSE. the coordinates of the inequivalent atoms are given with respect to the hexagonal axes. They are converted internally to the rhombohedral axes and ibrav=5 is used in both cases."
         },
         "zgate": {
             "type": "number",
             "default": 0.5,
-            "description": "used only if gate = .TRUE."
+            "description": "used only if gate = .TRUE. Specifies the position of the charged plate which represents the counter charge in doped systems (tot_charge .ne. 0). In units of the unit cell length in z direction, zgate in ]0,1[ Details of the gate potential can be found in T. Brumme, M. Calandra, F. Mauri; PRB 89, 245406 (2014)."
         },
         "relaxz": {
             "type": "boolean",
             "default": false,
-            "description": "used only if gate = .TRUE."
+            "description": "used only if gate = .TRUE. Allows the relaxation of the system towards the charged plate. Use carefully and utilize either a layer of fixed atoms or a potential barrier (block=.TRUE.) to avoid the atoms moving to the position of the plate or the dipole of the dipole correction (dipfield=.TRUE.)."
         },
         "block": {
             "type": "boolean",
             "default": false,
-            "description": "used only if gate = .TRUE."
+            "description": "used only if gate = .TRUE. Adds a potential barrier to the total potential seen by the electrons to mimic a dielectric in field effect configuration and/or to avoid electrons spilling into the vacuum region for electron doping. Potential barrier is from block_1 to block_2 and has a height of block_height. If dipfield = .TRUE. then eopreg is used for a smooth increase and decrease of the potential barrier."
         },
         "block_1": {
             "type": "number",
             "default": 0.45,
-            "description": "used only if gate = .TRUE. and block = .TRUE."
+            "description": "used only if gate = .TRUE. and block = .TRUE. lower beginning of the potential barrier, in units of the unit cell size along z, block_1 in ]0,1["
         },
         "block_2": {
             "type": "number",
             "default": 0.55,
-            "description": "used only if gate = .TRUE. and block = .TRUE."
+            "description": "used only if gate = .TRUE. and block = .TRUE. upper beginning of the potential barrier, in units of the unit cell size along z, block_2 in ]0,1["
         },
         "block_height": {
             "type": "number",
             "default": 0.1,
-            "description": "used only if gate = .TRUE. and block = .TRUE."
+            "description": "used only if gate = .TRUE. and block = .TRUE. Height of the potential barrier in Rydberg."
         },
         "nextffield": {
             "type": "integer",
             "default": 0,
-            "description": "Number of activated external ionic force fields."
+            "description": "Number of activated external ionic force fields. See Doc/ExternalForceFields.tex for further explanation and parameterizations"
         }
     },
     "required": [
@@ -648,5 +682,43 @@
         "nat",
         "ntyp",
         "ecutwfc"
-    ]
+    ],
+    "dependencies": {
+        "celldm": {
+            "not": {
+                "anyOf": [
+                    {
+                        "required": [
+                            "A"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "B"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "C"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "cosAB"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "cosAC"
+                        ]
+                    },
+                    {
+                        "required": [
+                            "cosBC"
+                        ]
+                    }
+                ]
+            }
+        }
+    }
 }
