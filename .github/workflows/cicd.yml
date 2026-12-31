@@ -111,6 +111,10 @@ jobs:
         node-version:
           - 20.x
           - 22.x
+    env:
+      # ESLint 7 loads modules through v8-compile-cache, which crashes on get-intrinsic >= 1.3.1
+      # with "Cannot use import statement outside a module".
+      DISABLE_V8_COMPILE_CACHE: 1
 
     steps:
       - name: Checkout this repository
