@@ -12,6 +12,7 @@ Usage (NOTE: "-e" in pip install is required for the file references to be resol
     python build_schemas.py
 After that, check for the files `src/py/mat3ra/esse/data/schemas.py` and `src/py/mat3ra/esse/data/examples.py`.
 """
+
 import os
 import yaml
 from mat3ra.esse.utils import parse_include_reference_statements_by_dir
